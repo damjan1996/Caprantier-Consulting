@@ -50,7 +50,11 @@ export default function MaerkteSection() {
           style={{ '--rd': '0.16s' } as React.CSSProperties}
         >
           Jede Seite nennt die führenden Branchen vor Ort, wen wir dort anrufen und wann diese
-          Rollen erreichbar sind. Telefoniert wird von Köln aus, bundesweit.
+          Rollen erreichbar sind. Für die Telefonakquise in NRW zeigen zwei Beispiele, wie sich
+          die Ansprache unterscheidet. Bei einer <Link href="/kaltakquise/koeln">Kölner Medienagentur</Link>{' '}
+          geht es um die technische Verantwortung für die Produktion, bei einer{' '}
+          <Link href="/kaltakquise/duesseldorf">Düsseldorfer Niederlassung</Link> um die Frage,
+          wer das Budget freigibt. Wir telefonieren von Köln aus bundesweit.
         </p>
       </div>
 

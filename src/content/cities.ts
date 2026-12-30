@@ -237,9 +237,20 @@ export const cities: City[] = [
     regionalText: 'Nürnberg ist das wirtschaftliche Zentrum Frankens und ein bedeutender Messestandort. Die Metropolregion bietet starke Industrieunternehmen und dynamische B2B-Netzwerke.',
     businessContext: 'in Franken und der Metropolregion Nürnberg',
     nearbyAreas: ['München', 'Würzburg', 'Erlangen'],
-    // TODO(Nico): Ortswissen für `lokal` (siehe `CityLokal`) – Stadt mit Impressionen,
-    // deshalb zuerst: „vertriebsoutsourcing nürnberg“ Ø Position 5,4 (27 Impressionen, Search Console
-    // 01.09.–28.09.2026).
+    suchbegriff: { titel: 'Vertriebsoutsourcing', h1: 'Vertriebsoutsourcing' },
+    lokal: {
+      neukundengewinnung: {
+        titel: 'Nach der Messe in Nürnberg: Wer übernimmt welchen Kontakt?',
+        absaetze: [
+          'Stellen Sie sich vor, ein Maschinenbauer aus Fürth hat am Messestand eine neue Prüfanlage diskutiert. Seine technische Leitung wartet auf eine Zeichnung. Diesen Kontakt sollte der eigene Vertrieb direkt mit der Konstruktion betreuen.',
+          'Anders liegt der Fall, wenn ein Besucher um einen Rückruf zum nächsten Investitionszyklus gebeten hat. Ein externes Team kann klären, welches Werk die Anlage braucht, wann das Budget feststeht und wer die Spezifikation freigibt. Mit diesen Angaben kann Ihr Vertrieb den ersten Fachtermin vorbereiten.',
+        ],
+      },
+      fragen: [{
+        question: 'Wann hilft nach einer Nürnberger Messe Vertriebsberatung, wann Outsourcing?',
+        answer: 'Fehlen Kriterien für die Übergabe vom Messeteam an den Außendienst, hilft Vertriebsberatung beim Festlegen der Zuständigkeiten. Stehen die Kriterien fest und bleiben vereinbarte Rückrufe liegen, können Sie diese Gespräche auslagern.',
+      }],
+    },
   },
   {
     slug: 'bremen',

@@ -47,12 +47,12 @@ export const vertriebAuslagernKostenVorteile: BlogPost = {
   title: 'Vertrieb auslagern: Kosten, Modelle und wann es sich rechnet',
   // Nicht „Vertrieb auslagern: …“ — damit beginnt der Titel von /leistungen. Der
   // Beitrag beantwortet die Kostenfrage, die Leistungsseite das Angebot.
-  seoTitle: 'Was kostet es, den Vertrieb auszulagern?',
+  seoTitle: 'Vertriebsoutsourcing: Kosten im Mittelstand',
   description:
-    'Was Vertriebsoutsourcing kostet: Marktspannen, Abrechnungsmodelle und der Vollkostenvergleich mit einem eigenen SDR – mit Rechenbeispiel fürs erste Quartal.',
+    'Eigenes Team oder Agentur? Vergleichen Sie die Kosten je qualifiziertem Termin im ersten Quartal – inklusive Einarbeitung und Beispiel für Verlage.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-18',
-  updatedAt: '2026-10-01',
+  updatedAt: '2026-12-31',
   category: 'Vertriebsoutsourcing',
   tags: [
     'Vertrieb auslagern',
@@ -67,6 +67,10 @@ export const vertriebAuslagernKostenVorteile: BlogPost = {
   featured: true,
   image: '/images/blog/vertrieb-auslagern.webp',
   faqs: [
+    {
+      question: 'Wann lohnt sich Vertriebsoutsourcing für einen mittelständischen Verlag?',
+      answer: 'Ein Fachverlag kann die Erstansprache neuer Anzeigenkunden auslagern und die Mediaplanung intern behalten. Teilen Sie die gesamten Akquisekosten einer Ausgabe durch die Zahl der gewonnenen Neukunden. Liegt der Betrag über dem Deckungsbeitrag der ersten Buchung, rechnen Sie aus, wie viele Folgebuchungen Sie brauchen. Vergleichen Sie diese Zahl mit den tatsächlichen Wiederbuchungen früherer Jahrgänge.',
+    },
     {
       question: 'Was kostet es, den Vertrieb auszulagern?',
       answer:
