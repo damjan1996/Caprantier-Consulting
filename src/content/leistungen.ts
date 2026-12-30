@@ -1,3 +1,4 @@
+import { GESPRAECHSDAUER } from '@/content/erstgespraech'
 /**
  * Redaktioneller Inhalt der Leistungsseite.
  *
@@ -22,58 +23,54 @@ interface ServiceEntry {
   features: string[]
 }
 
-/**
- * Die Reihenfolge ist die des Arbeitsablaufs, nicht die der Wichtigkeit:
- * Erst steht fest, wen man anruft, dann wird angerufen, dann qualifiziert,
- * dann berichtet. Wer die Karten anders sortiert, zerreißt die Kette.
- */
+/** Von der gemeinsamen Auswahl der Arbeitgeber bis zur Übergabe des Termins. */
 export const services: ServiceEntry[] = [
   {
     step: 'Schritt 1',
-    title: 'Zielgruppe und Liste',
+    title: 'Arbeitgeber auswählen',
     description:
-      'Bevor jemand zum Hörer greift, steht fest, wen wir anrufen und warum gerade jetzt. Kein Abtelefonieren gekaufter Adressen.',
+      'Welche Stellen können Sie besetzen? Wir suchen Unternehmen, deren offene Stellen zu Ihren Kandidaten und Ihrem Einzugsgebiet passen.',
     features: [
-      'Termine nur bei Interesse am Angebot',
-      'Listenaufbau aus öffentlich zugänglichen Anlässen',
-      'Entscheider statt Zentrale – Rolle vorab geprüft',
-      'Übergabe der Termine und Notizen in Ihr CRM',
+      'Berufsprofile, Branchen und Standorte mit Ihnen festlegen',
+      'Aktuelle Stellenanzeigen für Festanstellungen prüfen',
+      'Bestandskunden und weitere Firmen auf Ihrer Sperrliste ausschließen',
+      'Liste der Zielunternehmen von Ihnen freigeben lassen',
     ],
   },
   {
     step: 'Schritt 2',
-    title: 'Telefonakquise in Ihrem Namen',
+    title: 'Entscheider anrufen',
     description:
-      'Wir melden uns mit Ihrem Firmennamen und sprechen in der Wir-Form. Für die Gegenseite sind wir Ihr Vertrieb, nicht ein Dienstleister im Auftrag.',
+      'Wir recherchieren, wer über die Zusammenarbeit mit einer Personalvermittlung entscheidet. Diese Person sprechen wir in Ihrem Namen auf die offene Stelle an.',
     features: [
-      'Gesprächsgerüst statt auswendig gelerntem Skript',
-      'Branchenspezifischer Einstieg, kein „Störe ich gerade?"',
-      'Einwandbehandlung, die das Gespräch weiterführt',
-      'Nachschärfung am echten Gespräch, nicht am Reißbrett',
+      'Ansprache vor dem ersten Anruf mit Ihnen abstimmen',
+      'Zuständigkeit für die Stelle klären',
+      'Nach dem aktuellen Stand der Suche fragen',
+      'Ihre Spezialisierung anhand der Stelle erklären',
     ],
   },
   {
     step: 'Schritt 3',
-    title: 'Qualifizierung des Termins',
+    title: 'Interesse prüfen',
     description:
-      'Drei Fragen entscheiden, ob ein Gespräch in Ihrem Kalender landet. Fehlt eine Antwort, beenden wir das Telefonat freundlich – und tragen nichts ein.',
+      'Der Entscheider sucht Personal in Festanstellung. Er ist offen für Ihre Kandidatenvorschläge und dafür, Ihnen den gesamten Recruiting-Prozess anzuvertrauen.',
     features: [
-      'Rolle, erkennbarer Bedarf, Zeithorizont – vorab definiert',
-      'Einladung aus Ihrem Kalender mit Ihrer Signatur',
-      'Gesprächsnotiz zur Vorbereitung, im CRM oder per Mail',
-      'Erinnerung vor dem Termin, damit er auch stattfindet',
+      'Welche Position ist noch offen?',
+      'Welche Erfahrung muss ein Kandidat mitbringen?',
+      'Wann soll die Stelle besetzt sein?',
+      'Welche Aufgaben sollen Sie bis zur Einstellung übernehmen?',
     ],
   },
   {
     step: 'Schritt 4',
-    title: 'Bericht und Nachsteuerung',
+    title: 'Termin übergeben',
     description:
-      'Sie sehen, was passiert ist – auch das, was nicht funktioniert hat. Rhythmus und Form des Berichts richten sich nach Ihrem Wunsch.',
+      'Mit dem Kalendereintrag erhalten Sie die Kontaktdaten und eine Gesprächsnotiz. So können Sie im Termin direkt an die Fragen des Arbeitgebers anknüpfen.',
     features: [
-      'Reporting in dem Rhythmus, den Sie wünschen',
-      'Rückmeldung zu Gesprächen und Terminen',
-      'Wiedervorlagen mit Datum und Anlass',
-      'Regelmäßiger Abgleich, im Umfang mit Ihnen abgestimmt',
+      'Einladung aus Ihrem Kalender',
+      'Notiz zu Stelle, Anforderungen und offenen Fragen im CRM oder per E-Mail',
+      'Wiedervorlagen mit Datum und Gesprächsanlass',
+      'Regelmäßiger Bericht zu Anrufen und Terminen nach Absprache',
     ],
   },
 ]
@@ -88,17 +85,17 @@ interface AgendaEntry {
 export const erstgespraechAgenda: AgendaEntry[] = [
   {
     when: 'Minute 1–5',
-    what: 'Ihre Zielgruppe',
-    detail: 'Wen wollen Sie erreichen, und gibt es davon genug für eine laufende Akquise?',
+    what: 'Ihre Spezialisierung',
+    detail: 'Welche Positionen besetzen Sie in Festanstellung und wo suchen Sie neue Arbeitgeber?',
   },
   {
-    when: 'Minute 5–10',
-    what: 'Das passende Modell',
-    detail: 'Pilot, laufende Akquise oder Abrechnung je Termin – und was jeweils dagegen spricht.',
+    when: `Minute 5–${GESPRAECHSDAUER - 5}`,
+    what: 'Ihre Zielunternehmen',
+    detail: 'Welche Arbeitgeber kommen infrage? Welche Firmen betreuen Sie bereits?',
   },
   {
-    when: 'Minute 10–15',
-    what: 'Ehrliche Einschätzung',
-    detail: 'Ob wir liefern können. Wenn nicht, sagen wir das im Gespräch und nicht im Angebot.',
+    when: `Minute ${GESPRAECHSDAUER - 5}–${GESPRAECHSDAUER}`,
+    what: 'Modell und Kosten',
+    detail: 'Wir schätzen den Aufwand und besprechen, ob sich ein Pilot, laufende Akquise oder die Abrechnung je Termin für Sie eignet.',
   },
 ]

@@ -8,16 +8,17 @@
  *
  * Umbruchpunkte, absteigend geprüft:
  *   1100px  Markenspalte über die volle Breite, Rest zweispaltig
- *    640px  alles einspaltig, Städtelisten einspaltig
+ *    640px  Rechtliches unter den beiden Navigationsspalten
+ *    379px  eine Spalte
  */
 
 .footer {
-  --f-ink: #0a0a0a;
-  --f-ink-2: #4b4b4b;
-  --f-ink-3: #6b6b6b;
-  --f-ink-4: #8a8a8a;
+  --f-ink: #101c35;
+  --f-ink-2: #435169;
+  --f-ink-3: #52627b;
+  --f-ink-4: #536078;
   --f-line: #e6e6e6;
-  --f-accent: #1a56db;
+  --f-accent: #1548d6;
   --f-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Dieselbe Box wie Kopfzeile und Seiteninhalt (`.container-custom` in
@@ -32,12 +33,10 @@
   max-width: var(--f-max);
   margin-inline: auto;
   border-top: 1px solid var(--f-line);
-  /* Der Platz für die Buchungsleiste am unteren Rand kommt aus
-     `body.has-mobile-cta` in globals.css — hier nicht noch einmal. */
-  padding: clamp(64px, 8vw, 112px) var(--f-edge) 48px;
+  padding: clamp(44px, 5vw, 80px) var(--f-edge) 48px;
   display: flex;
   flex-direction: column;
-  gap: clamp(48px, 6vw, 80px);
+  gap: clamp(32px, 4vw, 56px);
   background: #fff;
   color: var(--f-ink);
   letter-spacing: -0.011em;
@@ -222,7 +221,7 @@
   transition: transform 0.5s var(--f-ease);
 }
 
-.regionsToggle[aria-expanded='true'] .regionsIcon {
+.regions[open] .regionsIcon {
   transform: rotate(45deg);
 }
 
@@ -256,26 +255,7 @@
   height: 10px;
 }
 
-/*
- * Aufklappen über `grid-template-rows: 0fr → 1fr`: Die Liste fährt auf ihre
- * tatsächliche Höhe, ohne dass die vorher gemessen werden muss. Die Links
- * stehen dabei durchgehend im HTML — sie sind nur nicht sichtbar, nicht
- * abwesend. Das ist für die interne Verlinkung entscheidend.
- */
-.regionsPanel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.6s var(--f-ease);
-}
-
-.regionsPanelOpen {
-  grid-template-rows: 1fr;
-}
-
-.regionsPanelInner {
-  overflow: hidden;
-  min-height: 0;
-}
+.regionsToggle::-webkit-details-marker { display: none; }
 
 .regionsColumn {
   display: flex;
@@ -283,12 +263,6 @@
   gap: 12px;
   min-width: 0;
   padding: 4px 0 28px;
-  opacity: 0;
-  transition: opacity 0.4s ease 0.1s;
-}
-
-.regionsPanelOpen .regionsColumn {
-  opacity: 1;
 }
 
 /*
@@ -376,15 +350,27 @@
   }
 }
 
-@media (max-width: 640px) {
-  .top {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 760px), (pointer: coarse) {
+  .column, .brandLinks { gap: 0; }
+  .columnTitle { margin-bottom: 6px; }
+  .top :is(a, button), .cityLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-align: left;
   }
+}
+@media (max-width: 640px) {
+  .top { column-gap: 16px; }
+  .column:last-child { grid-column: 1 / -1; flex-flow: row wrap; column-gap: 18px; }
+  .column:last-child .columnTitle { width: 100%; }
+  .link, .linkAccent { hyphens: auto; }
+}
+@media (max-width: 379px) {
+  .top { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .regionsPanel,
-  .regionsColumn,
   .regionsIcon {
     transition: none;
   }

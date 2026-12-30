@@ -1,26 +1,4 @@
-/*
- * Kaltakquise — Einstieg in die Seitenfamilie.
- *
- * Enthält nur, was diese Seite eigen hat. Token, Textgerüst, Klebe-Bühne,
- * Schaltflächen, Einblendungen und Fortschrittsleiste kommen aus
- * `src/components/seite/basis.module.css`.
- *
- * Aufbau (fünf Abschnitte, zwei davon als Bühne):
- *   Einstieg      Fluss, knapp eine Bildschirmhöhe
- *   Märkte        Fluss, fünfzehn Karten — die Hauptsache dieser Seite
- *   Unterschied   Bühne, drei Einträge: warum es je Markt eine Seite gibt
- *   Grenzen       Fluss, dunkle Karte
- *   Termin        Bühne, dunkle Abschlusskarte
- *
- * Der Dateiname weicht vom Muster `<route>.module.css` ab: Diese Seite heißt
- * wie ihre Kinder, und `kaltakquise.module.css` gibt es unter `[stadt]/`
- * bereits. Zwei gleichnamige Stylesheets in derselben Seitenfamilie sind beim
- * Springen zwischen den Dateien eine sichere Verwechslung.
- *
- * Diese Seite wiederholt bewusst **nicht**, was die Stadtseiten sagen. Sie
- * ordnet ein: fünfzehn Märkte, woran sie sich unterscheiden, und wo die
- * Arbeit aufhört. Die Einzelheiten je Ort stehen eine Ebene tiefer.
- */
+/* Kaltakquise — Einstieg in die Seitenfamilie. */
 
 /* ------------------------------------------------- Grundlage einbinden */
 
@@ -30,26 +8,6 @@
 
 .actionRow {
   composes: actionRow from '../../../components/seite/basis.module.css';
-}
-
-.btnDark {
-  composes: btnDark from '../../../components/seite/basis.module.css';
-}
-
-.btnHint {
-  composes: btnHint from '../../../components/seite/basis.module.css';
-}
-
-.btnPrimary {
-  composes: btnPrimary from '../../../components/seite/basis.module.css';
-}
-
-.btnSmall {
-  composes: btnSmall from '../../../components/seite/basis.module.css';
-}
-
-.dot {
-  composes: dot from '../../../components/seite/basis.module.css';
 }
 
 .eyebrow {
@@ -76,14 +34,6 @@
   composes: pinAction from '../../../components/seite/basis.module.css';
 }
 
-.reveal {
-  composes: reveal from '../../../components/seite/basis.module.css';
-}
-
-.revealIn {
-  composes: revealIn from '../../../components/seite/basis.module.css';
-}
-
 .sceneAside {
   composes: sceneAside from '../../../components/seite/basis.module.css';
 }
@@ -100,32 +50,12 @@
   composes: sceneItem from '../../../components/seite/basis.module.css';
 }
 
-.sceneItemDone {
-  composes: sceneItemDone from '../../../components/seite/basis.module.css';
-}
-
-.sceneItemOn {
-  composes: sceneItemOn from '../../../components/seite/basis.module.css';
-}
-
-.sceneRail {
-  composes: sceneRail from '../../../components/seite/basis.module.css';
-}
-
-.sceneRailFill {
-  composes: sceneRailFill from '../../../components/seite/basis.module.css';
-}
-
 .sceneSlot {
   composes: sceneSlot from '../../../components/seite/basis.module.css';
 }
 
 .sceneStage {
   composes: sceneStage from '../../../components/seite/basis.module.css';
-}
-
-.sceneWrap {
-  composes: sceneWrap from '../../../components/seite/basis.module.css';
 }
 
 .section {
@@ -178,24 +108,12 @@
 .introMeta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0 24px;
   flex-wrap: wrap;
-  font-size: 13px;
-  color: var(--ink-3);
 }
 
 /* -------------------------------------------------------------------- Märkte */
 
-/*
- * Die Hauptsache dieser Seite: fünfzehn Verweise, nebeneinander.
- *
- * Keine Bühne. Man sucht hier seinen Ort, statt ihn durchzuscrollen — der
- * Fall, für den der Designleitfaden § 5.2 ausdrücklich „lass es“ sagt.
- *
- * Und keine Ortsmarke je Karte: Fünfzehnmal dasselbe Symbol ist ein Teppich
- * und trägt nichts (Designleitfaden § 7). Die Karte trägt Name, Land und die
- * führenden Branchen — daran erkennt man seinen Markt, nicht an einer Nadel.
- */
 .marktHead {
   display: flex;
   flex-direction: column;
@@ -265,9 +183,7 @@
   line-height: 1.6;
   color: var(--ink-3);
   max-width: 42em;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -283,22 +199,10 @@
 
 /* --------------------------------------------------------------- Unterschied */
 
-/*
- * Warum es je Markt eine eigene Seite gibt. Drei Einträge, die nur hier
- * stehen können: Sie vergleichen die Märkte miteinander, und das kann keine
- * einzelne Stadtseite.
- */
+/* Auswahl von Arbeitgebern, Entscheidern und Terminen. */
 .sceneUnterschied {
   padding: 0;
   border-top: 1px solid var(--line-soft);
-  --scene-cols: minmax(0, 5fr) minmax(0, 7fr);
-  /* Gemessen über acht Fenstergrössen: höchste Karte 391px (1920×1080, dort
-     steht die grösste Schrift), 327px auf flachen Fenstern. Der erste Wert
-     war geschätzt und um 90px zu klein — die Karte ragte bei sieben von acht
-     Grössen aus der Bühne. */
-  --scene-slot: clamp(335px, 44vh, 400px);
-  /* Drei Einträge. */
-  --scene-height: 420vh;
 }
 
 .untCard {
@@ -348,9 +252,7 @@
   line-height: 1.6;
   color: var(--ink-2);
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -422,9 +324,7 @@
   color: rgba(255, 255, 255, 0.75);
   max-width: 36em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -514,5 +414,12 @@
 @media (max-width: 640px) {
   .marktGrid {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 345px) {
+  .untBeleg li {
+    flex-direction: column;
+    gap: 2px;
   }
 }

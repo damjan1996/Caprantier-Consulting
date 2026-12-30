@@ -11,13 +11,13 @@ import type { BlogPost } from '@/lib/blog-types'
 
 export const vertriebsagenturFindenCheckliste: BlogPost = {
   slug: 'vertriebsagentur-finden-checkliste',
-  title: 'Vertriebsagentur auswählen: 12 Fragen vor der Beauftragung',
-  seoTitle: 'Vertriebsagentur finden: Checkliste mit 12 Fragen',
+  title: 'Mit zwölf Fragen die passende Vertriebsagentur finden',
+  seoTitle: 'Checkliste zur Auswahl einer Vertriebsagentur',
   description:
-    'Vertriebsagentur finden: 12 Fragen vor der Beauftragung – Terminqualität, Abrechnung, Auftragsverarbeitung, Reporting – und Warnzeichen vor der Unterschrift.',
+    'Prüfen Sie vor der Beauftragung einer Vertriebsagentur, wie sie Termine qualifiziert, Daten verarbeitet und abrechnet. Die Checkliste enthält zwölf Fragen.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-07',
-  updatedAt: '2026-09-10',
+  updatedAt: '2026-12-30',
   category: 'Vertriebsoutsourcing',
   tags: [
     'Vertriebsagentur',
@@ -119,7 +119,7 @@ Der Markt sieht von außen homogen aus, zerfällt aber in drei Gruppen mit sehr 
 
 Schwächer, wo das Angebot erklärungsbedürftig ist und der erste Satz je Gespräch anders klingen muss. Wer hier bucht, kauft Prozesssicherheit und Volumen – und sollte damit rechnen, dass der Mitarbeiter am Telefon parallel für andere Auftraggeber arbeitet.
 
-**Die spezialisierte Boutique.** Ein bis fünf Personen, [klarer Branchenschwerpunkt](/branchen). Stark bei erklärungsbedürftigen Leistungen und kleinen, hochwertigen Zielgruppen, in denen jedes einzelne Gespräch zählt. Der Anrufende kennt das Fachvokabular und erkennt am Tonfall, ob es weitergeht.
+**Die spezialisierte Agentur.** Ein kleines Team mit [klarem Branchenschwerpunkt](/branchen) kann sich bei einer überschaubaren Zielgruppe und erklärungsbedürftigen Leistungen lohnen. Lassen Sie sich den Einstieg in ein Telefonat vorführen. Erkennt der Anrufer an einer fachlichen Rückfrage, wann sich das Gespräch lohnt?
 
 Schwächer bei großen Volumina und bei Ausfallsicherheit: Wer krank wird, wird nicht ersetzt. Wer hier bucht, sollte nach der Vertretungsregelung fragen.
 
@@ -179,7 +179,9 @@ Dieser Termin ist der Unterschied zwischen einer Kampagne, die nach acht Wochen 
 
 Die Preisbandbreiten der gängigen Modelle – Pilot, Retainer, pro Termin, Erfolgsprovision – und der Vollkostenvergleich mit einem eigenen Mitarbeiter stehen im [Beitrag zu den Kosten von Vertriebsoutsourcing](/blog/vertrieb-auslagern-kosten-vorteile).
 
-Wie wir diese zwölf Fragen für uns selbst beantworten, steht unter [Leistungen](/leistungen). Für Unternehmen aus dem Rheinland gibt es eigene Seiten zur [Vertriebsagentur Köln](/leistungen/koeln) und zur [Kaltakquise in Düsseldorf](/kaltakquise/duesseldorf).
+Fragen Sie als Personalvermittler nach einem Beispiel für einen Termin, den der Anbieter ablehnen würde. Ein Arbeitgeber kann mehrere offene Stellen haben und trotzdem grundsätzlich keine externen Vorschläge prüfen. Wie Sie das unterscheiden, zeigt der [Leitfaden zur Arbeitgeberakquise](/blog/arbeitgeber-gewinnen-personalvermittlung).
+
+Hier finden Sie unsere [Leistungen für die Festvermittlung](/leistungen) sowie regionale Beispiele zur [Arbeitgeberakquise in Köln](/leistungen/koeln) und zur [Telefonakquise in Düsseldorf](/kaltakquise/duesseldorf).
 
 ## Quellen
 

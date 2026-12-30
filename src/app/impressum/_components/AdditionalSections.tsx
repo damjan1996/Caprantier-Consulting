@@ -1,8 +1,5 @@
-'use client'
-
 import Link from 'next/link'
 import { Scale, FileText, Link as LinkIcon, Shield, Globe, Sparkles } from 'lucide-react'
-import FadeIn from '@/components/ui/FadeIn'
 import SectionCard from '@/components/ui/SectionCard'
 import { businessInfo } from '@/content/local-seo'
 
@@ -28,7 +25,7 @@ const additionalSections = [
           Verbraucherschlichtungsstelle teilzunehmen (§ 36 Abs. 1 Nr. 1 VSBG).
         </p>
         <p>
-          Unser Angebot richtet sich ausschließlich an Unternehmerinnen und Unternehmer im Sinne
+          Unser Angebot richtet sich ausschließlich an Unternehmer im Sinne
           des § 14 BGB.
         </p>
       </div>
@@ -163,8 +160,8 @@ const additionalSections = [
 export default function AdditionalSections() {
   return (
     <div className="space-y-6">
-      {additionalSections.map((section, index) => (
-        <FadeIn key={section.title} delay={0.4 + index * 0.1}>
+      {additionalSections.map((section) => (
+        <div key={section.title}>
           <SectionCard
             icon={section.icon}
             iconColor={section.iconColor}
@@ -173,7 +170,7 @@ export default function AdditionalSections() {
           >
             {section.content}
           </SectionCard>
-        </FadeIn>
+        </div>
       ))}
     </div>
   )

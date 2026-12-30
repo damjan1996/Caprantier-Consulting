@@ -1,3 +1,4 @@
+import { GESPRAECHSDAUER } from '@/content/erstgespraech'
 import type { City } from '@/content/cities'
 import { getCityFAQs } from '@/lib/schemas'
 import type { FragenInhalt } from '@/components/seite/FragenSection'
@@ -17,8 +18,8 @@ export function fragen(city: City): FragenInhalt {
   const anzahl = ZAHLWORT[faqs.length] ?? String(faqs.length)
 
   return {
-    title: 'Was Geschäftsführer fragen, bevor sie den Vertrieb abgeben.',
-    lead: `${anzahl} Antworten, die auch das enthalten, was gegen eine Zusammenarbeit spricht. Was danach offen bleibt, klären wir in 15 Minuten am Telefon.`,
+    title: 'Häufige Fragen von Personalvermittlern.',
+    lead: `${anzahl} Antworten zur Arbeitgeberakquise in ${city.name}. Für Ihre weiteren Fragen nehmen wir uns im kostenlosen Erstgespräch ${GESPRAECHSDAUER} Minuten Zeit.`,
     faqs,
   }
 }

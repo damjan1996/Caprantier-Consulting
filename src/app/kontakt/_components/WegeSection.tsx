@@ -1,8 +1,8 @@
 'use client'
 
+import { GESPRAECHSDAUER } from '@/content/erstgespraech'
 import { businessInfo } from '@/content/local-seo'
 import { useCalendly } from '@/components/calendly/CalendlyProvider'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './kontakt.module.css'
 
 /**
@@ -26,49 +26,34 @@ import styles from './kontakt.module.css'
  */
 export default function WegeSection() {
   const { openCalendly, onHover } = useCalendly()
-  const { ref, isIn } = useReveal<HTMLElement>()
 
   return (
-    <section id="wege" ref={ref} className={styles.section} aria-labelledby="wege-title">
+    <section id="wege" className={styles.section} aria-labelledby="wege-title">
       <div className={styles.wegeHead}>
-        <div
-          className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-        >
-          Die drei Wege
+        <div className={styles.eyebrow}>
+          Kontaktmöglichkeiten
         </div>
 
         <h2
           id="wege-title"
-          className={`${styles.h2} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.08s' } as React.CSSProperties}
+          className={styles.h2}
         >
-          Der schnellste Weg ist nicht für jeden der beste.
+          So erreichen Sie uns.
         </h2>
 
-        <p
-          className={`${styles.lead} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.16s' } as React.CSSProperties}
-        >
-          Wer noch prüft, schreibt lieber. Wer sich entschieden hat, spart sich das Formular.
-          Beides ist in Ordnung – deshalb stehen alle drei nebeneinander.
+        <p className={styles.lead}>
+          Sie bieten neben der Festvermittlung auch Zeitarbeit an? Das passt, wenn Sie für
+          die Vermittlung in Festanstellung neue Arbeitgeber gewinnen möchten.
         </p>
       </div>
 
       <div className={styles.wegeGrid}>
-        <article
-          className={`${styles.wegCard} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--ry': '22px', '--rd': '0.24s' } as React.CSSProperties}
-        >
+        <article className={styles.wegCard}>
           <span className={styles.wegZeit}>Sofort buchbar</span>
-          <h3 className={styles.wegTitel}>Erstgespräch, 15 Minuten</h3>
+          <h3 className={styles.wegTitel}>Erstgespräch, {GESPRAECHSDAUER} Minuten</h3>
           <p className={styles.wegText}>
-            Der kürzeste Weg. Sie wählen einen freien Termin, wir sprechen über Ihre Zielgruppe,
-            das passende Modell und ob wir liefern können. Wenn nicht, sagen wir das im Gespräch
-            und nicht im Angebot.
+            Wählen Sie einen freien Termin mit Nico. Er führt das Erstgespräch und ruft später
+            selbst in Ihrem Namen bei den Arbeitgebern an.
           </p>
           <div className={styles.wegAktion}>
             {/* Dunkel statt blau: Der blaue Hauptaufruf steht im Einstieg
@@ -81,22 +66,17 @@ export default function WegeSection() {
               onMouseEnter={onHover}
             >
               <span>Termin wählen</span>
-              <span className={styles.btnHint}>15 Min.</span>
+              <span className={styles.btnHint}>{GESPRAECHSDAUER} Min.</span>
             </button>
           </div>
         </article>
 
-        <article
-          className={`${styles.wegCard} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--ry': '22px', '--rd': '0.32s' } as React.CSSProperties}
-        >
+        <article className={styles.wegCard}>
           <span className={styles.wegZeit}>Antwort in der Regel in einem Werktag</span>
           <h3 className={styles.wegTitel}>Nachricht über das Formular</h3>
           <p className={styles.wegText}>
-            Wenn Sie erst schreiben wollen. Fünf Felder, eines davon freiwillig. Was mit der
-            Nachricht danach passiert, steht weiter unten auf dieser Seite – einschließlich der
-            Frage, wann sie wieder gelöscht wird.
+            Schreiben Sie uns, auf welche Berufe und Regionen Sie sich spezialisiert haben.
+            Für einen Rückruf können Sie Ihre Telefonnummer angeben.
           </p>
           <div className={styles.wegAktion}>
             <a href="#formular" className={styles.textLink}>
@@ -105,16 +85,12 @@ export default function WegeSection() {
           </div>
         </article>
 
-        <article
-          className={`${styles.wegCard} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--ry': '22px', '--rd': '0.4s' } as React.CSSProperties}
-        >
+        <article className={styles.wegCard}>
           <span className={styles.wegZeit}>Montag bis Freitag, 9–18 Uhr</span>
-          <h3 className={styles.wegTitel}>Direkt, ohne Formular</h3>
+          <h3 className={styles.wegTitel}>Telefon und E-Mail</h3>
           <p className={styles.wegText}>
-            Wenn Sie schon wissen, worum es geht. Am Telefon erreichen Sie uns während der
-            Geschäftszeiten; außerhalb davon ist die E-Mail der schnellere Weg.
+            Für kurze Fragen zur Zusammenarbeit erreichen Sie uns während der Geschäftszeiten
+            telefonisch. Eine E-Mail können Sie uns jederzeit schicken.
           </p>
           <div className={styles.wegDaten}>
             <a href={`mailto:${businessInfo.emailGeneral}`}>{businessInfo.emailGeneral}</a>

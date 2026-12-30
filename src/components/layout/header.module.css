@@ -1,0 +1,168 @@
+.header {
+  --float-margin: 16px;
+  --spring: cubic-bezier(.22, 1, .36, 1);
+  position: fixed;
+  inset: var(--float-margin) 0 auto;
+  z-index: 50;
+  padding-inline: clamp(18px, 2.5vw, 36px);
+  pointer-events: none;
+  color: #101c35;
+}
+.bar {
+  height: calc(var(--site-header-height) - var(--float-margin) - 8px);
+  max-width: 1296px;
+  padding: 0 11px 0 26px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: auto;
+  gap: clamp(18px, 1.65vw, 27px);
+  pointer-events: auto;
+  background: rgb(255 255 255 / 68%);
+  border-radius: 42px;
+  backdrop-filter: blur(20px) saturate(1.35);
+  box-shadow: inset 0 0 0 1px #ffffffed, 0 6px 38px #1234680c, 0 1px 5px #083a860a;
+  transition: background .3s, box-shadow .4s;
+}
+.header[data-solid=true] .bar {
+  background: rgb(255 255 255 / 90%);
+  box-shadow: inset 0 0 0 1px #ffffffed, 0 6px 32px #071d4317, 0 1px 4px #083a8612;
+}
+.bar a, .bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .9375rem;
+  font-weight: 550;
+  min-height: 44px;
+  transition: color .18s, background .18s, transform .2s;
+  white-space: nowrap;
+}
+.bar .brand { flex: none; gap: 11px; font-size: 1.48rem; letter-spacing: -.06em; font-weight: 780; }
+.brand img { width: 32px; }
+.brand span span, .links [aria-current], .links [data-active=true], .links button:hover,
+.bar .tel:hover, .links a:hover, .links button[aria-expanded=true] { color: #1548d6; }
+.bar .tel { order: 2; gap: 9px; font-weight: 640; }
+.links { display: flex; align-items: center; gap: clamp(16px,1.8vw,28px); margin-inline: auto; }
+.links li { position: relative; }
+.links svg, .book svg { transition: transform .36s var(--spring); }
+.links button[aria-expanded=true] svg { transform: rotate(180deg); }
+.dropdown {
+  position: absolute;
+  left: -20px;
+  top: 100%;
+  min-width: 216px;
+  background: #fff;
+  padding: 8px;
+  border-radius: 16px;
+  transform-origin: 28px 0;
+  box-shadow: inset 0 0 0 1px #142c5910, 0 20px 46px #13275521;
+}
+.dropdown a { width: 100%; padding-inline: 14px; border-radius: 10px; }
+.dropdown a:hover { background: #f1f5ff; }
+.bar .book {
+  order: 3;
+  color: white;
+  padding: 0 7px 0 20px;
+  gap: 15px;
+  border-radius: 40px;
+  background: #101c35;
+  height: 47px;
+  font-weight: 620;
+}
+.bar .book span { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 50%; background: #ffffff20; }
+.bar .book:hover { background: #1548d6; }
+.bar .book:active { transition-duration: .09s; transform: scale(.975); }
+.menuIcon { position: relative; display: block; width: 22px; height: 14px; }
+.menuIcon::before, .menuIcon::after {
+  content: '';
+  position: absolute;
+  inset: 6px 0 auto;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transform: translateY(-4px);
+  transition: transform .36s var(--spring);
+}
+.menuIcon::after { transform: translateY(4px); }
+.toggle[aria-expanded=true] .menuIcon::before { transform: rotate(45deg); }
+.toggle[aria-expanded=true] .menuIcon::after { transform: rotate(-45deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .dropdown:not([hidden]), .links[data-visible=true] { animation: open .3s var(--spring); }
+}
+@keyframes open {
+  from { transform: translateY(-6px) scale(.985); opacity: .7; }
+  to { transform: none; opacity: 1; }
+}
+.book:hover svg { transform: translate(2px,-2px); }
+
+.mobileOnly, .bar .toggle { display: none; }
+@media (width < 1200px) {
+  :global(html):has(.links[data-visible=true]) { overflow-y: hidden; }
+  .bar { gap: 15px; }
+  .bar .tel { margin-left: auto; order: 0; justify-content: center; min-width: 44px; }
+  .bar .toggle { display: inline-flex; order: 4; width: 44px; justify-content: center; }
+  .links { display: none; }
+  .links[data-visible=true] {
+    display: block;
+    position: absolute;
+    top: calc(100% + 6px);
+    inset-inline: 0;
+    border-radius: 24px;
+    transform-origin: top right;
+    background: white;
+    padding: 0 32px 24px;
+    max-height: calc(100vh - var(--site-header-height));
+    max-height: calc(100dvh - var(--site-header-height));
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    overscroll-behavior: contain;
+    overflow: auto;
+    box-shadow: 0 26px 52px #13275529,inset 0 0 0 1px #142c590c;
+  }
+  .links :is(a,button) { white-space: normal; overflow-wrap: anywhere; text-align: left; }
+  .links > li > :is(a,button):not(.book) {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    min-height: 52px;
+    border-top: 1px solid #e6ecf5;
+  }
+  .dropdown { position: static; box-shadow: none; border: 0; background: #f3f6fc; }
+}
+@media (max-width: 760px) {
+  .header { --float-margin: 8px; padding-inline: 9px; }
+  .bar { padding: 0 5px 0 16px; gap: 5px; }
+  .bar .book { height: 44px; padding-left: 16px; gap: 10px; font-size: .875rem; }
+  .bar .brand { font-size: 1.38rem; gap: 8px; }
+  .brand img { width: 29px; }
+  .bar .tel span { display: none; }
+  .bar .tel { border-radius: 50%; color: #1548d6; background: #1548d60d; }
+  .tel svg { width: 20px; height: 20px; }
+  .links[data-visible=true] { padding-inline: 20px; }
+}
+@media (max-width: 539px) {
+  .bar > .book { display: none; }
+  .mobileOnly { display: block; color: #1548d6; }
+  .links .mobileOnly > a { justify-content: flex-start; gap: 12px; }
+  .links .book { width: 100%; justify-content: center; margin: 8px 0 16px; }
+}
+@media (max-width: 359px) {
+  .bar { padding-left: 12px; }
+  .bar .brand { font-size: 1.22rem; }
+  .links[data-visible=true] { padding-inline: 16px; }
+}
+@media (min-width: 761px) and (max-width: 840px) {
+  .bar .tel span { display: none; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .header { --float-margin: 4px; }
+  .bar { height: 48px; padding-right: 4px; }
+  .bar .book { height: 44px; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .header .bar, .header[data-solid=true] .bar { background: #fff; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header, .bar, .bar *, .bar a, .bar button, .menuIcon::before, .menuIcon::after { transition: none; }
+}

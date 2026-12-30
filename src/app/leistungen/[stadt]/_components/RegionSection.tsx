@@ -1,10 +1,8 @@
-'use client'
-
 import Link from 'next/link'
 import type { City } from '@/content/cities'
 import { getNearbyCities } from '@/content/cities'
 import { industryPages } from '@/content/industries'
-import { useReveal } from '@/components/seite/useReveal'
+import { referenzen } from '@/content/case-studies'
 import styles from './stadt.module.css'
 
 /**
@@ -44,54 +42,37 @@ const BEITRAEGE = [
 ]
 
 export default function RegionSection({ city }: { city: City }) {
-  const { ref, isIn } = useReveal<HTMLElement>()
   const nachbarn = getNearbyCities(city)
 
   return (
-    <section id="region" ref={ref} className={styles.section} aria-labelledby="region-title">
+    <section id="region" className={styles.section} aria-labelledby="region-title">
       <div className={styles.regionHead}>
-        <div
-          className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-        >
+        <div className={styles.eyebrow}>
           Ihr Markt vor Ort
         </div>
 
         <h2
           id="region-title"
-          className={`${styles.h2} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.08s' } as React.CSSProperties}
+          className={styles.h2}
         >
-          Was in {city.name} zählt, steht nicht in einer Vorlage.
+          Welche Arbeitgeber in {city.name} passen zu Ihren Kandidaten?
         </h2>
 
-        <p
-          className={`${styles.lead} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.16s' } as React.CSSProperties}
-        >
-          Zielgruppe, Anlass und Ansprache entstehen an Ihrem Markt – nicht an einem allgemeinen
-          Vertriebshandbuch. Das gilt für die Liste genauso wie für den ersten Satz am Telefon.
+        <p className={styles.lead}>
+          Entscheidend ist der Arbeitsort der ausgeschriebenen Stelle. Sie legen mit uns fest,
+          welche Standorte Ihre Kandidaten erreichen können und welche Berufsprofile für
+          Sie infrage kommen.
         </p>
       </div>
 
-      <div
-        className={`${styles.regionCard} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '20px', '--rd': '0.22s' } as React.CSSProperties}
-      >
+      <div className={styles.regionCard}>
         <span className={styles.regionCardLabel}>{city.name} im Überblick</span>
         <p className={styles.regionText}>
-          {city.regionalText} Unsere Gespräche führen wir {city.businessContext}.
+          {city.regionalText}
         </p>
       </div>
 
-      <div
-        className={`${styles.regionCols} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '20px', '--rd': '0.28s' } as React.CSSProperties}
-      >
+      <div className={styles.regionCols}>
         <div className={styles.regionCol}>
           <span className={styles.regionColTitle}>In der Nähe</span>
           <div className={styles.regionLinks}>
@@ -118,6 +99,7 @@ export default function RegionSection({ city }: { city: City }) {
             <Link href={`/kaltakquise/${city.slug}`} className={styles.regionLink}>
               Kaltakquise in {city.name}
             </Link>
+            <Link href="/terminvereinbarung" className={styles.regionLink}>Termine mit Arbeitgebern</Link>
             <Link href="/kaltakquise" className={styles.regionLink}>
               Kaltakquise nach Standort
             </Link>
@@ -131,7 +113,7 @@ export default function RegionSection({ city }: { city: City }) {
               </Link>
             ))}
             <Link href="/branchen" className={styles.regionLink}>
-              Alle Branchenlösungen
+              Branchen im Überblick
             </Link>
           </div>
         </div>
@@ -139,6 +121,9 @@ export default function RegionSection({ city }: { city: City }) {
         <div className={styles.regionCol}>
           <span className={styles.regionColTitle}>Zum Weiterlesen</span>
           <div className={styles.regionLinks}>
+            <Link href="/referenzen" className={styles.regionLink}>
+              Referenzen – {referenzen.jungwild.name} und {referenzen.jukeTalents.name}
+            </Link>
             {BEITRAEGE.map((beitrag) => (
               <Link key={beitrag.slug} href={`/blog/${beitrag.slug}`} className={styles.regionLink}>
                 {beitrag.label}

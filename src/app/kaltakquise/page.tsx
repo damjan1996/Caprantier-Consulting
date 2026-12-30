@@ -14,15 +14,16 @@ import styles from './_components/uebersicht.module.css'
 import { OG_GRUNDWERTE } from '@/lib/open-graph'
 
 const PAGE_URL = `${businessInfo.website}/kaltakquise`
+const title = 'Kaltakquise für Personalvermittler'
+const description = `Kaltakquise für Personalvermittler in ${cities.length} Regionen. Wir vereinbaren Termine mit Entscheidern, die fest einstellen und Ihre Kandidatenvorschläge prüfen würden.`
 
 export const metadata: Metadata = {
-  title: 'Kaltakquise Agentur: B2B-Telefonakquise',
-  description:
-    `Telefonische B2B-Kaltakquise in ${cities.length} Wirtschaftsräumen: Zielgruppe mit erkennbarem Anlass, Ansprache der Entscheider, qualifizierte Termine – nach § 7 UWG.`,
+  title,
+  description,
   openGraph: {
     ...OG_GRUNDWERTE,
-    title: 'Kaltakquise Agentur | Carpantier Consulting',
-    description: 'B2B-Telefonakquise und Terminvereinbarung in 15 deutschen Wirtschaftsräumen.',
+    title: `${title} | ${businessInfo.name}`,
+    description,
     url: PAGE_URL,
   },
   alternates: {
@@ -39,8 +40,7 @@ export const metadata: Metadata = {
  * Ursache dafür gewesen, dass 40 von 52 Beiträgen nie in den Index kamen.
  *
  * Aufgebaut wie die Startseite, aber auf die Aufgabe einer Übersicht
- * zugeschnitten: fünf Abschnitte, zwei davon als Klebe-Bühne, rund zwölf
- * Bildschirmhöhen. Der Wegweiser (die Marktliste) steht weit oben; alles
+ * zugeschnitten: fünf Abschnitte. Der Wegweiser (die Marktliste) steht weit oben; alles
  * danach beantwortet, warum es die Einzelseiten überhaupt gibt und wo die
  * Arbeit aufhört.
  *
@@ -48,9 +48,6 @@ export const metadata: Metadata = {
  * Leistungen und die häufigen Fragen. Die stehen auf den Stadtseiten, auf
  * `/leistungen` und auf der Startseite. Eine sechzehnte Fassung desselben
  * Textes macht die Seite länger, nicht überzeugender.
- *
- * Kein `'use client'`: Die Abschnitte bringen es selbst mit, wo sie Zustand
- * oder Scroll brauchen.
  */
 export default function KaltakquisePage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -65,11 +62,11 @@ export default function KaltakquisePage() {
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Standorte für B2B-Kaltakquise',
+    name: 'Regionen für die Arbeitgeberakquise von Personalvermittlern',
     itemListElement: cities.map((city, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      name: `Kaltakquise Agentur ${city.name}`,
+      name: `Kaltakquise ${city.name} für Personalvermittler`,
       url: `${PAGE_URL}/${city.slug}`,
     })),
   }
@@ -87,11 +84,6 @@ export default function KaltakquisePage() {
 
       <UebersichtIntro />
       <MaerkteSection />
-      {/* Die Grenzen stehen vor der Bühne, nicht dahinter: Ihre dunkle Karte
-          darf nicht unmittelbar an der dunklen Abschlusskarte liegen
-          (Designleitfaden § 2.2). Die helle Bühne dazwischen trennt sie —
-          und inhaltlich beantwortet die Abgrenzung genau den Einwand, den
-          eine Liste von fünfzehn Städten weckt. */}
       <GrenzenSection />
       <UnterschiedScene />
       <TerminScene {...TERMIN} />

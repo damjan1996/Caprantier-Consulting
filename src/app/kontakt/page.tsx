@@ -15,21 +15,15 @@ import { OG_GRUNDWERTE } from '@/lib/open-graph'
 
 const PAGE_URL = `${businessInfo.website}/kontakt`
 
-/*
- * Die frühere Beschreibung arbeitete mit Häkchen („✓ Vertriebsdienstleister
- * Köln ✓ Vertrieb auslagern") und endete auf einem Ausrufezeichen. Häkchen
- * werden im Suchergebnis als Zeichenmüll ausgeliefert, und auf der ganzen
- * Website steht sonst kein einziges Ausrufezeichen (Textleitfaden § 9).
- */
+const description = `Besprechen Sie Ihre Arbeitgeberakquise für die Vermittlung in Festanstellung mit ${businessInfo.owner.name}. Erstgespräch buchen, schreiben oder anrufen.`
+
 export const metadata: Metadata = {
   title: 'Kontakt und Erstgespräch',
-  description:
-    'Erstgespräch buchen, schreiben oder anrufen – die drei Wege zu Carpantier Consulting in Köln, jeweils mit Antwortzeit und dem, was mit Ihrer Nachricht passiert.',
+  description,
   openGraph: {
     ...OG_GRUNDWERTE,
-    title: 'Kontakt | Carpantier Consulting',
-    description:
-      'Erstgespräch, Nachricht oder Anruf – mit der Antwortzeit, die jeweils dahintersteht.',
+    title: `Kontakt | ${businessInfo.name}`,
+    description,
     url: PAGE_URL,
   },
   alternates: {
@@ -39,9 +33,6 @@ export const metadata: Metadata = {
 
 /**
  * Kontaktseite.
- *
- * Sechs Abschnitte, zwei davon als Klebe-Bühne; damit trägt die Seite die
- * Fortschrittsleiste (Baukasten § 7).
  *
  * ## Welche Frage diese Seite beantwortet
  *
@@ -61,9 +52,6 @@ export const metadata: Metadata = {
  * Entfallen ist `src/components/sections/ContactForm.tsx` — dieser Baustein
  * hatte nach dem Umbau keinen Verwender mehr und brachte eine zweite,
  * handgeschriebene Prüfung mit, die dieselben Regeln noch einmal nachbildete.
- *
- * Kein `'use client'`: Die Abschnitte bringen es selbst mit, wo sie Zustand
- * oder Scroll brauchen.
  */
 export default function KontaktPage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -82,7 +70,8 @@ export default function KontaktPage() {
     '@type': 'ContactPage',
     '@id': `${PAGE_URL}#contact`,
     url: PAGE_URL,
-    name: 'Kontakt zu Carpantier Consulting',
+    name: `Kontakt zu ${businessInfo.name}`,
+    description,
     inLanguage: 'de-DE',
     mainEntity: { '@id': `${businessInfo.website}/#organization` },
   }
@@ -100,11 +89,8 @@ export default function KontaktPage() {
 
       <KontaktIntro />
       <WegeSection />
-      {/* Die Abgrenzung steht vor dem Formular, nicht dahinter: Wer sich hier
-          wiedererkennt, soll nicht erst tippen. Zugleich trennen Formular und
-          Bühne die beiden dunklen Flächen (Designleitfaden § 2.2). */}
-      <AbgrenzungSection />
       <FormularSection />
+      <AbgrenzungSection />
       <DanachScene />
       <TerminScene {...TERMIN} />
       <SectionRail sections={KONTAKT_SECTIONS} />

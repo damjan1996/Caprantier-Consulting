@@ -1,8 +1,5 @@
-'use client'
-
 import Link from 'next/link'
 import { Shield, Eye, Server, Cookie, UserCheck, Lock, Ban, Globe, BarChart3, Sparkles } from 'lucide-react'
-import FadeIn from '@/components/ui/FadeIn'
 import SectionCard from '@/components/ui/SectionCard'
 import { businessInfo } from '@/content/local-seo'
 
@@ -503,12 +500,23 @@ const sections = [
     content: (
       <div className="space-y-6">
         <div>
-          <h3 className="text-lg font-medium text-foreground mb-3">Schriftarten (Google Fonts, lokal gehostet)</h3>
+          <h3 className="text-lg font-medium text-foreground mb-3">Lokal gehostete Schriftarten</h3>
           <p className="text-muted-foreground mb-4">
-            Diese Website nutzt zur einheitlichen Darstellung von Schriftarten die Schriftart &bdquo;Inter&ldquo; aus dem Google-Fonts-Projekt. Die Schriftdateien werden nicht von Google-Servern nachgeladen, sondern beim Erstellen der Website heruntergeladen und von unserem eigenen Server ausgeliefert.
+            Diese Website nutzt die Schriftarten DM Sans und Source Serif 4. Ihr Browser lädt die Schriftdateien direkt von unserer Website.
           </p>
           <p className="text-muted-foreground">
             Beim Aufruf dieser Website wird deshalb <strong className="text-foreground">keine Verbindung zu Servern von Google aufgebaut</strong> und Ihre IP-Adresse wird zu diesem Zweck nicht an Google übermittelt. Rechtsgrundlage für die lokale Auslieferung ist unser berechtigtes Interesse an einer einheitlichen und datensparsamen Darstellung (Art. 6 Abs. 1 lit. f DSGVO).
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-lg font-medium text-foreground mb-3">YouTube-Videos</h3>
+          <p className="text-muted-foreground mb-4">
+            Die Vorschaubilder stellt unser Server bereit. Erst mit Ihrer Auswahl „Video laden“ öffnet Ihr Browser den YouTube-Player von Google Ireland Limited im erweiterten Datenschutzmodus über youtube-nocookie.com. Dabei erhält Google unter anderem Ihre IP-Adresse und Informationen zum abgespielten Video.
+          </p>
+          <p className="text-muted-foreground">
+            Die Auswahl gilt für das einzelne Video, bis Sie die Seite verlassen. Sie ändert Ihre Einstellungen für Analyse und Marketing nicht. Weitere Informationen finden Sie in den{' '}
+            <a href="https://policies.google.com/privacy?hl=de" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">Datenschutzhinweisen von Google</a>.
           </p>
         </div>
 
@@ -621,7 +629,7 @@ export default function PrivacySections() {
   return (
     <>
       {sections.map((section, index) => (
-        <FadeIn key={index} delay={0.1 + index * 0.05}>
+        <div key={index}>
           <SectionCard
             icon={section.icon}
             iconColor={section.iconColor}
@@ -630,17 +638,17 @@ export default function PrivacySections() {
           >
             {section.content}
           </SectionCard>
-        </FadeIn>
+        </div>
       ))}
 
-      <FadeIn delay={0.5}>
+      <div>
         <p className="text-sm text-muted-foreground text-center pt-6">
           Quelle:{' '}
           <a href="https://www.e-recht24.de" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
             https://www.e-recht24.de
           </a>
         </p>
-      </FadeIn>
+      </div>
     </>
   )
 }

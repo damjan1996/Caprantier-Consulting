@@ -1,8 +1,5 @@
-'use client'
-
 import Link from 'next/link'
 import { User, Building, Phone } from 'lucide-react'
-import FadeIn from '@/components/ui/FadeIn'
 import SectionCard from '@/components/ui/SectionCard'
 import { businessInfo } from '@/content/local-seo'
 
@@ -86,8 +83,8 @@ const infoCards = [
 export default function InfoCards() {
   return (
     <div className="grid md:grid-cols-2 gap-6 mb-12">
-      {infoCards.map((card, index) => (
-        <FadeIn key={card.title} delay={index * 0.1}>
+      {infoCards.map((card) => (
+        <div key={card.title}>
           <SectionCard
             icon={card.icon}
             iconColor={card.iconColor}
@@ -97,7 +94,7 @@ export default function InfoCards() {
           >
             {card.content}
           </SectionCard>
-        </FadeIn>
+        </div>
       ))}
     </div>
   )

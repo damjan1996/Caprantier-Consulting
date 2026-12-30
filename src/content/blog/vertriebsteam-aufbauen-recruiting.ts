@@ -13,13 +13,13 @@ import type { BlogPost } from '@/lib/blog-types'
 
 export const vertriebsteamAufbauenRecruiting: BlogPost = {
   slug: 'vertriebsteam-aufbauen-recruiting',
-  title: 'Vertriebsteam aufbauen: einstellen, auslagern oder beides',
-  seoTitle: 'Vertriebsteam aufbauen: einstellen oder auslagern',
+  title: 'Wann lohnt sich ein eigenes Vertriebsteam?',
+  seoTitle: 'Ein Vertriebsteam aufbauen oder Akquise auslagern?',
   description:
-    'Vertriebsteam aufbauen: wann sich die erste Vertriebsstelle rechnet, wie man sie besetzt, was die ersten 90 Tage entscheiden – und wann Auslagern ehrlicher ist.',
+    'Wann rechnet sich die erste Vertriebsstelle? So vergleichen Sie Kosten, prüfen Bewerber und planen die ersten 90 Tage im eigenen Vertriebsteam.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2025-12-30',
-  updatedAt: '2026-09-10',
+  updatedAt: '2026-12-30',
   category: 'Strategie',
   tags: [
     'Vertriebsteam aufbauen',
@@ -167,7 +167,9 @@ Drei Konstellationen, in denen Einstellen die teurere Entscheidung ist:
 
 Umgekehrt gilt: Wer dauerhafte Vollauslastung hat, Führungszeit einplanen kann und das Vertriebswissen strategisch im Haus halten will, sollte einstellen. Die Kombination – Erstkontakt extern, Abschluss intern – ist für viele der wirtschaftlichste Mittelweg.
 
-Für Personaldienstleister, die diese Abwägung beruflich für andere treffen und im eigenen Vertrieb vor derselben Frage stehen, gibt es eine eigene [Branchenseite](/branchen/personaldienstleister). Was wir übernehmen, steht unter [Leistungen](/leistungen), regional etwa für die [Vertriebsagentur Köln](/leistungen/koeln).
+Wenn Sie selbst Personal vermitteln, prüfen Sie, wie viel Zeit Ihren Kollegen zwischen Kandidateninterviews und Kundengesprächen für neue Arbeitgeber bleibt. Der [Leitfaden für die Festvermittlung](/blog/arbeitgeber-gewinnen-personalvermittlung) enthält eine Gesprächsnotiz, die sich auch für die Einarbeitung eignet.
+
+Welche Aufgaben [Personalvermittler](/branchen/personaldienstleister) an uns abgeben können, steht unter [Leistungen](/leistungen). Ein regionales Beispiel zeigt die [Arbeitgeberakquise in Köln](/leistungen/koeln).
 
 ## Quellen
 

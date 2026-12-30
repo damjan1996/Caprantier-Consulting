@@ -1,9 +1,9 @@
 'use client'
 
+import { GESPRAECHSDAUER } from '@/content/erstgespraech'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import { businessInfo } from '@/content/local-seo'
 import { useCalendly } from '@/components/calendly/CalendlyProvider'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './kontakt.module.css'
 
 /**
@@ -22,46 +22,33 @@ import styles from './kontakt.module.css'
  */
 export default function KontaktIntro() {
   const { openCalendly, onHover } = useCalendly()
-  const { ref, isIn } = useReveal<HTMLElement>()
+  const [firstName, ...surname] = businessInfo.owner.name.split(' ')
 
   return (
-    <section id="einstieg" ref={ref} className={styles.intro} aria-labelledby="intro-title">
+    <section id="einstieg" className={styles.intro} aria-labelledby="intro-title">
       <Breadcrumbs items={[{ label: 'Kontakt' }]} />
 
       <div className={styles.sectionHead}>
         <div className={styles.sectionHeadCopy}>
-          <div
-            className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-          >
+          <div className={styles.eyebrow}>
             Kontakt
           </div>
 
           <h1
             id="intro-title"
-            className={`${styles.introTitle} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.08s' } as React.CSSProperties}
+            className={styles.introTitle}
           >
-            Drei Wege zu uns – und zu jedem steht, wie schnell eine Antwort kommt.
+            Ihr Erstgespräch mit <span>{firstName}</span> {surname.join(' ')}.
           </h1>
         </div>
 
-        <p
-          className={`${styles.lead} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.16s' } as React.CSSProperties}
-        >
-          Erstgespräch, Nachricht oder Anruf. Welcher Weg der richtige ist, hängt davon ab, wie
-          weit Sie sind – nicht davon, welchen wir lieber hätten.
+        <p className={styles.lead}>
+          Welche Fachkräfte vermitteln Sie in Festanstellung? Im kostenlosen Erstgespräch klären
+          Sie mit Nico, welche Arbeitgeber er für Sie anrufen würde und was die Akquise kostet.
         </p>
       </div>
 
-      <div
-        className={`${styles.actionRow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '14px', '--rd': '0.24s' } as React.CSSProperties}
-      >
+      <div className={styles.actionRow}>
         <button
           type="button"
           className={styles.btnPrimary}
@@ -69,16 +56,13 @@ export default function KontaktIntro() {
           onMouseEnter={onHover}
         >
           <span>Erstgespräch buchen</span>
-          <span className={styles.btnHint}>15 Min.</span>
+          <span className={styles.btnHint}>{GESPRAECHSDAUER} Min.</span>
         </button>
-        <span className={styles.metaNote}>Kostenlos, direkt mit dem Gründer</span>
+        <a href="#formular" className={styles.textLink}>Nachricht schreiben ↓</a>
+        <a href={'tel:' + businessInfo.phoneInternational} className={styles.textLink}>{businessInfo.phone}</a>
       </div>
 
-      <div
-        className={`${styles.introMeta} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--rd': '0.32s' } as React.CSSProperties}
-      >
+      <div className={styles.introMeta}>
         <span>Antwort in der Regel innerhalb eines Werktags</span>
         <span className={styles.dot} aria-hidden="true" />
         <span>Montag bis Freitag, 9 bis 18 Uhr</span>

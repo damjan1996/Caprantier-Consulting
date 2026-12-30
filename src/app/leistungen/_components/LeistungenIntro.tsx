@@ -1,105 +1,72 @@
 'use client'
 
+import { GESPRAECHSDAUER } from '@/content/erstgespraech'
 import Image from 'next/image'
+import Link from 'next/link'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import AiGeneratedBadge from '@/components/ui/AiGeneratedBadge'
 import { AI_GENERATED_MEDIA_ATTRS } from '@/components/ui/ai-media'
 import { useCalendly } from '@/components/calendly/CalendlyProvider'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './leistungen.module.css'
 
-// Statischer Import, damit Next den Unschärfe-Platzhalter selbst erzeugt.
 import nicoSalesCall from '@/../public/images/nico-sales-call.jpg'
 
-/**
- * Einstieg der Leistungsseite.
- *
- * Bewusst **keine** Klebe-Bühne wie auf der Startseite. Dort entscheidet
- * jemand zum ersten Mal, ob das Thema ihn überhaupt betrifft; hier kommt er
- * aus der Navigation oder der Suche und will wissen, was geliefert wird. Der
- * Einstieg nennt die Sache auf zwei Dritteln der Bildschirmhöhe und gibt den
- * Weg nach unten frei.
- *
- * Die Angaben in der Merkmalszeile sind dieselben wie auf der Startseite —
- * fünf Kunden pro Monat, erste Termine in vierzehn Tagen. Zwei Fassungen
- * derselben Zusage, die auseinanderlaufen, wären schlimmer als keine.
- */
-export default function LeistungenIntro() {
+export default function LeistungenIntro({ preview }: { preview: `data:image/${string}` }) {
   const { openCalendly, onHover } = useCalendly()
-  const { ref, isIn } = useReveal<HTMLDivElement>()
 
   return (
     <section id="einstieg" className={styles.intro} aria-labelledby="intro-title">
-      <div ref={ref} className={styles.introGrid}>
+      <div className={styles.introGrid}>
         <div className={styles.introCopy}>
           <Breadcrumbs items={[{ label: 'Leistungen' }]} />
 
-          <div
-            className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-          >
-            Unsere Leistungen
+          <div className={styles.eyebrow}>
+            Für Personalvermittler
           </div>
 
           <h1
             id="intro-title"
-            className={`${styles.introTitle} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.08s' } as React.CSSProperties}
+            className={styles.introTitle}
           >
-            B2B-Akquise in vier Schritten – bis der Termin in Ihrem Kalender steht.
+            Arbeitgeberakquise auslagern.
           </h1>
 
-          <p
-            className={`${styles.introText} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.16s' } as React.CSSProperties}
-          >
-            Wir übernehmen Zielgruppe, Anruf, Qualifizierung und Bericht. Sie bekommen Gespräche
-            mit Entscheidern – und sehen jede Woche, was dahintersteckt.
+          <p className={styles.introText}>
+            Wir rufen in Ihrem Namen bei passenden Arbeitgebern an. Sie sprechen mit
+            Entscheidern, die fest einstellen und für Ihre Kandidatenvorschläge offen sind.
+            Nico klärt auch, ob Sie den gesamten Recruiting-Prozess übernehmen können.
           </p>
 
-          <div
-            className={`${styles.actionRow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--ry': '14px', '--rd': '0.24s' } as React.CSSProperties}
-          >
+          <div className={styles.actionRow}>
             <button
               type="button"
               className={styles.btnPrimary}
               onClick={openCalendly}
               onMouseEnter={onHover}
             >
-              <span>Leistungen besprechen</span>
-              <span className={styles.btnHint}>15 Min.</span>
+              <span>Erstgespräch buchen</span>
+              <span className={styles.btnHint}>{GESPRAECHSDAUER} Min.</span>
             </button>
-            <span className={styles.metaNote}>Kostenlos, direkt mit dem Gründer</span>
+            <Link href="/terminvereinbarung" className={styles.textLink}>
+              Beispiel für die Übergabe ansehen
+            </Link>
           </div>
 
-          <div
-            className={`${styles.introMeta} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.32s' } as React.CSSProperties}
-          >
-            <span>Unverbindlich</span>
+          <div className={styles.introMeta}>
+            <span>Kostenlos und unverbindlich</span>
             <span className={styles.dot} aria-hidden="true" />
-            <span>Maximal 5 Kunden gleichzeitig</span>
-            <span className={styles.dot} aria-hidden="true" />
-            <span>Erste Termine in 14 Tagen</span>
+            <span>Direkt mit dem Gründer</span>
           </div>
         </div>
 
-        <div
-          className={`${styles.introVisual} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--ry': '28px', '--rd': '0.2s' } as React.CSSProperties}
-        >
+        <div className={styles.introVisual}>
           <Image
             src={nicoSalesCall}
             alt="Nico-Luca Carpantier im Akquisegespräch am Telefon (KI-generiertes Bild)"
             fill
             sizes="(max-width: 1100px) 420px, 34vw"
-            placeholder="blur"
+            placeholder={preview}
+            style={{ objectPosition: 'top center' }}
             priority
             fetchPriority="high"
             {...AI_GENERATED_MEDIA_ATTRS}

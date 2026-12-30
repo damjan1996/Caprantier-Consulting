@@ -1,10 +1,9 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowRight, CheckCircle, MapPin, Target } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CheckCircle, MapPin, Target } from 'lucide-react'
 import PageWrapper from '@/components/ui/PageWrapper'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import SectionCard from '@/components/ui/SectionCard'
-import FadeIn from '@/components/ui/FadeIn'
 import DecorativeParticles from '@/components/ui/DecorativeParticles'
 import { getIndustryBySlug, getAllIndustrySlugs, type IndustryPage } from '@/content/industries'
 import { getCityBySlug } from '@/content/cities'
@@ -41,7 +40,7 @@ function generateIndustryJsonLd(industry: IndustryPage) {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${url}#service`,
-    serviceType: 'B2B Vertriebsagentur',
+    serviceType: 'Telefonische Arbeitgeberakquise für die Festvermittlung',
     name: industry.headline,
     description: industry.metaDescription,
     url,
@@ -57,19 +56,7 @@ function generateIndustryJsonLd(industry: IndustryPage) {
     },
     audience: {
       '@type': 'BusinessAudience',
-      name: industry.shortTitle,
-    },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: industry.headline,
-      itemListElement: industry.approach.map((schritt) => ({
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: schritt.title,
-          description: schritt.text,
-        },
-      })),
+      name: 'Personalvermittler für Festanstellungen',
     },
   }
 }
@@ -82,11 +69,12 @@ export default async function BranchePage({ params }: Props) {
     notFound()
   }
 
+  const isIT = industry.slug === 'it-systemhaeuser'
   const serviceSchema = generateIndustryJsonLd(industry)
   const faqSchema = generateBlogFAQSchema(industry.faqs)
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Startseite', url: businessInfo.website },
-    { name: 'Branchen', url: `${businessInfo.website}/branchen` },
+    { name: 'Fachbereiche', url: `${businessInfo.website}/branchen` },
     { name: industry.shortTitle, url: `${businessInfo.website}/branchen/${industry.slug}` },
   ])
 
@@ -116,12 +104,12 @@ export default async function BranchePage({ params }: Props) {
       />
 
       {/* Hero */}
-      <section className="pt-32 pb-12 md:pt-40 md:pb-16 relative">
+      <section className="pt-24 pb-10 md:pt-36 md:pb-16 relative">
         <DecorativeParticles preset="minimal" />
         <div className="container-custom">
-          <FadeIn className="max-w-3xl">
+          <div className="max-w-3xl">
             <Breadcrumbs
-              items={[{ label: 'Branchen', href: '/branchen' }, { label: industry.shortTitle }]}
+              items={[{ label: 'Fachbereiche', href: '/branchen' }, { label: industry.shortTitle }]}
               className="mb-6"
             />
             <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-medium text-primary mb-6">
@@ -138,37 +126,54 @@ export default async function BranchePage({ params }: Props) {
                 <ArrowRight className="h-5 w-5" />
               </Link>
               <Link
-                href="/leistungen"
+                href={isIT ? '/branchen/personaldienstleister' : '/leistungen'}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-border bg-white text-foreground transition-colors hover:bg-muted"
               >
-                Leistungen und Preise
+                {isIT ? 'Ablauf der Arbeitgeberakquise' : 'Leistungen im Überblick'}
               </Link>
             </div>
-          </FadeIn>
+            {isIT ? (
+              <aside className="mt-8 border-l-2 border-primary/30 pl-4 text-sm leading-relaxed text-muted-foreground">
+                Sie suchen Unterstützung im IT-Vertrieb? Für die Akquise rund um SaaS,
+                KI-Dienstleistungen und Automatisierung besuchen Sie{' '}
+                <a
+                  className="inline-flex items-center gap-1 font-medium text-primary underline underline-offset-4"
+                  href="https://ki-vertriebler.de/"
+                >
+                  ki-vertriebler.de
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                </a>.
+              </aside>
+            ) : (
+              <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+                <Link href="/ueber-uns" className="font-medium text-primary hover:underline">
+                  {businessInfo.owner.name}
+                </Link>{' '}
+                führt die Anrufe persönlich. Er bringt rund drei Jahre Erfahrung in der
+                Personaldienstleistung mit.
+              </p>
+            )}
+          </div>
         </div>
       </section>
 
       {/* Ausgangslage */}
       <section className="section-padding">
         <div className="container-custom">
-          <FadeIn className="max-w-3xl mb-10">
+          <div className="max-w-3xl mb-10">
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-4 leading-[1.15]">
-              Warum Akquise hier anders läuft
+              {industry.contextTitle}
             </h2>
-            <p className="text-muted-foreground">
-              Vier Punkte, die in dieser Branche über das Ergebnis entscheiden – und die kein
-              allgemeiner Vertriebsratgeber abbildet.
-            </p>
-          </FadeIn>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-6">
-            {industry.painPoints.map((punkt, index) => (
-              <FadeIn key={punkt.title} delay={index * 0.1}>
+            {industry.painPoints.map((punkt) => (
+              <div key={punkt.title}>
                 <SectionCard className="h-full">
                   <h3 className="text-lg font-semibold text-foreground mb-3">{punkt.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{punkt.text}</p>
                 </SectionCard>
-              </FadeIn>
+              </div>
             ))}
           </div>
         </div>
@@ -177,15 +182,15 @@ export default async function BranchePage({ params }: Props) {
       {/* Vorgehen */}
       <section className="section-padding bg-muted/50">
         <div className="container-custom">
-          <FadeIn className="max-w-3xl mb-10">
+          <div className="max-w-3xl mb-10">
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-4 leading-[1.15]">
-              So läuft die Zusammenarbeit
+              {industry.approachTitle}
             </h2>
-          </FadeIn>
+          </div>
 
           <div className="grid md:grid-cols-2 gap-6">
             {industry.approach.map((schritt, index) => (
-              <FadeIn key={schritt.title} delay={index * 0.1}>
+              <div key={schritt.title}>
                 <div className="flex gap-4 h-full p-6 rounded-2xl border border-border bg-white">
                   <div className="h-9 w-9 shrink-0 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-semibold">
                     {index + 1}
@@ -195,7 +200,7 @@ export default async function BranchePage({ params }: Props) {
                     <p className="text-sm text-muted-foreground leading-relaxed">{schritt.text}</p>
                   </div>
                 </div>
-              </FadeIn>
+              </div>
             ))}
           </div>
         </div>
@@ -204,13 +209,10 @@ export default async function BranchePage({ params }: Props) {
       {/* Qualifizierung */}
       <section className="section-padding">
         <div className="container-custom">
-          <FadeIn className="max-w-3xl">
+          <div className="max-w-3xl">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 leading-[1.15]">
-              Was wir klären, bevor ein Termin in Ihren Kalender geht
+              {industry.qualificationTitle}
             </h2>
-            <p className="text-muted-foreground mb-8">
-              Ein Termin ohne diese Antworten kostet Sie eine Stunde und bringt keinen Auftrag.
-            </p>
             <ul className="space-y-3">
               {industry.qualification.map((frage) => (
                 <li key={frage} className="flex items-start gap-3">
@@ -219,14 +221,22 @@ export default async function BranchePage({ params }: Props) {
                 </li>
               ))}
             </ul>
-          </FadeIn>
+            <p className="text-muted-foreground mt-8">{industry.handover}</p>
+            <Link
+              href="/terminvereinbarung"
+              className="inline-flex min-h-11 items-center gap-2 text-sm text-primary hover:underline mt-2"
+            >
+              Mehr zur Terminvereinbarung
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* FAQ */}
       <section className="section-padding bg-muted/50">
         <div className="container-custom">
-          <FadeIn className="max-w-3xl mx-auto">
+          <div className="max-w-3xl mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8 leading-[1.15]">
               Häufige Fragen
             </h2>
@@ -238,7 +248,7 @@ export default async function BranchePage({ params }: Props) {
                 </div>
               ))}
             </div>
-          </FadeIn>
+          </div>
         </div>
       </section>
 
@@ -246,9 +256,29 @@ export default async function BranchePage({ params }: Props) {
       <section className="section-padding">
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-10">
-            <FadeIn>
+            <div>
               <h2 className="text-xl font-bold text-foreground mb-5">Zum Weiterlesen</h2>
               <div className="space-y-3">
+                <Link
+                  href="/referenzen"
+                  className="group block p-5 rounded-xl border border-border bg-white transition-colors hover:bg-muted hover:border-primary/30"
+                >
+                  <span className="text-xs text-primary font-medium">Aus der Zusammenarbeit</span>
+                  <h3 className="text-base font-semibold text-foreground mt-1 group-hover:text-primary transition-colors">
+                    Referenzen von Jungwild und Juke Talents
+                  </h3>
+                </Link>
+                {!isIT && (
+                  <Link
+                    href="/branchen/it-systemhaeuser"
+                    className="group block p-5 rounded-xl border border-border bg-white transition-colors hover:bg-muted hover:border-primary/30"
+                  >
+                    <span className="text-xs text-primary font-medium">Beispiel aus der IT-Festvermittlung</span>
+                    <h3 className="text-base font-semibold text-foreground mt-1 group-hover:text-primary transition-colors">
+                      Systemhäuser als Arbeitgeber ansprechen
+                    </h3>
+                  </Link>
+                )}
                 {beitraege.map((post) => (
                   <Link
                     key={post.slug}
@@ -265,12 +295,12 @@ export default async function BranchePage({ params }: Props) {
                   </Link>
                 ))}
               </div>
-            </FadeIn>
+            </div>
 
-            <FadeIn delay={0.15}>
-              <h2 className="text-xl font-bold text-foreground mb-5">Regional</h2>
+            <div>
+              <h2 className="text-xl font-bold text-foreground mb-5">Arbeitgeber nach Region</h2>
               <p className="text-sm text-muted-foreground mb-4">
-                Wir arbeiten deutschlandweit. Für diese Standorte gibt es eigene Übersichten:
+                Wie wir Arbeitgeber in Ihrer Region auswählen, zeigen die Beispiele aus diesen Städten.
               </p>
               <div className="grid sm:grid-cols-2 gap-3">
                 {staedte.map((city) => (
@@ -283,19 +313,22 @@ export default async function BranchePage({ params }: Props) {
                       <MapPin className="h-4 w-4" />
                     </div>
                     <span className="font-medium text-foreground group-hover:text-primary transition-colors">
-                      Kaltakquise {city.name}
+                      Akquise in {city.name}
                     </span>
                   </Link>
                 ))}
               </div>
-              <Link
-                href="/branchen"
-                className="inline-flex items-center gap-2 text-sm text-primary hover:underline mt-6"
-              >
-                Alle Branchenlösungen
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </FadeIn>
+              <div className="mt-4 flex flex-wrap gap-x-6 text-sm text-primary">
+                <Link href="/kaltakquise" className="inline-flex min-h-11 items-center gap-2 hover:underline">
+                  Alle Regionen
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="/branchen" className="inline-flex min-h-11 items-center gap-2 hover:underline">
+                  Weitere Fachbereiche
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

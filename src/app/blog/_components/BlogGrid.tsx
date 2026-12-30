@@ -4,7 +4,6 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Calendar, Clock, ArrowRight, Tag } from 'lucide-react'
-import FadeIn from '@/components/ui/FadeIn'
 import { BlogPostPreview } from '@/lib/blog'
 import { getBlogImage } from '@/lib/blog-images'
 import AiGeneratedBadge from '@/components/ui/AiGeneratedBadge'
@@ -51,11 +50,13 @@ export default function BlogGrid({ posts, categories }: BlogGridProps) {
       {/* Categories */}
       <section className="pb-8">
         <div className="container-custom">
-          <FadeIn delay={0}>
+          <div>
             <div className="flex flex-wrap justify-center gap-2">
               <button
+                type="button"
+                aria-pressed={selectedCategory === null}
                 onClick={() => selectCategory(null)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-150 ${
+                className={`inline-flex min-h-11 items-center px-4 py-2 rounded-full text-sm font-medium transition-colors duration-150 ${
                   selectedCategory === null
                     ? 'bg-primary/20 text-primary border border-primary/30'
                     : 'bg-muted text-muted-foreground border border-border hover:bg-muted hover:text-foreground'
@@ -66,8 +67,10 @@ export default function BlogGrid({ posts, categories }: BlogGridProps) {
               {categories.map((category) => (
                 <button
                   key={category}
+                  type="button"
+                  aria-pressed={selectedCategory === category}
                   onClick={() => selectCategory(category)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-150 ${
+                  className={`inline-flex min-h-11 items-center px-4 py-2 rounded-full text-sm font-medium transition-colors duration-150 ${
                     selectedCategory === category
                       ? 'bg-primary/20 text-primary border border-primary/30'
                       : 'bg-muted text-muted-foreground border border-border hover:bg-muted hover:text-foreground'
@@ -77,7 +80,7 @@ export default function BlogGrid({ posts, categories }: BlogGridProps) {
                 </button>
               ))}
             </div>
-          </FadeIn>
+          </div>
         </div>
       </section>
 
@@ -91,10 +94,8 @@ export default function BlogGrid({ posts, categories }: BlogGridProps) {
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredPosts.map((post, index) => (
-                <FadeIn
-                  key={post.slug}
-                  delay={index < 6 ? Math.min(index * 0.03, 0.15) : 0}
-                >
+                <div
+                  key={post.slug}>
                   <Link href={`/blog/${post.slug}`} className="group block h-full">
                     <article className="relative h-full rounded-2xl border border-border bg-white transition-[background-color,border-color] duration-200 hover:bg-muted hover:border-primary/30 md:hover:shadow-xl md:hover:shadow-primary/5 md:hover:-translate-y-1 md:transition-all overflow-hidden">
                       {/* Image */}
@@ -118,7 +119,7 @@ export default function BlogGrid({ posts, categories }: BlogGridProps) {
                           {post.featured && (
                             <div className="absolute top-3 right-3">
                               <span className="px-2 py-1 text-xs font-medium bg-primary/90 text-white rounded-full backdrop-blur-xs">
-                                Featured
+                                Lesetipp
                               </span>
                             </div>
                           )}
@@ -166,15 +167,15 @@ export default function BlogGrid({ posts, categories }: BlogGridProps) {
                       </div>
                     </article>
                   </Link>
-                </FadeIn>
+                </div>
               ))}
             </div>
           )}
 
           {/* Results Info */}
           {filteredPosts.length > 0 && (
-            <p className="mt-6 text-center text-sm text-muted-foreground">
-              {filteredPosts.length} {filteredPosts.length === 1 ? 'Artikel' : 'Artikel'}
+            <p role="status" className="mt-6 text-center text-sm text-muted-foreground">
+              {filteredPosts.length} Artikel
             </p>
           )}
         </div>

@@ -83,11 +83,11 @@ export const priceModels: PriceModel[] = [
     key: 'pilot',
     name: 'Pilotprojekt',
     eignung:
-      'Der Einstieg. Ein festes Kontingent von 10–15 qualifizierten Terminen über einen Monat, mit dem sich die Zielgruppe testen lässt.',
+      'Testen Sie für einen Beruf oder eine Region, wie Arbeitgeber auf Ihre Personalvermittlung reagieren.',
     preis: null,
     einheit: 'einmalig',
     leistungen: [
-      'Zielgruppendefinition mit dem Auftraggeber',
+      'Auswahl der Arbeitgeber und Ausschluss Ihrer Bestandskunden',
       'Listenaufbau aus öffentlich zugänglichen Anlässen',
       'Gesprächsgerüst, Qualifizierungsfragen, Terminkriterien',
       '10–15 qualifizierte Termine im Projektmonat',
@@ -95,13 +95,13 @@ export const priceModels: PriceModel[] = [
       'Auftragsverarbeitungsvertrag nach Art. 28 DSGVO',
     ],
     grenze:
-      'Ein Monat zeigt, ob die Zielgruppe trägt. Nicht alle Termine finden innerhalb dieser 30 Tage statt, je nach Branche und Verfügbarkeit der Entscheider liegen manche einige Wochen später; das Ergebnis lässt sich deshalb oft erst nach etwa zwei Monaten vollständig bewerten. Die Termine kommen dabei nicht gleichmäßig: Die erste Woche geht für Liste und Kalibrierung drauf.',
+      'Manche vereinbarten Termine finden erst nach dem Projektmonat statt. Bewerten Sie den Test deshalb auch danach, wie viele Arbeitgeber tatsächlich Kandidatenvorschläge anfordern.',
   },
   {
     key: 'retainer',
     name: 'Laufende Akquise',
     eignung:
-      'Das Modell für kontinuierliche Neukundengewinnung, wenn das Angebot validiert ist. Vereinbart wird eine feste Terminzahl pro Monat.',
+      'Für Personalvermittler, die jeden Monat mit neuen Arbeitgebern über offene Stellen sprechen möchten.',
     preis: null,
     einheit: 'pro Monat',
     leistungen: [
@@ -113,7 +113,7 @@ export const priceModels: PriceModel[] = [
       'Reporting nach Absprache',
     ],
     grenze:
-      'Sinnvoll erst, wenn intern Kapazität besteht, die Termine innerhalb weniger Tage wahrzunehmen. Termine, die niemand annimmt, sind der häufigste Grund für abgebrochene Kampagnen.',
+      'Planen Sie Zeit für die Gespräche und das Nachfassen ein. Ein Arbeitgeber mit einer offenen Stelle möchte oft zeitnah erste Profile sehen.',
     hervorgehoben: true,
   },
   {
@@ -125,12 +125,12 @@ export const priceModels: PriceModel[] = [
     einheit: 'pro Termin',
     leistungen: [
       'Schriftliche Definition des qualifizierten Termins vor Projektbeginn',
-      'Kriterien: Rolle, erkennbarer Bedarf, Zeithorizont',
+      'Entscheidungsbefugnis, konkrete Festanstellung und Interesse an Vorschlägen',
       'Nachbesserung, wenn ein Termin die Kriterien nicht erfüllt',
       'Abrechnung nach stattgefundenen, nicht nach vereinbarten Terminen',
     ],
     grenze:
-      'Dieses Modell setzt einen Anreiz zur Menge. Es funktioniert nur mit einer messbaren Terminqualität im Vertrag – ohne die entsteht Streit statt Pipeline.',
+      'Ein Termin ist noch kein Vermittlungsauftrag. Wir legen vorab gemeinsam fest, welchen Bedarf der Arbeitgeber bestätigen muss.',
   },
 ]
 
@@ -162,7 +162,7 @@ export function generateOfferSchema(basisUrl: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'OfferCatalog',
-    name: 'Preismodelle B2B-Vertriebsunterstützung',
+    name: 'Preismodelle für Arbeitgeberakquise',
     url: `${basisUrl}/leistungen`,
     itemListElement: freigegeben.map((modell) => ({
       '@type': 'Offer',

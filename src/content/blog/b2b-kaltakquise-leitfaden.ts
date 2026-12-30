@@ -14,12 +14,12 @@ import type { BlogPost } from '@/lib/blog-types'
 
 export const b2bKaltakquiseLeitfaden: BlogPost = {
   slug: 'b2b-kaltakquise-leitfaden',
-  title: 'B2B-Kaltakquise: Leitfaden für das Telefongespräch',
+  title: 'Leitfaden für die B2B-Kaltakquise am Telefon',
   description:
-    'B2B-Kaltakquise am Telefon, Schritt für Schritt: Liste, Anrufzeiten, Gatekeeper, Einstieg, Einwände und Mailbox – mit dem rechtlichen Rahmen nach § 7 UWG.',
+    'Bereiten Sie den ersten Anruf im B2B vor. So wählen Sie Arbeitgeber und Ansprechpartner aus, steigen ins Gespräch ein und vereinbaren den nächsten Schritt.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-18',
-  updatedAt: '2026-09-10',
+  updatedAt: '2026-12-30',
   category: 'Kaltakquise',
   tags: [
     'B2B Kaltakquise',
@@ -37,7 +37,7 @@ export const b2bKaltakquiseLeitfaden: BlogPost = {
     {
       question: 'Ist B2B-Kaltakquise am Telefon in Deutschland erlaubt?',
       answer:
-        'Gegenüber Unternehmen ja, sofern eine mutmaßliche Einwilligung vorliegt. § 7 Abs. 2 Nr. 1 UWG verlangt beim Verbraucher eine vorherige ausdrückliche Einwilligung, beim sonstigen Marktteilnehmer dagegen nur eine zumindest mutmaßliche. Diese liegt vor, wenn das Angebot einen konkreten sachlichen Bezug zur Geschäftstätigkeit des Angerufenen hat. Für Werbe-E-Mails gilt diese Erleichterung nicht.',
+        'Gegenüber Unternehmen ja, sofern eine mutmaßliche Einwilligung vorliegt. § 7 Abs. 2 Nr. 1 UWG verlangt beim Verbraucher eine vorherige ausdrückliche Einwilligung, beim sonstigen Marktteilnehmer dagegen nur eine zumindest mutmaßliche. Konkrete Umstände müssen vor dem Anruf dafür sprechen, dass der Angerufene gerade mit dem telefonischen Angebot einverstanden ist. Für Werbe-E-Mails gilt diese Erleichterung nicht.',
     },
     {
       question: 'Wann ist die beste Zeit für einen Akquiseanruf?',
@@ -69,7 +69,7 @@ Dieser Leitfaden führt durch den vollständigen Ablauf: rechtlicher Rahmen, Lis
 
 Maßgeblich ist [§ 7 Abs. 2 Nr. 1 UWG](https://www.gesetze-im-internet.de/uwg_2004/__7.html). Die Vorschrift unterscheidet ausdrücklich zwei Fälle: Werbung "mit einem Telefonanruf gegenüber einem Verbraucher ohne dessen vorherige ausdrückliche Einwilligung oder gegenüber einem sonstigen Marktteilnehmer ohne dessen zumindest mutmaßliche Einwilligung".
 
-Der Unterschied ist die Grundlage des gesamten B2B-Telefonvertriebs. Beim Verbraucher braucht es ein aktives Ja vor dem Anruf. Beim Unternehmen genügt die mutmaßliche Einwilligung – die Annahme, dass ein Anruf im geschäftlichen Interesse des Angerufenen liegt, weil das Angebot einen konkreten sachlichen Bezug zu seiner Tätigkeit hat.
+Der Unterschied ist die Grundlage des gesamten B2B-Telefonvertriebs. Beim Verbraucher braucht es ein aktives Ja vor dem Anruf. Beim Unternehmen genügt die mutmaßliche Einwilligung. Konkrete Umstände müssen bereits vor dem Anruf für ein Interesse an gerade dieser telefonischen Ansprache sprechen. Ein bloßer Branchenbezug reicht dafür nicht.
 
 Diese Erleichterung gilt **nur für den Anruf**. Für Werbe-E-Mails ohne vorherige Einwilligung gibt es sie nicht. Wer den Unterschied verwischt, riskiert Abmahnungen. Die Details, die Beweislast und die Frage, wie weit der sachliche Bezug reicht, stehen im [Beitrag zu den rechtlichen Grundlagen der Kaltakquise](/blog/kaltakquise-rechtliche-grundlagen).
 
@@ -86,7 +86,9 @@ Eine belastbare Liste beantwortet vor dem ersten Anruf vier Fragen:
 
 Wer diese vier Fragen nicht beantworten kann, sollte nicht mit dem Wählen anfangen. Die Zeit ist in der Recherche besser investiert. Beim Aufbau der Kriterien hilft der Beitrag zur [Lead-Qualifizierung nach BANT](/blog/bant-methode-erklaert).
 
-Wie verschieden die Antworten ausfallen, zeigt der [Beitrag zur Akquise nach Branche](/blog/akquise-nach-branche-b2b-dienstleister) für Agenturen, Beratungen, Maschinenbau und Startups. Für Systemhäuser, Managed Service Provider und SaaS-Anbieter gibt es einen eigenen Beitrag zur [Akquise für IT-Dienstleister](/blog/leadgenerierung-it-dienstleister).
+In der Festvermittlung liefert eine Stellenanzeige einen ersten Hinweis. Ob der Arbeitgeber für diese Stelle auch externe Kandidatenvorschläge prüfen würde, müssen Sie getrennt klären. Der [Leitfaden zur Arbeitgeberakquise für Personalvermittler](/blog/arbeitgeber-gewinnen-personalvermittlung) zeigt das an einem Telefongespräch mit einer Personalleiterin.
+
+Weitere Beispiele finden Sie im [Branchenvergleich](/blog/akquise-nach-branche-b2b-dienstleister) und im Beitrag zur [Akquise für IT-Dienstleister](/blog/leadgenerierung-it-dienstleister).
 
 ## Anrufzeiten: messen statt glauben
 
@@ -178,7 +180,7 @@ Drei Regeln haben sich bewährt: das Datum nennen, den Anlass notieren, und beim
 
 Kaltakquise funktioniert, wenn sie regelmäßig stattfindet. Genau daran scheitert sie in kleinen und mittleren Unternehmen: Nach zwei guten Monaten ist die Pipeline voll, die Akquise pausiert, und drei Monate später ist sie leer. Wer diesen Zyklus kennt, hat entweder ein Kapazitäts- oder ein Prozessproblem – und beides löst sich nicht durch ein besseres Skript.
 
-Ein Weg heraus ist, die Akquise auszulagern. Was das kostet und welche Modelle es gibt, steht im [Beitrag zu den Kosten von Vertriebsoutsourcing](/blog/vertrieb-auslagern-kosten-vorteile). Der andere ist eine eigene Stelle; wann sie sich rechnet und was die ersten 90 Tage entscheiden, steht im [Beitrag zum Aufbau eines Vertriebsteams](/blog/vertriebsteam-aufbauen-recruiting). Wie wir das konkret umsetzen, steht auf der Seite zu [unseren Leistungen](/leistungen); für das Rheinland gibt es eine eigene Übersicht zur [Kaltakquise in Köln](/kaltakquise/koeln).
+Vergleichen Sie die [Kosten einer ausgelagerten Akquise](/blog/vertrieb-auslagern-kosten-vorteile) mit dem [Aufbau eines eigenen Vertriebsteams](/blog/vertriebsteam-aufbauen-recruiting). Wenn Sie in Festanstellung vermitteln, finden Sie hier den [Ablauf der Arbeitgeberakquise](/leistungen) und ein regionales Beispiel zur [Telefonakquise in Köln](/kaltakquise/koeln).
 
 ## Quellen
 

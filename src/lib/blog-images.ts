@@ -13,6 +13,7 @@
 
 import { StaticImageData } from 'next/image'
 
+import arbeitgeberGespraech from '@/../public/images/blog/discovery-call.webp'
 import b2bKaltakquise from '@/../public/images/blog/b2b-kaltakquise.webp'
 import vertriebAuslagern from '@/../public/images/blog/vertrieb-auslagern.webp'
 import vertriebsagenturFinden from '@/../public/images/blog/vertriebsagentur-finden.webp'
@@ -29,6 +30,7 @@ import kiB2bVertrieb from '@/../public/images/blog/ki-b2b-vertrieb.webp'
 
 /** Zuordnung Slug -> Beitragsbild. Muss zu `image` im Beitrag passen. */
 const blogImages: Record<string, StaticImageData> = {
+  'arbeitgeber-gewinnen-personalvermittlung': arbeitgeberGespraech,
   'b2b-kaltakquise-leitfaden': b2bKaltakquise,
   'vertrieb-auslagern-kosten-vorteile': vertriebAuslagern,
   'vertriebsagentur-finden-checkliste': vertriebsagenturFinden,

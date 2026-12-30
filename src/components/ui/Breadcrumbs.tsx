@@ -1,5 +1,3 @@
-'use client'
-
 import Link from 'next/link'
 import { ChevronRight, Home } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -18,27 +16,27 @@ export default function Breadcrumbs({ items, className }: BreadcrumbsProps) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className={cn('flex items-center gap-1 text-sm', className)}
+      className={cn('flex flex-wrap items-center gap-x-1 gap-y-2 text-sm', className)}
     >
       <Link
         href="/"
-        className="flex items-center gap-1 text-muted-foreground hover:text-primary transition-colors"
+        className="-my-3 -mx-3 flex size-11 shrink-0 items-center justify-center text-muted-foreground hover:text-primary transition-colors"
         aria-label="Startseite"
       >
         <Home className="h-4 w-4" />
       </Link>
       {items.map((item, index) => (
-        <span key={index} className="flex items-center gap-1">
-          <ChevronRight className="h-4 w-4 text-muted-foreground" />
+        <span key={index} className="flex max-w-full items-center gap-1">
+          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
           {item.href ? (
             <Link
               href={item.href}
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="-my-3 inline-flex min-h-11 items-center whitespace-nowrap text-muted-foreground hover:text-primary transition-colors"
             >
               {item.label}
             </Link>
           ) : (
-            <span className="text-foreground font-medium">{item.label}</span>
+            <span className="font-medium text-foreground hyphens-auto" aria-current="page">{item.label}</span>
           )}
         </span>
       ))}

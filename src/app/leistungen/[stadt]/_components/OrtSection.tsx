@@ -1,7 +1,4 @@
-'use client'
-
 import type { City } from '@/content/cities'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './stadt.module.css'
 
 /**
@@ -23,15 +20,14 @@ import styles from './stadt.module.css'
  * den Kontrast besteht (Designleitfaden § 2.3).
  */
 export default function OrtSection({ city }: { city: City }) {
-  const { ref, isIn } = useReveal<HTMLElement>()
   const lokal = city.lokal ?? {}
   const titel =
-    lokal.neukundengewinnung?.titel ?? `Was die Akquise in ${city.name} anders macht.`
+    lokal.neukundengewinnung?.titel ?? `Welche Arbeitgeber kommen in ${city.name} infrage?`
 
   const bloecke = [
     lokal.branchen?.length
       ? {
-          titel: 'Branchen, für die wir hier arbeiten',
+          titel: 'Branchen der Arbeitgeber',
           inhalt: (
             <ul className={styles.ortListe}>
               {lokal.branchen.map((branche) => (
@@ -58,31 +54,22 @@ export default function OrtSection({ city }: { city: City }) {
   ].filter((block) => block !== null)
 
   return (
-    <section id="vor-ort" ref={ref} className={styles.section} aria-labelledby="vor-ort-title">
+    <section id="vor-ort" className={styles.section} aria-labelledby="vor-ort-title">
       <div className={styles.regionHead}>
-        <div
-          className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-        >
-          Neukundengewinnung in {city.name}
+        <div className={styles.eyebrow}>
+          Arbeitgeberakquise in {city.name}
         </div>
 
         <h2
           id="vor-ort-title"
-          className={`${styles.h2} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.08s' } as React.CSSProperties}
+          className={styles.h2}
         >
           {titel}
         </h2>
       </div>
 
       {lokal.neukundengewinnung && (
-        <div
-          className={`${styles.ortText} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--ry': '20px', '--rd': '0.16s' } as React.CSSProperties}
-        >
+        <div className={styles.ortText}>
           {lokal.neukundengewinnung.absaetze.map((absatz) => (
             <p key={absatz} className={styles.ortAbsatz}>
               {absatz}
@@ -92,11 +79,7 @@ export default function OrtSection({ city }: { city: City }) {
       )}
 
       {bloecke.length > 0 && (
-        <div
-          className={`${styles.ortBloecke} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--ry': '20px', '--rd': '0.24s' } as React.CSSProperties}
-        >
+        <div className={styles.ortBloecke}>
           {bloecke.map((block) => (
             <div key={block.titel} className={styles.regionCol}>
               <span className={styles.eyebrow}>{block.titel}</span>

@@ -10,8 +10,8 @@ import type { RailSection } from '@/components/seite/SectionRail'
 export const KONTAKT_SECTIONS: RailSection[] = [
   { id: 'einstieg', label: 'Einstieg' },
   { id: 'wege', label: 'Drei Wege' },
-  { id: 'abgrenzung', label: 'Wofür nicht' },
   { id: 'formular', label: 'Formular' },
+  { id: 'abgrenzung', label: 'Zielgruppe' },
   { id: 'danach', label: 'Danach' },
   { id: 'termin', label: 'Termin' },
 ]

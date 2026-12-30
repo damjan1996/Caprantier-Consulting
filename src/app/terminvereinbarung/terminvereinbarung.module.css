@@ -1,0 +1,6 @@
+.intro { container-type: inline-size; }
+
+.intro > h1:first-child {
+  font-size: clamp(1.75rem, 9.8cqi, 3.625rem);
+  overflow-wrap: break-word;
+}

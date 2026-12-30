@@ -1,26 +1,4 @@
-/*
- * Kaltakquise nach Stadt — Seitenstylesheet.
- *
- * Eine Vorlage, fünfzehn Adressen. Enthält nur, was diese Seitenfamilie eigen
- * hat; Token, Textgerüst, Klebe-Bühne, Schaltflächen, Einblendungen und
- * Fortschrittsleiste kommen aus `src/components/seite/basis.module.css`.
- *
- * Aufbau (sechs Abschnitte, zwei davon als Bühne):
- *   Einstieg    Fluss, gut zwei Drittel Bildschirmhöhe, rechts die Dokumentation
- *   Markt       Bühne, drei Einträge — der ortsbezogene Teil der Seite
- *   Recht       Fluss, dunkle Karte
- *   Fragen      Fluss, sechs Fragen zum Aufklappen
- *   Umgebung    Fluss, Nachbarorte und Branchen
- *   Termin      Bühne, dunkle Abschlusskarte
- *
- * Warum die Fragen **keine** Bühne sind, obwohl die Startseite ihre neun
- * Fragen auf eine stellt: Drei der sechs Antworten geben den Ortstext wieder,
- * den der Abschnitt „Markt“ bereits sichtbar zeigt. Eingeklappt ist diese
- * Überschneidung harmlos — wer die Frage öffnet, hat sie gestellt. Offen auf
- * einer Bühne wäre sie das Gegenteil: derselbe Absatz ein zweites Mal, nur
- * langsamer. Der Designleitfaden § 5.2 nennt dafür das Maß: Einträge zum
- * Nachschlagen gehören nebeneinander, nicht nacheinander.
- */
+/* Kaltakquise nach Stadt — Seitenstylesheet. */
 
 /* ------------------------------------------------- Grundlage einbinden */
 
@@ -38,22 +16,6 @@
 
 .actionRow {
   composes: actionRow from '../../../../components/seite/basis.module.css';
-}
-
-.btnDark {
-  composes: btnDark from '../../../../components/seite/basis.module.css';
-}
-
-.btnHint {
-  composes: btnHint from '../../../../components/seite/basis.module.css';
-}
-
-.btnPrimary {
-  composes: btnPrimary from '../../../../components/seite/basis.module.css';
-}
-
-.btnSmall {
-  composes: btnSmall from '../../../../components/seite/basis.module.css';
 }
 
 .dot {
@@ -84,14 +46,6 @@
   composes: pinAction from '../../../../components/seite/basis.module.css';
 }
 
-.reveal {
-  composes: reveal from '../../../../components/seite/basis.module.css';
-}
-
-.revealIn {
-  composes: revealIn from '../../../../components/seite/basis.module.css';
-}
-
 .sceneAside {
   composes: sceneAside from '../../../../components/seite/basis.module.css';
 }
@@ -108,32 +62,12 @@
   composes: sceneItem from '../../../../components/seite/basis.module.css';
 }
 
-.sceneItemDone {
-  composes: sceneItemDone from '../../../../components/seite/basis.module.css';
-}
-
-.sceneItemOn {
-  composes: sceneItemOn from '../../../../components/seite/basis.module.css';
-}
-
-.sceneRail {
-  composes: sceneRail from '../../../../components/seite/basis.module.css';
-}
-
-.sceneRailFill {
-  composes: sceneRailFill from '../../../../components/seite/basis.module.css';
-}
-
 .sceneSlot {
   composes: sceneSlot from '../../../../components/seite/basis.module.css';
 }
 
 .sceneStage {
   composes: sceneStage from '../../../../components/seite/basis.module.css';
-}
-
-.sceneWrap {
-  composes: sceneWrap from '../../../../components/seite/basis.module.css';
 }
 
 .section {
@@ -146,13 +80,6 @@
 
 /* ------------------------------------------------------------------ Einstieg */
 
-/*
- * Kein bildschirmfüllender Klebe-Einstieg.
- *
- * Wer hier ankommt, kommt aus der Suche nach „Kaltakquise Agentur <Stadt>“
- * und will zwei Dinge wissen: ob das hier stattfindet und ob es zulässig ist.
- * Der Einstieg beantwortet das Erste und gibt den Weg nach unten frei.
- */
 .intro {
   max-width: var(--page-max);
   margin-inline: auto;
@@ -202,14 +129,7 @@
   color: var(--ink-3);
 }
 
-/*
- * Das Schaubild des Einstiegs: was zu jedem Kontakt festgehalten wird.
- *
- * Bewusst kein Porträt und kein Stadtbild. Die Seite behauptet, dass jeder
- * Anruf einen dokumentierten Anlass hat — dann soll sie die Dokumentation
- * zeigen, statt sie zu beschreiben. Vier Zeilen, keine erfundenen Zahlen,
- * keine Quote: Eine Beispielquote hier wäre eine Zusage, die niemand hält.
- */
+/* Drei Voraussetzungen für den Arbeitgebertermin. */
 .introDoc {
   display: flex;
   flex-direction: column;
@@ -258,39 +178,26 @@
   line-height: 1.5;
   color: var(--ink-3);
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
 .introDocNote {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.45;
-  color: var(--ink-5);
+  color: var(--ink-3);
 }
 
 /* ------------------------------------------------------------ Markt vor Ort */
 
 /*
- * Drei Einträge, in der Reihenfolge, in der die Fragen kommen: Wer sitzt hier,
- * wen rufen wir davon an, wann nehmen die ab. Das ist der einzige Abschnitt,
- * den keine zweite Seite dieser Domain so hat — die Texte stammen je Stadt aus
+ * Branchen, Entscheider und Stellenbeispiel stammen je Stadt aus
  * `src/content/city-acquisition.ts` und werden von
  * `scripts/check-content-duplication.mjs` gegeneinander geprüft.
  */
 .sceneMarkt {
   padding: 0;
   border-top: 1px solid var(--line-soft);
-  --scene-cols: minmax(0, 5fr) minmax(0, 7fr);
-  /* Gemessen über acht Fenstergrössen und alle fünfzehn Städte: höchste
-     Karte 391px (Köln bei 1920×1080 — längster Markttext, vier Leitbranchen
-     in zwei Zeilen), 343px auf flachen Fenstern. Unter- und Obergrenze liegen
-     knapp darüber; eine zu grosse Angabe hinterlässt Leerraum unter der
-     Karte, eine zu kleine lässt sie aus der Bühne ragen. */
-  --scene-slot: clamp(350px, 44vh, 400px);
-  /* Drei Einträge. */
-  --scene-height: 420vh;
 }
 
 .marktCard {
@@ -340,9 +247,7 @@
   line-height: 1.6;
   color: var(--ink-2);
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -360,14 +265,6 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 6px 12px;
-}
-
-.marktNote {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--ink-4);
-  text-wrap: pretty;
 }
 
 /* --------------------------------------------------------- Rechtlicher Rahmen */
@@ -416,9 +313,7 @@
   color: rgba(255, 255, 255, 0.75);
   max-width: 36em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -427,10 +322,6 @@
   font-weight: 600;
 }
 
-/*
- * Drei Fälle nebeneinander, nicht nacheinander: Sie gehören zum Vergleich,
- * und genau dafür sagt der Designleitfaden § 5.2 „keine Bühne“.
- */
 .rechtGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

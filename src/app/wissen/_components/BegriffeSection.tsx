@@ -1,8 +1,5 @@
-'use client'
-
 import Link from 'next/link'
 import { glossarBegriffe } from '@/content/glossar'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './wissen.module.css'
 
 /**
@@ -20,42 +17,27 @@ import styles from './wissen.module.css'
  * beim ersten Redigieren still auseinandergelaufen (Baukasten § 8.3).
  */
 export default function BegriffeSection() {
-  const { ref, isIn } = useReveal<HTMLElement>()
-
   return (
-    <section id="begriffe" ref={ref} className={styles.section} aria-labelledby="begriffe-title">
+    <section id="begriffe" className={styles.section} aria-labelledby="begriffe-title">
       <div className={styles.listHead}>
-        <div
-          className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-        >
+        <div className={styles.eyebrow}>
           Begriffe
         </div>
 
         <h2
           id="begriffe-title"
-          className={`${styles.h2} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.08s' } as React.CSSProperties}
+          className={styles.h2}
         >
-          Die Abkürzungen des B2B-Vertriebs, in je zwei Sätzen erklärt.
+          Von der Arbeitgeberakquise bis zur Besetzungsquote.
         </h2>
 
-        <p
-          className={`${styles.lead} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.16s' } as React.CSSProperties}
-        >
-          Von BANT über SDR bis Warmakquise. Im Glossar steht zu jedem Begriff die ausführliche
+        <p className={styles.lead}>
+          Im Glossar steht zu jedem Begriff die ausführliche
           Erklärung, bei einigen dazu der passende Beitrag.
         </p>
       </div>
 
-      <div
-        className={`${styles.begriffGrid} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '20px', '--rd': '0.22s' } as React.CSSProperties}
-      >
+      <div className={styles.begriffGrid}>
         {glossarBegriffe.map((begriff) => (
           <Link
             key={begriff.id}
@@ -71,11 +53,7 @@ export default function BegriffeSection() {
         ))}
       </div>
 
-      <div
-        className={`${styles.listFoot} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--rd': '0.3s' } as React.CSSProperties}
-      >
+      <div className={styles.listFoot}>
         <Link href="/glossar" className={styles.textLink}>
           Zum vollständigen Glossar
         </Link>

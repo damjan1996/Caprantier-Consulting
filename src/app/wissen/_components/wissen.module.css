@@ -1,27 +1,4 @@
-/*
- * Wissen — Einstieg in Beiträge, Videos und Begriffe.
- *
- * Enthält nur, was diese Seite eigen hat. Token, Textgerüst, Klebe-Bühne,
- * Schaltflächen, Einblendungen und Fortschrittsleiste kommen aus
- * `src/components/seite/basis.module.css`.
- *
- * Aufbau (sechs Abschnitte, zwei davon als Bühne):
- *   Einstieg   Fluss, knapp eine Bildschirmhöhe, ohne Schaubild
- *   Beiträge   Fluss, Liste der neuesten Texte
- *   Videos     Fluss, drei Karten mit Vorschaubild
- *   Begriffe   Fluss, dichtes Kartenfeld
- *   Haltung    Bühne, drei Einträge: wie diese Texte entstehen
- *   Termin     Bühne, dunkle Abschlusskarte
- *
- * Drei Listenabschnitte hintereinander wären sonst dreimal dieselbe Kachel.
- * Deshalb bekommt jeder eine eigene Textur: die Beiträge eine Zeilenliste, die
- * Videos Karten mit Bild, die Begriffe ein dichtes Feld. Gleiche Familie,
- * unterschiedlicher Griff.
- *
- * Der Designleitfaden § 9.1 sagt für Wissensseiten „keine Bühne“ — das gilt
- * für den **Beitrag**, wo Lesbarkeit trägt. Diese Seite ist kein Beitrag,
- * sondern ein Familien-Einstieg; sie folgt dem Zuschnitt daneben.
- */
+/* Wissen — Einstieg in Beiträge, Videos und Begriffe. */
 
 /* ------------------------------------------------- Grundlage einbinden */
 
@@ -69,14 +46,6 @@
   composes: pinAction from '../../../components/seite/basis.module.css';
 }
 
-.reveal {
-  composes: reveal from '../../../components/seite/basis.module.css';
-}
-
-.revealIn {
-  composes: revealIn from '../../../components/seite/basis.module.css';
-}
-
 .sceneAside {
   composes: sceneAside from '../../../components/seite/basis.module.css';
 }
@@ -93,32 +62,12 @@
   composes: sceneItem from '../../../components/seite/basis.module.css';
 }
 
-.sceneItemDone {
-  composes: sceneItemDone from '../../../components/seite/basis.module.css';
-}
-
-.sceneItemOn {
-  composes: sceneItemOn from '../../../components/seite/basis.module.css';
-}
-
-.sceneRail {
-  composes: sceneRail from '../../../components/seite/basis.module.css';
-}
-
-.sceneRailFill {
-  composes: sceneRailFill from '../../../components/seite/basis.module.css';
-}
-
 .sceneSlot {
   composes: sceneSlot from '../../../components/seite/basis.module.css';
 }
 
 .sceneStage {
   composes: sceneStage from '../../../components/seite/basis.module.css';
-}
-
-.sceneWrap {
-  composes: sceneWrap from '../../../components/seite/basis.module.css';
 }
 
 .section {
@@ -247,9 +196,7 @@
   color: var(--ink-3);
   max-width: 52em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -310,16 +257,6 @@
 .videoDatum {
   font-size: 12.5px;
   color: var(--ink-4);
-}
-
-/* Wenn der Kanal-Feed nicht antwortet, bleibt der Abschnitt stehen — mit dem
-   Verweis statt mit einer leeren Fläche. */
-.videoLeer {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--ink-3);
-  max-width: 42em;
 }
 
 /* ------------------------------------------------------------------ Begriffe */
@@ -387,13 +324,6 @@
 .sceneHaltung {
   padding: 0;
   border-top: 1px solid var(--line-soft);
-  --scene-cols: minmax(0, 5fr) minmax(0, 7fr);
-  /* Gemessen über acht Fenstergrössen: höchste Karte 325px (1920×1080, dort
-     steht die grösste Schrift), 267px auf flachen Fenstern. Der erste Wert
-     war geschätzt und bei vier Grössen zu klein. */
-  --scene-slot: clamp(275px, 36vh, 332px);
-  /* Drei Einträge. */
-  --scene-height: 420vh;
 }
 
 .haltCard {
@@ -428,9 +358,7 @@
   line-height: 1.6;
   color: var(--ink-2);
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -450,23 +378,10 @@
 .sceneTermin {
   padding: 0;
   border-top: 1px solid var(--line-soft);
-  --scene-cols: minmax(0, 7fr) minmax(0, 5fr);
-  /* Gemessen: höchster Punkt 100px. */
-  --scene-slot: clamp(102px, 12vh, 110px);
-  --scene-height: 400vh;
-}
-
-.sceneTermin .sceneStage {
-  padding-bottom: clamp(16px, 3vh, 40px);
 }
 
 .sceneTermin .sceneCopy {
   gap: clamp(20px, 3.4vh, 36px);
-}
-
-/* Auf dunklem Grund wäre die helle Spur schon gefüllt. */
-.sceneTermin .sceneRail {
-  background: rgba(255, 255, 255, 0.16);
 }
 
 .closeCard {
@@ -476,7 +391,6 @@
   background: var(--dark);
   color: #fff;
   padding: clamp(24px, 3.8vh, 64px) clamp(24px, 4vw, 72px);
-  min-height: min(72vh, 720px);
   gap: clamp(28px, 4vw, 72px);
 }
 
@@ -501,9 +415,7 @@
   color: rgba(255, 255, 255, 0.75);
   max-width: 32em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -579,12 +491,6 @@
 }
 
 /* ------------------------------------------------------------------ Umbrüche */
-
-@media (max-width: 1100px) {
-  .sceneTermin .sceneStage {
-    padding-bottom: var(--section-y);
-  }
-}
 
 @media (max-height: 760px) {
   .closeCard {

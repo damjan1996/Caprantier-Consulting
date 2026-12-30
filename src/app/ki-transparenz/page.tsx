@@ -1,14 +1,11 @@
-'use client'
-
 import Link from 'next/link'
-import { Sparkles, Bot, ImageIcon, Mic, Scale, UserCheck } from 'lucide-react'
+import { Sparkles, Bot, ImageIcon, Scale, UserCheck } from 'lucide-react'
 import PageWrapper from '@/components/ui/PageWrapper'
 import PageHero from '@/components/ui/PageHero'
 import SectionCard from '@/components/ui/SectionCard'
-import FadeIn from '@/components/ui/FadeIn'
 
 const AI_IMAGE_LOCATIONS = [
-  'Startseite — Hero-Bild und Bild im Abschnitt „Über uns“',
+  'Startseite — Porträts von Nico-Luca Carpantier im Einstieg und im Abschnitt „Ihr Ansprechpartner“',
   'Leistungen — Hero-Bild',
   'Leistungen in Ihrer Stadt — Hero-Bild',
   'Über uns — Hero-Bild und Porträt',
@@ -33,7 +30,7 @@ export default function KiTransparenzPage() {
       <section className="section-padding relative">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto space-y-6">
-            <FadeIn delay={0.1}>
+            <div>
               <SectionCard
                 icon={ImageIcon}
                 iconColor="text-purple-400"
@@ -69,33 +66,10 @@ export default function KiTransparenzPage() {
                   </p>
                 </div>
               </SectionCard>
-            </FadeIn>
+            </div>
 
-            <FadeIn delay={0.12}>
-              <SectionCard
-                icon={Mic}
-                iconColor="text-pink-400"
-                iconBg="bg-pink-400/10"
-                title="KI-generierte Stimme in Videos"
-              >
-                <div className="space-y-4 text-muted-foreground">
-                  <p>
-                    In sechs Kurzvideos des YouTube-Kanals, veröffentlicht vom 29.09. bis zum
-                    03.10.2026, ist die Stimme ein KI-Klon der Stimme von Nico Carpantier. Sie ist
-                    technisch synthetisch erzeugt.
-                  </p>
-                  <p>
-                    Der Hinweis steht unmittelbar am jeweiligen Video auf der{' '}
-                    <Link href="/wissen/videos" className="text-primary hover:underline">
-                      Videoseite
-                    </Link>
-                    . Rechtsgrundlage der Kennzeichnung: Art. 50 Abs. 4 KI-VO.
-                  </p>
-                </div>
-              </SectionCard>
-            </FadeIn>
 
-            <FadeIn delay={0.15}>
+            <div>
               <SectionCard
                 icon={Bot}
                 iconColor="text-blue-400"
@@ -119,9 +93,9 @@ export default function KiTransparenzPage() {
                   </p>
                 </div>
               </SectionCard>
-            </FadeIn>
+            </div>
 
-            <FadeIn delay={0.2}>
+            <div>
               <SectionCard
                 icon={UserCheck}
                 iconColor="text-green-400"
@@ -139,9 +113,9 @@ export default function KiTransparenzPage() {
                   genannten Anbieter.
                 </p>
               </SectionCard>
-            </FadeIn>
+            </div>
 
-            <FadeIn delay={0.25}>
+            <div>
               <SectionCard
                 icon={Scale}
                 iconColor="text-orange-400"
@@ -167,7 +141,7 @@ export default function KiTransparenzPage() {
                   </p>
                 </div>
               </SectionCard>
-            </FadeIn>
+            </div>
           </div>
         </div>
       </section>

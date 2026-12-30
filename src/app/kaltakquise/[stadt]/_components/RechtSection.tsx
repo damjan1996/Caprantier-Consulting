@@ -1,8 +1,5 @@
-'use client'
-
 import Link from 'next/link'
 import type { City } from '@/content/cities'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './kaltakquise.module.css'
 
 /**
@@ -22,11 +19,11 @@ import styles from './kaltakquise.module.css'
  * dass das keine Rechtsberatung ist.
  */
 
-/** Die drei Fälle, die § 7 Abs. 2 Nr. 1 UWG auseinanderhält. */
+/** Telefonische Ansprache und Werbung per E-Mail. */
 const FAELLE = [
   {
     label: 'Unternehmen',
-    text: 'Der Anruf ist ohne vorherige Einwilligung zulässig, wenn das Angebot einen sachlichen Bezug zur Geschäftstätigkeit des Angerufenen hat.',
+    text: 'Vor dem Anruf müssen konkrete Anhaltspunkte dafür sprechen, dass der Arbeitgeber an Ihrer Vermittlungsleistung und der telefonischen Ansprache interessiert ist.',
   },
   {
     label: 'Verbraucher',
@@ -39,51 +36,33 @@ const FAELLE = [
 ]
 
 export default function RechtSection({ city }: { city: City }) {
-  const { ref, isIn } = useReveal<HTMLElement>()
-
   return (
-    <section id="recht" ref={ref} className={styles.section} aria-labelledby="recht-title">
-      <div
-        className={`${styles.rechtCard} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '28px' } as React.CSSProperties}
-      >
+    <section id="recht" className={styles.section} aria-labelledby="recht-title">
+      <div className={styles.rechtCard}>
         <div className={styles.rechtHead}>
           <div
-            className={`${styles.eyebrow} ${styles.rechtEyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.1s' } as React.CSSProperties}
+            className={`${styles.eyebrow} ${styles.rechtEyebrow}`}
           >
             Rechtlicher Rahmen
           </div>
 
           <h2
             id="recht-title"
-            className={`${styles.rechtTitle} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.16s' } as React.CSSProperties}
+            className={styles.rechtTitle}
           >
-            Der Anruf braucht einen Bezug. Die Werbe-E-Mail braucht eine Einwilligung.
+            Welche Einwilligung braucht ein Anruf beim Arbeitgeber?
           </h2>
 
-          <p
-            className={`${styles.rechtText} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.22s' } as React.CSSProperties}
-          >
+          <p className={styles.rechtText}>
             § 7 Abs. 2 Nr. 1 UWG unterscheidet ausdrücklich zwischen Verbrauchern und sonstigen
-            Marktteilnehmern: Gegenüber einem Unternehmen genügt eine{' '}
+            Marktteilnehmern. Gegenüber einem Unternehmen genügt eine{' '}
             <b>zumindest mutmaßliche Einwilligung</b>, gegenüber Verbrauchern braucht es eine
             vorherige ausdrückliche. Datenschutzrechtlich stützen wir uns auf das berechtigte
             Interesse nach Art. 6 Abs. 1 lit. f DSGVO.
           </p>
         </div>
 
-        <div
-          className={`${styles.rechtGrid} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--ry': '22px', '--rd': '0.3s' } as React.CSSProperties}
-        >
+        <div className={styles.rechtGrid}>
           {FAELLE.map((fall) => (
             <div key={fall.label} className={styles.rechtBlock}>
               <span className={styles.rechtBlockLabel}>{fall.label}</span>
@@ -92,21 +71,13 @@ export default function RechtSection({ city }: { city: City }) {
           ))}
         </div>
 
-        <p
-          className={`${styles.rechtText} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.38s' } as React.CSSProperties}
-        >
+        <p className={styles.rechtText}>
           Die Beweislast liegt beim werbenden Unternehmen. Deshalb braucht jeder Anruf in{' '}
           {city.name} einen nachvollziehbaren Bezug zum Angebot, und wir rufen mit korrekt
           übermittelter Rufnummer an – eine manipulierte Vorwahl ist ein eigener Verstoß.
         </p>
 
-        <div
-          className={`${styles.rechtFoot} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.46s' } as React.CSSProperties}
-        >
+        <div className={styles.rechtFoot}>
           <p className={styles.rechtNote}>
             Allgemeine Einordnung, keine Rechtsberatung. Die ausführliche Fassung mit Quellen steht
             im Beitrag zu den rechtlichen Grundlagen.

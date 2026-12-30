@@ -1,5 +1,3 @@
-'use client'
-
 interface Particle {
   position: string
   size: 'sm' | 'md' | 'lg'
@@ -55,7 +53,8 @@ export default function DecorativeParticles({
       {particlesToRender.map((particle, index) => (
         <div
           key={index}
-          className={`absolute ${particle.position} ${sizeClasses[particle.size]} ${particle.color} rounded-full ${animationClasses[particle.animation]}`}
+          aria-hidden="true"
+          className={`pointer-events-none absolute hidden md:block ${particle.position} ${sizeClasses[particle.size]} ${particle.color} rounded-full ${animationClasses[particle.animation]}`}
           style={{ animationDuration: particle.duration }}
         />
       ))}

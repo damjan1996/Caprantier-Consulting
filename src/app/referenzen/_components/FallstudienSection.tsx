@@ -1,113 +1,50 @@
-'use client'
-
-import type { CaseStudy } from '@/content/case-studies'
-import { useReveal } from '@/components/seite/useReveal'
+import { ArrowUpRight } from 'lucide-react'
+import { referenzen } from '@/content/case-studies'
+import { inlineImage } from '@/lib/inline-image'
 import styles from './referenzen.module.css'
 
-/**
- * Die echten, schriftlich freigegebenen Fallstudien.
- *
- * Heute leer — `getEchteFallstudien()` liefert nichts, und der Abschnitt
- * verschwindet dann vollständig statt eine Leermeldung zu zeigen. Die Auskunft
- * „null freigegebene Fallstudien“ steht schon im Zählerstreifen des
- * Einstiegs; ein zweiter Kasten mit derselben Aussage wäre eine Dopplung.
- *
- * Die Karten benutzen dieselben Feldklassen wie die Vorlage, aber mit
- * durchgezogenen Linien und voller Tinte. Der Unterschied zwischen „echt“ und
- * „noch nicht echt“ ist damit an der Darstellung ablesbar und braucht keinen
- * Warnkasten.
- *
- * Der Kundenname erscheint ausschließlich, wenn `kundeNennbar` gesetzt ist;
- * sonst steht die Branche. Das ist keine Vorsicht, sondern § 5 UWG — ein
- * Firmenname neben einer nicht freigegebenen Zahl ist eine irreführende
- * geschäftliche Handlung.
- */
-export default function FallstudienSection({ faelle }: { faelle: CaseStudy[] }) {
-  const { ref, isIn } = useReveal<HTMLElement>()
+const { jungwild, jukeTalents } = referenzen
 
-  if (faelle.length === 0) return null
+function Website({ name, href }: { name: string, href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${name} – Website in neuem Tab öffnen`}
+      className={styles.website}
+    >
+      {new URL(href).hostname} <ArrowUpRight size={17} aria-hidden />
+    </a>
+  )
+}
+
+export default function FallstudienSection() {
+  const { anzahl, zeitraum } = jungwild.ergebnis
 
   return (
-    <section id="faelle" ref={ref} className={styles.section} aria-labelledby="faelle-title">
-      <div className={styles.vorlageHead}>
-        <div
-          className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-        >
-          Freigegebene Fälle
+    <section id="faelle" aria-label="Kunden" className={styles.customers}>
+      <article id="jungwild" className={styles.jungwild} aria-labelledby="jungwild-title">
+        <div className={styles.brand}>
+          <h2 id="jungwild-title">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={inlineImage(`public/logo/${jungwild.src}`)} alt={jungwild.name} width={148} height={37} />
+          </h2>
+          <Website {...jungwild} />
         </div>
-
-        <h2
-          id="faelle-title"
-          className={`${styles.h2} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.08s' } as React.CSSProperties}
-        >
-          Projekte, deren Zahlen aus dem Verlauf stammen.
-        </h2>
-      </div>
-
-      <div
-        className={`${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '20px', '--rd': '0.18s' } as React.CSSProperties}
-      >
-        {faelle.map((fall) => (
-          <article key={fall.slug} className={styles.fallCard}>
-            <div className={styles.fallKopf}>
-              <h3 className={styles.fallName}>
-                {fall.kundeNennbar && fall.kundenname ? fall.kundenname : fall.branche}
-              </h3>
-              <span className={styles.fallZeitraum}>{fall.zeitraum}</span>
-            </div>
-
-            <div className={styles.vorlageFeld}>
-              <span className={styles.vorlageLabel}>Einordnung</span>
-              <p className={styles.vorlageWert}>
-                {fall.branche} · {fall.unternehmensgroesse} · {fall.region}
-              </p>
-            </div>
-
-            <div className={styles.vorlageFeld}>
-              <span className={styles.vorlageLabel}>Ausgangslage</span>
-              <p className={styles.vorlageWert}>{fall.ausgangslage}</p>
-            </div>
-
-            <div className={styles.vorlageFeld}>
-              <span className={styles.vorlageLabel}>Vorgehen</span>
-              <ul className={styles.vorlageListe}>
-                {fall.massnahme.map((schritt) => (
-                  <li key={schritt}>{schritt}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className={styles.vorlageFeld}>
-              <span className={styles.vorlageLabel}>Ergebnis</span>
-              <div className={styles.vorlageZahlen}>
-                {fall.ergebnisse.map((ergebnis) => (
-                  <div key={ergebnis.label} className={styles.vorlageZahl}>
-                    <span className={styles.vorlageZahlWert}>{ergebnis.wert}</span>
-                    <span className={styles.vorlageZahlLabel}>{ergebnis.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.vorlageFeld}>
-              <span className={styles.vorlageLabel}>Erkenntnis</span>
-              <p className={styles.vorlageWert}>{fall.erkenntnis}</p>
-            </div>
-
-            {fall.freigegebenAm && (
-              <p className={styles.fallFreigabe}>
-                Schriftlich freigegeben am{' '}
-                {new Date(fall.freigegebenAm).toLocaleDateString('de-DE', { timeZone: 'UTC' })}.
-              </p>
-            )}
-          </article>
-        ))}
-      </div>
+        <p className={styles.result}>
+          <strong>{anzahl}</strong>{' '}
+          Erstgespräche {zeitraum} für {jungwild.name} vereinbart.
+        </p>
+      </article>
+      <article id="juke-talents" className={styles.juke} aria-labelledby="juke-title">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={inlineImage(`public/logo/${jukeTalents.src}`)} alt="" width={92} height={136} />
+        <div>
+          <h2 id="juke-title">{jukeTalents.name}</h2>
+          <Website {...jukeTalents} />
+        </div>
+      </article>
     </section>
   )
 }

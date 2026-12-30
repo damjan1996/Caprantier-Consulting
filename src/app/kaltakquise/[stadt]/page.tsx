@@ -19,9 +19,7 @@ import styles from './_components/kaltakquise.module.css'
  * Kaltakquise nach Stadt — eine Vorlage, fünfzehn Adressen.
  *
  * Aufgebaut wie die Startseite, aber auf die Frage zugeschnitten, mit der
- * jemand hier ankommt: „Kaltakquise Agentur <Stadt>“. Sechs Abschnitte, zwei
- * davon als Klebe-Bühne — der Zuschnitt aus dem Designleitfaden § 9.1 für
- * Stadtseiten, um den Rechtsteil und die interne Verlinkung erweitert.
+ * jemand hier ankommt: „Kaltakquise <Stadt> für Personalvermittler“.
  *
  * Die Reihenfolge folgt den Fragen in ihrer natürlichen Folge: Was ist das
  * (Einstieg) — passt das zu meiner Stadt (Markt) — darf man das überhaupt
@@ -32,9 +30,6 @@ import styles from './_components/kaltakquise.module.css'
  * Leistungen. Die stehen auf Startseite und Leistungsseite. Fünfzehn Kopien
  * derselben Argumente wären genau der Dünn-Content-Fehler, den
  * `docs/archiv/2026-09/ap1-indexierung-befund.md` für den Blog beschreibt.
- *
- * Kein `'use client'`: Die Abschnitte bringen es selbst mit, wo sie Zustand
- * oder Scroll brauchen.
  */
 
 interface Props {
@@ -64,9 +59,9 @@ function generateKaltakquiseJsonLd(city: City, acquisition: CityAcquisition) {
       {
         '@type': 'Service',
         '@id': `${url}#service`,
-        serviceType: 'B2B Telefonakquise und Terminvereinbarung',
-        name: `Kaltakquise Agentur ${city.name}`,
-        description: `B2B-Kaltakquise und Telefonakquise für Unternehmen in ${city.name}: Zielgruppenauswahl mit erkennbarem Anlass, Entscheideransprache und qualifizierte Terminvereinbarung ${city.businessContext}.`,
+        serviceType: 'Telefonische Arbeitgeberakquise für Personalvermittler',
+        name: `Kaltakquise ${city.name} für Personalvermittler`,
+        description: `Wir vereinbaren in ${city.name} Termine mit Entscheidern, die aktuell Personal in Festanstellung suchen und Ihre Kandidatenvorschläge prüfen würden.`,
         url,
         provider: {
           '@type': 'LocalBusiness',
@@ -94,30 +89,30 @@ function generateKaltakquiseJsonLd(city: City, acquisition: CityAcquisition) {
         },
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: `Telefonakquise und Terminvereinbarung ${city.name}`,
+          name: `Arbeitgeberakquise in ${city.name} für die Vermittlung in Festanstellung`,
           itemListElement: [
             {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
                 name: `Kaltakquise ${city.name}`,
-                description: `Telefonische Erstansprache von Entscheidern in ${city.name} auf Grundlage eines erkennbaren Anlasses.`,
+                description: `Wir sprechen in Ihrem Namen mit Arbeitgebern in ${city.name} und klären, welche Stellen sie aktuell fest besetzen möchten.`,
               },
             },
             {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
-                name: `B2B Terminvereinbarung ${city.name}`,
-                description: `Qualifizierte Entscheidertermine in ${city.name} mit geklärtem Bedarf, geklärter Zuständigkeit und geklärtem Zeitpunkt.`,
+                name: `Termine mit Arbeitgebern in ${city.name}`,
+                description: 'Wir vereinbaren einen Termin, wenn der Entscheider Ihre Kandidatenvorschläge prüfen würde und mit Ihnen über die offene Stelle sprechen möchte.',
               },
             },
             {
               '@type': 'Offer',
               itemOffered: {
                 '@type': 'Service',
-                name: `Zielgruppenrecherche ${city.name}`,
-                description: `Aufbau der Anrufliste aus öffentlich zugänglichen Anlässen: ${acquisition.leitbranchen.join(', ')}.`,
+                name: `Arbeitgeberrecherche in ${city.name}`,
+                description: acquisition.zielgruppenText,
               },
             },
           ],

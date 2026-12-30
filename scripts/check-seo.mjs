@@ -45,8 +45,6 @@ const TITEL_MAX = 65
 const BESCHREIBUNG_MIN = 70
 const BESCHREIBUNG_MAX = 165
 
-/** Adressen, die bewusst auf noindex stehen dürfen. */
-const NOINDEX_ERLAUBT = new Set(['/referenzen'])
 
 const produktion = businessInfo.website.replace(/\/$/, '')
 const eintraege = sitemap()
@@ -231,7 +229,7 @@ for (const eintrag of eintraege) {
 
   // --- noindex ---
   const robots = (metaInhalt(kopf, 'robots') ?? '').toLowerCase()
-  if (robots.includes('noindex') && !NOINDEX_ERLAUBT.has(pfad)) {
+  if (robots.includes('noindex')) {
     beanstandungen.push(`${pfad}: steht auf noindex, obwohl die Adresse in der Sitemap gemeldet wird.`)
   }
 

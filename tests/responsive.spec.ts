@@ -5,6 +5,8 @@ const pages = [
   // Einstiege
   { path: '/', name: 'Homepage' },
   { path: '/leistungen', name: 'Leistungen' },
+  { path: '/terminvereinbarung', name: 'Terminvereinbarung' },
+  { path: '/terminrechner', name: 'Terminrechner' },
   { path: '/kaltakquise', name: 'Kaltakquise' },
   { path: '/branchen', name: 'Branchen' },
   // Stadtfamilie 1 -- /leistungen/[stadt]

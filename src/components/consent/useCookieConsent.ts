@@ -1,19 +1,13 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { COOKIE_CONSENT_KEY, COOKIE_CONSENT_VERSION } from './storage'
 
 export type CookieConsent = {
   necessary: boolean
   analytics: boolean
   marketing: boolean
 }
-
-const COOKIE_CONSENT_KEY = 'cookie-consent'
-// Version der Einwilligung. Erhoehen, sobald eine Kategorie einen zusaetzlichen
-// Dienst bekommt — dann muss neu eingewilligt werden. Beim Wegfall eines
-// Dienstes bleibt die Version stehen: eine bestehende Einwilligung deckt den
-// kleineren Umfang weiterhin ab.
-const COOKIE_CONSENT_VERSION = '2'
 
 const defaultConsent: CookieConsent = {
   necessary: true, // Always required
@@ -23,34 +17,31 @@ const defaultConsent: CookieConsent = {
 
 export function useCookieConsent() {
   const [consent, setConsent] = useState<CookieConsent | null>(null)
-  const [showBanner, setShowBanner] = useState(false)
+  const [showBanner, setShowBanner] = useState<boolean | null>(null)
 
-  // Die gespeicherte Einwilligung liegt in localStorage und ist auf dem
-  // Server nicht lesbar. Der Banner startet deshalb bewusst im Zustand
-  // "unbekannt" und wird erst im Browser aufgelöst — andernfalls würde die
-  // erste Ausgabe entweder den Banner fälschlich zeigen oder fälschlich
-  // unterdrücken.
-  /* eslint-disable react-hooks/set-state-in-effect */
+  // Bis zur ersten Prüfung gilt die vor dem ersten Seitenaufbau bestimmte Sichtbarkeit.
   useEffect(() => {
-    const stored = localStorage.getItem(COOKIE_CONSENT_KEY)
-    if (stored) {
+    function readConsent() {
       try {
-        const parsed = JSON.parse(stored)
-        if (parsed.version === COOKIE_CONSENT_VERSION) {
-          setConsent(parsed.consent)
+        const parsed = JSON.parse(localStorage.getItem(COOKIE_CONSENT_KEY) || 'null')
+        if (parsed?.version === COOKIE_CONSENT_VERSION && parsed.consent?.necessary === true) {
+          setConsent({ necessary: true, analytics: parsed.consent.analytics === true, marketing: parsed.consent.marketing === true })
           setShowBanner(false)
-        } else {
-          // Version mismatch, show banner again
-          setShowBanner(true)
+          return
         }
       } catch {
-        setShowBanner(true)
+        // Blockierter oder unlesbarer Speicher ist keine Zustimmung.
       }
-    } else {
+      setConsent(null)
       setShowBanner(true)
     }
+    const onStorage = (event: StorageEvent) => {
+      if (!event.key || event.key === COOKIE_CONSENT_KEY) readConsent()
+    }
+    readConsent()
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
   }, [])
-  /* eslint-enable react-hooks/set-state-in-effect */
 
   const saveConsent = useCallback((newConsent: CookieConsent) => {
     const data = {
@@ -58,12 +49,13 @@ export function useCookieConsent() {
       consent: newConsent,
       timestamp: new Date().toISOString(),
     }
-    localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(data))
+    try {
+      localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(data))
+    } catch {
+      // Ohne Speicher gilt die Wahl nur bis zum nächsten Seitenaufruf.
+    }
     setConsent(newConsent)
     setShowBanner(false)
-
-    // Dispatch custom event to notify tracking scripts
-    window.dispatchEvent(new CustomEvent('cookie-consent-update'))
   }, [])
 
   const acceptAll = useCallback(() => {
@@ -92,7 +84,7 @@ export function useCookieConsent() {
   }, [consent, saveConsent])
 
   const resetConsent = useCallback(() => {
-    localStorage.removeItem(COOKIE_CONSENT_KEY)
+    try { localStorage.removeItem(COOKIE_CONSENT_KEY) } catch { /* Speicher blockiert */ }
     setConsent(null)
     setShowBanner(true)
   }, [])

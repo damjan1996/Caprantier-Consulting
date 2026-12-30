@@ -14,16 +14,17 @@ import styles from './_components/branchen.module.css'
 import { OG_GRUNDWERTE } from '@/lib/open-graph'
 
 const PAGE_URL = `${businessInfo.website}/branchen`
+const TITLE = 'Fachbereiche der Personalvermittlung'
+const DESCRIPTION =
+  'Von der Buchhaltung bis zur IT. So richten wir die Arbeitgeberakquise für Ihre Festvermittlung auf Berufe, Qualifikationen und Regionen aus.'
 
 export const metadata: Metadata = {
-  title: 'Branchenlösungen im B2B-Vertrieb',
-  description:
-    'Akquise mit Branchenschärfe: wie wir für Personaldienstleister, IT-Systemhäuser und Managed Service Provider Kunden gewinnen – und was dort anders läuft.',
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
     ...OG_GRUNDWERTE,
-    title: 'Branchenlösungen | Carpantier Consulting',
-    description:
-      'Vertriebsagentur mit Branchenschärfe: Personaldienstleister und IT-Systemhäuser.',
+    title: `${TITLE} | ${businessInfo.name}`,
+    description: DESCRIPTION,
     url: PAGE_URL,
   },
   alternates: {
@@ -31,39 +32,16 @@ export const metadata: Metadata = {
   },
 }
 
-/**
- * Übersicht der Branchenseiten.
- *
- * Sie existiert nicht nur der Vollständigkeit halber: Ohne diese Seite hätten
- * die beiden Branchenseiten kaum eingehende interne Verweise. Genau dieser
- * Zustand – Seiten, zu denen kaum ein Link führt – ist im Blog die belegte
- * Ursache dafür gewesen, dass 40 von 52 Beiträgen nie indexiert wurden (siehe
- * `docs/archiv/2026-09/ap1-indexierung-befund.md`).
- *
- * Aufgebaut als Familien-Einstieg (Designleitfaden § 9.1): fünf Abschnitte,
- * zwei davon als Klebe-Bühne, rund zwölf Bildschirmhöhen. Ein Unterschied zu
- * `/kaltakquise` und `/wissen`: Diese Familie hat nur zwei Kinder. Der
- * Wegweiser ist deshalb kurz, und das Gewicht liegt auf der Bühne, die
- * erklärt, warum es überhaupt zwei getrennte Seiten gibt — und auf der
- * dunklen Karte, die sagt, warum es nicht zwanzig sind.
- *
- * Kein `'use client'`: Die Abschnitte bringen es selbst mit, wo sie Zustand
- * oder Scroll brauchen.
- */
 export default function BranchenPage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Startseite', url: businessInfo.website },
-    { name: 'Branchen', url: PAGE_URL },
+    { name: 'Fachbereiche', url: PAGE_URL },
   ])
 
-  /*
-   * Die Branchenseiten als `ItemList` — wortgleich mit dem sichtbaren
-   * Abschnitt „Die Branchen“, weil beide `industryPages` lesen.
-   */
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Branchenlösungen von Carpantier Consulting',
+    name: 'Arbeitgeberakquise in der Personalvermittlung',
     itemListElement: industryPages.map((industry, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -84,12 +62,9 @@ export default function BranchenPage() {
       />
 
       <BranchenIntro />
-      <WegweiserSection />
-      {/* Der Zuschnitt steht vor der Bühne, nicht dahinter: Seine dunkle
-          Karte darf nicht unmittelbar an der dunklen Abschlusskarte liegen
-          (Designleitfaden § 2.2). Die helle Bühne dazwischen trennt sie. */}
       <ZuschnittSection />
       <UnterschiedScene />
+      <WegweiserSection />
       <TerminScene {...TERMIN} />
       <SectionRail sections={BRANCHEN_SECTIONS} />
     </div>

@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { businessInfo } from '@/content/local-seo'
 import { trackEvent } from '@/lib/analytics'
 import { CONTACT_CONSENT_TEXT, contactRequestSchema } from '@/lib/contact'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './kontakt.module.css'
 
 /**
@@ -52,11 +51,9 @@ type Formularwerte = typeof LEERES_FORMULAR
 type Feldfehler = Partial<Record<keyof Formularwerte, string>>
 type Zustand = 'ruht' | 'sendet' | 'gesendet' | 'fehler'
 
-const RUECKFALL_FEHLER = `Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt an ${businessInfo.emailGeneral}.`
+const RUECKFALL_FEHLER = 'Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.'
 
 export default function FormularSection() {
-  const { ref, isIn } = useReveal<HTMLElement>()
-
   const [werte, setWerte] = useState<Formularwerte>(LEERES_FORMULAR)
   const [fehler, setFehler] = useState<Feldfehler>({})
   const [zustand, setZustand] = useState<Zustand>('ruht')
@@ -84,6 +81,8 @@ export default function FormularSection() {
         if (feld && !gefunden[feld]) gefunden[feld] = problem.message
       }
       setFehler(gefunden)
+      const form = event.currentTarget as HTMLFormElement
+      requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
       trackEvent('form_validation_error', 'contact_form', 'validation_failed')
       return
     }
@@ -98,8 +97,8 @@ export default function FormularSection() {
         body: JSON.stringify(werte),
       })
 
-      if (!antwort.ok) {
-        const koerper = await antwort.json().catch(() => null)
+      const koerper = await antwort.json().catch(() => null)
+      if (!antwort.ok || koerper?.sent !== true) {
         setSendefehler(koerper?.error || RUECKFALL_FEHLER)
         setZustand('fehler')
         trackEvent('form_submit', 'contact_form', 'error')
@@ -108,6 +107,7 @@ export default function FormularSection() {
 
       setZustand('gesendet')
       trackEvent('form_submit', 'contact_form', 'success')
+      trackEvent('generate_lead', 'conversion', 'contact_form')
       setWerte(LEERES_FORMULAR)
     } catch {
       setSendefehler(RUECKFALL_FEHLER)
@@ -117,46 +117,33 @@ export default function FormularSection() {
   }
 
   return (
-    <section id="formular" ref={ref} className={styles.section} aria-labelledby="formular-title">
+    <section id="formular" className={styles.section} aria-labelledby="formular-title">
       <div className={styles.formularHead}>
-        <div
-          className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-        >
+        <div className={styles.eyebrow}>
           Das Formular
         </div>
 
         <h2
           id="formular-title"
-          className={`${styles.h2} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.08s' } as React.CSSProperties}
+          className={styles.h2}
         >
-          Fünf Felder. Je genauer die Zielgruppe, desto kürzer die Antwort.
+          Welche Arbeitgeber möchten Sie erreichen?
         </h2>
 
-        <p
-          className={`${styles.lead} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.16s' } as React.CSSProperties}
-        >
-          Am hilfreichsten ist, was Sie verkaufen und an wen. Damit lässt sich vorab einschätzen,
-          ob wir in diesem Markt etwas beitragen können.
+        <p className={styles.lead}>
+          Nennen Sie uns die Berufe und Regionen, in denen Sie in Festanstellung vermitteln.
+          Bitte senden Sie uns keine Namen oder Lebensläufe von Kandidaten.
         </p>
       </div>
 
-      <div
-        className={`${styles.formCard} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '22px', '--rd': '0.24s' } as React.CSSProperties}
-      >
+      <div className={styles.formCard}>
         {zustand === 'gesendet' ? (
-          <div className={styles.erfolg} aria-live="polite">
-            <span className={styles.erfolgMarke}>Nachricht ist raus</span>
-            <h3 className={styles.erfolgTitel}>Angekommen.</h3>
+          <div className={styles.erfolg} role="status" tabIndex={-1} ref={element => { element?.focus() }}>
+            <span className={styles.erfolgMarke}>Vielen Dank</span>
+            <h3 className={styles.erfolgTitel}>Ihre Nachricht wurde gesendet.</h3>
             <p className={styles.erfolgText}>
-              Eine Antwort kommt in der Regel innerhalb eines Werktags – auch dann, wenn wir absagen. Gespeichert
-              wird die Nachricht dabei nicht; sie liegt nur als E-Mail in unserem Postfach.
+              Wir antworten in der Regel innerhalb eines Werktags. Falls wir die Akquise
+              für Ihre Personalvermittlung nicht übernehmen können, erfahren Sie auch den Grund.
             </p>
             <button
               type="button"
@@ -269,7 +256,7 @@ export default function FormularSection() {
                   aria-invalid={fehler.phone ? true : undefined}
                   aria-describedby={fehler.phone ? 'phone-fehler' : undefined}
                   className={`${styles.eingabe} ${fehler.phone ? styles.eingabeFehler : ''}`}
-                  placeholder="Für den Rückruf, falls Ihnen das lieber ist"
+                  placeholder="Nummer für einen Rückruf"
                 />
                 {fehler.phone && (
                   <span id="phone-fehler" className={styles.feldFehler}>
@@ -286,7 +273,7 @@ export default function FormularSection() {
               <textarea
                 id="message"
                 name="message"
-                rows={6}
+                rows={4}
                 value={werte.message}
                 onChange={aendern}
                 required
@@ -295,7 +282,7 @@ export default function FormularSection() {
                 className={`${styles.eingabe} ${styles.eingabeMehrzeilig} ${
                   fehler.message ? styles.eingabeFehler : ''
                 }`}
-                placeholder="Was verkaufen Sie, an wen – und woran hakt es bei der Akquise gerade?"
+                placeholder="Wir vermitteln zum Beispiel Servicetechniker im Rheinland und möchten mit neuen Arbeitgebern sprechen."
               />
               {fehler.message && (
                 <span id="message-fehler" className={styles.feldFehler}>
@@ -332,10 +319,7 @@ export default function FormularSection() {
               )}
             </div>
 
-            {/* Transparenzhinweis nach Art. 13 DSGVO — unmittelbar an der
-                Erhebung, damit der Zweck ohne Umweg über die
-                Datenschutzerklärung erkennbar ist. Wortlaut unverändert aus
-                der Vorgängerfassung. */}
+            {/* Transparenzhinweis nach Art. 13 DSGVO direkt am Formular. */}
             <p className={styles.hinweis}>
               Ihre Angaben nutzen wir ausschließlich, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1
               lit. b und lit. a DSGVO). Der Versand an unser Postfach läuft über unseren
@@ -344,13 +328,15 @@ export default function FormularSection() {
               gesetzliche Aufbewahrungsfrist entgegensteht. Ihre Einwilligung können Sie jederzeit
               formlos an{' '}
               <a href={`mailto:${businessInfo.emailGeneral}`}>{businessInfo.emailGeneral}</a>{' '}
-              widerrufen. Einzelheiten und Ihre Betroffenenrechte:{' '}
+              widerrufen. Einzelheiten zu Ihren Rechten finden Sie in der{' '}
               <Link href="/datenschutz">Datenschutzerklärung</Link>.
             </p>
 
             {zustand === 'fehler' && (
               <p className={styles.sendeFehler} role="alert">
-                {sendefehler}
+                {sendefehler}{' '}
+                <a href={'mailto:' + businessInfo.emailGeneral}>Per E-Mail schreiben</a> oder{' '}
+                <a href={'tel:' + businessInfo.phoneInternational}>direkt anrufen</a>.
               </p>
             )}
 

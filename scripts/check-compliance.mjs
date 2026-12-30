@@ -10,6 +10,7 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+import { loadTsModule } from './lib/load-ts-module.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const SOURCE_DIR = path.join(ROOT, 'src')
@@ -145,6 +146,19 @@ if (fs.existsSync(fallstudienDatei)) {
         file: 'src/app/referenzen/layout.tsx',
         line: 0,
         text: 'robots-Angabe nicht an enthaeltBeispiele() gekoppelt',
+      })
+    }
+  }
+
+  // Die Kurzreferenzen haben getrennte Freigaben für Namen und Ergebnisse.
+  const { referenzen } = await loadTsModule('src/content/case-studies.ts')
+  for (const eintrag of Object.values(referenzen)) {
+    const mitZahl = eintrag.freigabe === 'Name und Terminzahl'
+    if (eintrag.istBeispiel || !eintrag.name || (!mitZahl && eintrag.freigabe !== 'Name') ||
+        (mitZahl ? !(eintrag.ergebnis?.anzahl && eintrag.ergebnis?.zeitraum) : 'ergebnis' in eintrag)) {
+      findings.push({
+        rule: { name: 'Unklare Freigabe für eine Kurzreferenz', reason: 'Nur freigegebene Namen und Kennzahlen mit Zeitraum verwenden.' },
+        file: 'src/content/case-studies.ts', line: 0, text: eintrag.name ?? 'Unbenannt',
       })
     }
   }

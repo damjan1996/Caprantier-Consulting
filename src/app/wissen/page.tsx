@@ -17,18 +17,15 @@ import { OG_GRUNDWERTE } from '@/lib/open-graph'
 
 const PAGE_URL = `${businessInfo.website}/wissen`
 
-/** So lange wird eine gelesene Antwort des Kanal-Feeds wiederverwendet. */
-export const revalidate = 3600
-
 export const metadata: Metadata = {
-  title: 'Wissen: B2B-Vertrieb und Kaltakquise',
+  title: 'Akquisewissen für Personalvermittler',
   description:
-    'Fachartikel, Videos und Begriffserklärungen rund um B2B-Vertrieb, Telefonakquise und Leadgenerierung — gebündelt an einer Stelle.',
+    'So gewinnen Personalvermittler Arbeitgeber für Festanstellungen. Praxisbeispiele, Videos und ein Glossar für die telefonische Akquise.',
   openGraph: {
     ...OG_GRUNDWERTE,
-    title: 'Wissen: B2B-Vertrieb und Kaltakquise',
+    title: 'Akquisewissen für Personalvermittler',
     description:
-      'Fachartikel, Videos und Begriffserklärungen rund um B2B-Vertrieb und Telefonakquise.',
+      'So gewinnen Personalvermittler Arbeitgeber für Festanstellungen. Praxisbeispiele, Videos und ein Glossar für die telefonische Akquise.',
     url: PAGE_URL,
   },
   alternates: {
@@ -44,8 +41,7 @@ export const metadata: Metadata = {
  * Umzug nach `/wissen/…` würde die Platzierungen dieser Seiten aufgeben, ohne
  * dass etwas gewonnen wäre.
  *
- * Aufgebaut als Familien-Einstieg (Designleitfaden § 9.1): sechs Abschnitte,
- * zwei davon als Klebe-Bühne, rund dreizehn Bildschirmhöhen. Der Wegweiser —
+ * Aufgebaut als Familien-Einstieg (Designleitfaden § 9.1): sechs Abschnitte. Der Wegweiser —
  * die Beitragsliste — steht weit oben, weil eine Übersicht nicht gelesen,
  * sondern benutzt wird.
  *
@@ -53,13 +49,10 @@ export const metadata: Metadata = {
  * (Beiträge, Videos, Begriffe) — warum soll ich dem glauben (Haltung) — und
  * dann der Abschluss.
  *
- * Kein `'use client'`: Die Abschnitte bringen es selbst mit, wo sie Zustand
- * oder Scroll brauchen. Die beiden Datenquellen — der Kanal-Feed und die
- * Beitragsvorschauen — werden hier serverseitig geholt und als Eigenschaften
- * weitergereicht.
  */
-export default async function WissenPage() {
-  const [videos, posts] = await Promise.all([getVideos(3), Promise.resolve(getBlogPostPreviews())])
+export default function WissenPage() {
+  const videos = getVideos(3)
+  const posts = getBlogPostPreviews()
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Startseite', url: businessInfo.website },

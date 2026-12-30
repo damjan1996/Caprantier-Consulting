@@ -34,17 +34,18 @@ function buildLlmsTxt(): string {
     `> ${businessInfo.description}`,
     '',
     `Inhaber: ${owner.name}. Standort: ${address.postalCode} ${address.city}, ${address.region}. ` +
-      'Deutschlandweit tätig, Schwerpunkt Rheinland. Zielgruppe sind B2B-Dienstleister mit ' +
-      '5 bis 50 Mitarbeitern: Personaldienstleister, IT-Systemhäuser und Managed Service ' +
-      'Provider, Unternehmensberatungen, SaaS-Anbieter und Agenturen.',
+      'Nico war rund drei Jahre in der Personaldienstleistung tätig und führt die Anrufe selbst. Die Spezialisierung gilt ausschließlich der Vermittlung in Festanstellung.',
     '',
     '## Leistungen',
     '',
-    link('/leistungen', 'Leistungen im Überblick', 'Telefonakquise, Leadgenerierung, Terminqualifizierung und Vertriebsoutsourcing'),
+    link('/leistungen', 'Leistungen im Überblick', 'Arbeitgeber auswählen, Interesse klären und Termine vereinbaren'),
+    link('/terminvereinbarung', 'Termine mit Arbeitgebern', 'Kriterien, Beispiel einer Gesprächsnotiz und Ablauf der Übergabe'),
+    link('/terminrechner', 'Umsatzrechner', 'Möglichen Honorarumsatz aus Terminen, Auftragsquote, Besetzungsquote und Vermittlungshonorar berechnen'),
+    link('/referenzen', 'Referenzen', 'Arbeitgeberakquise für Jungwild und Juke Talents'),
     link('/kontakt', 'Kontakt und Erstgespräch', 'Kostenloses Strategiegespräch, Terminbuchung'),
     link('/ueber-uns', 'Über Carpantier Consulting', `${owner.name}, Hintergrund und Arbeitsweise`),
     '',
-    '## Branchen',
+    '## Fachbereiche der Personalvermittlung',
     '',
     ...industryPages.map((industry) =>
       link(`/branchen/${industry.slug}`, industry.shortTitle, industry.summary)
@@ -56,7 +57,7 @@ function buildLlmsTxt(): string {
       '`/kaltakquise/[stadt]` für Telefonakquise und Terminvereinbarung.',
     '',
     ...cities.map((city) =>
-      link(`/leistungen/${city.slug}`, `Vertriebsagentur ${city.name}`, `Vertrieb auslagern ${city.businessContext}`)
+      link(`/leistungen/${city.slug}`, `Vertriebsagentur ${city.name}`, `Arbeitgeberakquise ${city.businessContext}`)
     ),
     '',
     ...cities.map((city) =>
@@ -71,7 +72,7 @@ function buildLlmsTxt(): string {
     '',
     link('/glossar', 'Vertriebsglossar', 'Begriffe aus B2B-Vertrieb und Akquise'),
     link('/wissen', 'Wissen', 'Einstieg zu Fachbeiträgen, Videos und Glossar'),
-    link('/wissen/videos', 'Videos', 'Beiträge aus dem YouTube-Kanal'),
+    link('/wissen/videos', 'Videos', 'Ausgewählte Langformate zur Telefonakquise'),
     '',
     '## Rechtliches und Transparenz',
     '',

@@ -1,0 +1,55 @@
+.page { composes: page from './basis.module.css'; }
+.sky { background: linear-gradient(115deg, #f8faff, #e1edff); }
+.top, .section { margin-inline: auto; padding-inline: var(--edge); max-width: var(--page-max); }
+.top { padding-block: 124px 80px; }
+.columns, .section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .93fr); align-items: center; gap: clamp(44px, 7vw, 112px); }
+.columns { margin-top: 40px; }
+.page h1, :is(.sky, .section) h2, :is(.sky, .section) h3 { font-weight: 665; line-height: 1.06; letter-spacing: -.05em; text-wrap: balance; }
+.page h1 { font-size: clamp(2.35rem, 5vw, 4.65rem); margin-bottom: 26px; }
+:is(.sky, .section) h2 { font-size: clamp(2rem, 3.75vw, 3.5rem); }
+:is(.sky, .section) h3 { margin-bottom: 18px; font-size: 1.5rem; letter-spacing: -.035em; }
+:is(.sky, .section) p, .paper dd { font-size: 1.115rem; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.columns > div:first-child p { font-size: clamp(1.05rem, 1.5vw, 1.3rem); max-width: 46ch; margin-bottom: 28px; }
+.columns small { display: block; color: var(--ink-2); font-size: .923rem; margin-top: 14px; }
+.page :is(.section, .paper) a, .reset { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.page :is(.section, .paper) a:hover, .reset:hover { color: var(--accent-dark); }
+.paper { border-radius: 26px; padding: clamp(24px, 3.25vw, 44px); background: white; box-shadow: 0 16px 70px -24px #20468235; }
+.label { color: var(--accent); display: flex; align-items: center; gap: 12px; font-size: .85rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 690; margin-bottom: 24px; }
+.paper h2 { font-size: clamp(1.65rem, 2.45vw, 2.25rem); }
+.paper p { margin: 8px 0 22px; }
+.paper dt { border-top: 1px solid var(--line); padding-top: 15px; font-weight: 700; }
+.paper dd { margin: 4px 0 16px; font-size: 1.025rem; }
+.paper a { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 610; }
+.section { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: start; padding-block: clamp(56px, 7vw, 112px); border-bottom: 1px solid var(--line); }
+.section p { margin-bottom: 24px; }
+.section h3:not(:first-child) { margin-top: 38px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px 24px; font-weight: 575; }
+.template { display: inline-flex; align-items: center; min-height: 44px; font-weight: 610; }
+.field { padding-block: 14px; border-top: 1px solid var(--line); }
+.field label { display: flex; align-items: center; gap: 8px; justify-content: space-between; font-weight: 570; }
+.field input { width: 96px; padding-inline: 8px; min-height: 48px; color: var(--ink); font-size: 1.15rem; text-align: center; border: 1px solid #aebdd6; border-radius: 9px; font-variant-numeric: tabular-nums; }
+.field input[aria-invalid=true] { border-color: #9c2525; }
+.field small { color: #9c2525; }
+.result { display: block; font-size: 1.125rem; line-height: 1.4; margin-top: 14px; color: var(--ink); background: #edf3ff; border-radius: 16px; padding: 18px 22px; font-weight: 640; }
+.result strong { display: block; font-size: clamp(2.25rem, 3.7vw, 3.5rem); letter-spacing: -.055em; color: var(--accent); line-height: 1.12; font-variant-numeric: tabular-nums; }
+.result span { display: block; font-size: .975rem; color: var(--ink-2); font-weight: 480; margin-top: 4px; }
+.reset { min-height: 44px; margin-top: 12px; font-size: .95rem; }
+@media (max-width: 900px) {
+  .columns, .section { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .top, .section { max-width: 700px; }
+  .top { padding-block: 108px 48px; }
+  .columns { margin-top: 24px; }
+  .columns > div:first-child p:last-child { margin-bottom: 0; }
+}
+@media (max-width: 480px) {
+  .top { padding-top: 88px; }
+  .page h1 { font-size: clamp(1.95rem, 9.6vw, 2.6rem); margin-bottom: 20px; }
+  :is(.sky, .section) p, .columns > div:first-child p { font-size: 1.025rem; }
+  .paper { padding: 24px 16px; }
+  .label { font-size: .77rem; gap: 8px; }
+  .field input { width: 76px; }
+  .field label { font-size: .93rem; }
+  .result { padding: 16px; font-size: 1rem; }
+  .result strong { font-size: 1.95rem; }
+  .links a { min-height: 44px; display: inline-flex; align-items: center; }
+}

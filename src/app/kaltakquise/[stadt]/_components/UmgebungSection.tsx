@@ -1,10 +1,7 @@
-'use client'
-
 import Link from 'next/link'
 import type { City } from '@/content/cities'
 import { getNearbyCities } from '@/content/cities'
 import { industryPages } from '@/content/industries'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './kaltakquise.module.css'
 
 /**
@@ -35,7 +32,6 @@ const BEITRAEGE = [
 ]
 
 export default function UmgebungSection({ city }: { city: City }) {
-  const { ref, isIn } = useReveal<HTMLElement>()
 
   /*
    * `getNearbyCities` füllt auf, wenn die genannten Nachbarn keine eigene
@@ -46,41 +42,28 @@ export default function UmgebungSection({ city }: { city: City }) {
   const nachbarn = getNearbyCities(city)
 
   return (
-    <section id="umgebung" ref={ref} className={styles.section} aria-labelledby="umgebung-title">
+    <section id="umgebung" className={styles.section} aria-labelledby="umgebung-title">
       <div className={styles.umgebungHead}>
-        <div
-          className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-        >
-          In der Nähe
+        <div className={styles.eyebrow}>
+          Ihr Suchgebiet
         </div>
 
         <h2
           id="umgebung-title"
-          className={`${styles.h2} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.08s' } as React.CSSProperties}
+          className={styles.h2}
         >
-          Wer in {city.name} anruft, ruft selten nur in {city.name} an.
+          Wo rund um {city.name} würden Ihre Kandidaten arbeiten?
         </h2>
 
-        <p
-          className={`${styles.lead} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.16s' } as React.CSSProperties}
-        >
-          Die Nachbarorte bearbeiten wir mit derselben Liste und demselben Gesprächsgerüst. Was
-          sich ändert, ist die Branchenstruktur – und damit der Anlass für den Anruf.
+        <p className={styles.lead}>
+          Entscheidend ist der spätere Arbeitsort. Sitzt die Zentrale in einer anderen Stadt,
+          prüfen wir, für welche Niederlassung der Arbeitgeber tatsächlich Personal sucht.
         </p>
       </div>
 
-      <div
-        className={`${styles.umgebungGrid} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '20px', '--rd': '0.22s' } as React.CSSProperties}
-      >
+      <div className={styles.umgebungGrid}>
         <div className={styles.umgebungCol}>
-          <span className={styles.umgebungColTitle}>Umgebung</span>
+          <span className={styles.umgebungColTitle}>Weitere Regionen</span>
           <div className={styles.umgebungLinks}>
             {nachbarn.map((nachbar) => (
               <Link
@@ -91,18 +74,21 @@ export default function UmgebungSection({ city }: { city: City }) {
                 Kaltakquise {nachbar.name}
               </Link>
             ))}
-            <Link href={`/leistungen/${city.slug}`} className={styles.umgebungLink}>
-              Vertriebsagentur {city.name}
-            </Link>
             <Link href="/kaltakquise" className={styles.umgebungLink}>
-              Alle Standorte
+              Alle Regionen
             </Link>
           </div>
         </div>
 
         <div className={styles.umgebungCol}>
-          <span className={styles.umgebungColTitle}>Branchen</span>
+          <span className={styles.umgebungColTitle}>Für Personalvermittler</span>
           <div className={styles.umgebungLinks}>
+            <Link href={`/leistungen/${city.slug}`} className={styles.umgebungLink}>
+              Vertriebsagentur {city.name}
+            </Link>
+            <Link href="/terminvereinbarung" className={styles.umgebungLink}>
+              Termine mit Arbeitgebern
+            </Link>
             {industryPages.map((industry) => (
               <Link
                 key={industry.slug}
@@ -113,14 +99,20 @@ export default function UmgebungSection({ city }: { city: City }) {
               </Link>
             ))}
             <Link href="/branchen" className={styles.umgebungLink}>
-              Alle Branchenlösungen
+              Branchen im Überblick
             </Link>
           </div>
         </div>
 
         <div className={styles.umgebungCol}>
-          <span className={styles.umgebungColTitle}>Zum Weiterlesen</span>
+          <span className={styles.umgebungColTitle}>Einblicke und Ratgeber</span>
           <div className={styles.umgebungLinks}>
+            <Link href="/referenzen" className={styles.umgebungLink}>
+              Referenzen aus der Personalvermittlung
+            </Link>
+            <Link href="/terminrechner" className={styles.umgebungLink}>
+              Umsatzpotenzial aus Terminen berechnen
+            </Link>
             {BEITRAEGE.map((beitrag) => (
               <Link
                 key={beitrag.slug}
@@ -134,12 +126,9 @@ export default function UmgebungSection({ city }: { city: City }) {
         </div>
       </div>
 
-      <p
-        className={`${styles.umgebungNote} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--rd': '0.3s' } as React.CSSProperties}
-      >
-        Ihr Ort ist nicht dabei? Am Telefon spielt die Entfernung keine Rolle – sprechen Sie uns an.
+      <p className={styles.umgebungNote}>
+        Sie vermitteln auch außerhalb der aufgeführten Regionen? Wir sprechen bundesweit
+        Arbeitgeber für Sie an.
       </p>
     </section>
   )

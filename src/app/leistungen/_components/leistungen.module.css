@@ -1,21 +1,4 @@
-/*
- * Leistungen — Seitenstylesheet.
- *
- * Enthält nur, was diese Seite eigen hat. Token, Textgerüst, Klebe-Bühne,
- * Schaltflächen, Einblendungen und Fortschrittsleiste kommen aus
- * `src/components/seite/basis.module.css`.
- *
- * Aufbau der Seite (fünf Abschnitte, drei davon als Bühne):
- *   Einstieg         Fluss, gut zwei Drittel Bildschirmhöhe
- *   Leistungen       Bühne, vier Einträge
- *   Zusammenarbeit   Bühne, drei Einträge
- *   Regionen         Fluss, fünfzehn Verweise
- *   Termin           Bühne, dunkle Karte
- *
- * Bewusst weniger Bühnen als die Startseite: Dort entscheidet jemand zum
- * ersten Mal und jede Frage kommt einmal dran. Hier weiss der Leser meist
- * schon, worum es geht — er will wissen, was genau geliefert wird.
- */
+/* Leistungen — Seitenstylesheet. */
 
 /* ------------------------------------------------- Grundlage einbinden */
 
@@ -71,20 +54,8 @@
   composes: lead from '../../../components/seite/basis.module.css';
 }
 
-.metaNote {
-  composes: metaNote from '../../../components/seite/basis.module.css';
-}
-
 .pinAction {
   composes: pinAction from '../../../components/seite/basis.module.css';
-}
-
-.reveal {
-  composes: reveal from '../../../components/seite/basis.module.css';
-}
-
-.revealIn {
-  composes: revealIn from '../../../components/seite/basis.module.css';
 }
 
 .sceneAside {
@@ -103,22 +74,6 @@
   composes: sceneItem from '../../../components/seite/basis.module.css';
 }
 
-.sceneItemDone {
-  composes: sceneItemDone from '../../../components/seite/basis.module.css';
-}
-
-.sceneItemOn {
-  composes: sceneItemOn from '../../../components/seite/basis.module.css';
-}
-
-.sceneRail {
-  composes: sceneRail from '../../../components/seite/basis.module.css';
-}
-
-.sceneRailFill {
-  composes: sceneRailFill from '../../../components/seite/basis.module.css';
-}
-
 .sceneSlot {
   composes: sceneSlot from '../../../components/seite/basis.module.css';
 }
@@ -127,27 +82,18 @@
   composes: sceneStage from '../../../components/seite/basis.module.css';
 }
 
-.sceneWrap {
-  composes: sceneWrap from '../../../components/seite/basis.module.css';
-}
-
 .section {
   composes: section from '../../../components/seite/basis.module.css';
 }
 
 .textLink {
   composes: textLink from '../../../components/seite/basis.module.css';
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ------------------------------------------------------------------ Einstieg */
 
-/*
- * Kein bildschirmfüllender Klebe-Einstieg wie auf der Startseite.
- *
- * Wer hier ankommt, kommt meist aus der Navigation oder aus der Suche und
- * will wissen, was geliefert wird — nicht erst überzeugt werden. Der
- * Einstieg nennt die Sache und gibt den Weg frei nach unten.
- */
 .intro {
   max-width: var(--page-max);
   margin-inline: auto;
@@ -171,11 +117,12 @@
 
 .introTitle {
   margin: 0;
-  font-size: clamp(32px, 4.4vw, 58px);
+  font-size: clamp(min(9vw, 32px), 4.4vw, 58px);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.05;
   text-wrap: balance;
+  hyphens: manual;
   max-width: 18ch;
 }
 
@@ -186,9 +133,7 @@
   color: var(--ink-2);
   max-width: 34em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -218,20 +163,26 @@
 
 /* ----------------------------------------------------------- Die Leistungen */
 
-/*
- * Vier Leistungen, eine nach der anderen. Nebeneinander als Kachelfeld
- * überfliegt man sie — die vierte liest niemand mehr.
- */
 .sceneServices {
   padding: 0;
   border-top: 1px solid var(--line-soft);
-  --scene-cols: minmax(0, 5fr) minmax(0, 7fr);
-  /* Gemessen über acht Fenstergrößen: höchste Karte 432px (1920×1080, dort
-     steht die größte Schrift), 326px auf flachen Fenstern. Untergrenze und
-     Deckel liegen knapp darüber. */
-  --scene-slot: clamp(340px, 50vh, 460px);
-  /* Vier Einträge — wie beim Prozess der Startseite. */
-  --scene-height: 450vh;
+}
+
+@media (min-width: 940px) {
+  .sceneServices .sceneGrid:has(> .sceneAside) {
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    align-items: start;
+  }
+
+  .sceneServices .sceneGrid:has(> .sceneAside) > .sceneCopy { display: flex; }
+  .sceneServices .sceneAside > .sceneSlot { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 940px) and (min-height: 700px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sceneServices .sceneCopy {
+    position: sticky;
+    top: calc(var(--site-header-height) + 32px);
+  }
 }
 
 .svcCard {
@@ -281,9 +232,7 @@
   line-height: 1.6;
   color: var(--ink-2);
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -326,14 +275,6 @@
 .sceneEngagement {
   padding: 0;
   border-top: 1px solid var(--line-soft);
-  --scene-cols: minmax(0, 5fr) minmax(0, 7fr);
-  /* Neu gemessen am 16.09.2026, nachdem die Modelle von Akquisestunden auf
-     Terminkontingente umgestellt wurden: Die längere „Eignung“-Zeile der
-     laufenden Akquise macht die höchste Karte 550px hoch (1920×1080), 499px
-     auf flachen Fenstern. Die vorherigen Werte waren danach an drei von acht
-     Grössen zu klein. */
-  --scene-slot: clamp(512px, 61vh, 560px);
-  --scene-height: 420vh;
 }
 
 .modCard {
@@ -384,9 +325,7 @@
   line-height: 1.6;
   color: var(--ink-2);
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -448,9 +387,7 @@
   color: var(--ink-3);
   max-width: 34em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -560,25 +497,10 @@
 .sceneClose {
   padding: 0;
   border-top: 1px solid var(--line-soft);
-  --scene-cols: minmax(0, 7fr) minmax(0, 5fr);
-  /* Gemessen: höchster Punkt 100px. */
-  --scene-slot: clamp(108px, 13vh, 118px);
-  /* Drei Punkte — knapp über der Untergrenze von vier Bildschirmhöhen, die
-     der Designleitfaden § 5.3 für eine Bühne setzt. */
-  --scene-height: 400vh;
-}
-
-.sceneClose .sceneStage {
-  padding-bottom: clamp(16px, 3vh, 40px);
 }
 
 .sceneClose .sceneCopy {
   gap: clamp(20px, 3.4vh, 36px);
-}
-
-/* Auf dunklem Grund wäre die helle Spur schon gefüllt. */
-.sceneClose .sceneRail {
-  background: rgba(255, 255, 255, 0.16);
 }
 
 .closeCard {
@@ -588,7 +510,6 @@
   background: var(--dark);
   color: #fff;
   padding: clamp(24px, 3.8vh, 64px) clamp(24px, 4vw, 72px);
-  min-height: min(72vh, 720px);
   gap: clamp(28px, 4vw, 72px);
 }
 
@@ -613,9 +534,7 @@
   color: rgba(255, 255, 255, 0.75);
   max-width: 32em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -706,9 +625,6 @@
     aspect-ratio: 5 / 4;
   }
 
-  .sceneClose .sceneStage {
-    padding-bottom: var(--section-y);
-  }
 }
 
 @media (max-height: 760px) {

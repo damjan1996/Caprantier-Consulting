@@ -1,5 +1,6 @@
 'use client'
 
+import { BUCHUNGSLINK } from '@/content/erstgespraech'
 import { useState } from 'react'
 import { PopupModal, useCalendlyEventListener } from 'react-calendly'
 import { trackCalendlyScheduled } from '@/lib/analytics'
@@ -14,7 +15,6 @@ import { trackCalendlyScheduled } from '@/lib/analytics'
 
 // hide_gdpr_banner darf NICHT gesetzt werden: Calendly setzt eigene Cookies und
 // muss dafür selbst einwilligen lassen (§ 25 Abs. 1 TDDDG).
-const CALENDLY_URL = 'https://calendly.com/nico-carpantier-consulting/30min'
 
 type CalendlyBookingModalProps = {
   onClose: () => void
@@ -35,7 +35,7 @@ export default function CalendlyBookingModal({ onClose }: CalendlyBookingModalPr
 
   return (
     <PopupModal
-      url={CALENDLY_URL}
+      url={BUCHUNGSLINK}
       onModalClose={onClose}
       open
       rootElement={rootElement}

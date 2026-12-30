@@ -3,9 +3,6 @@ import type { BlogPost } from '@/lib/blog-types'
 // Zusammenführung vom 10.09.2026: ersetzt zusätzlich saas-vertrieb-strategie.
 // Umleitung in config/blog-redirects.js.
 //
-// Der Slug bleibt, weil /glossar hierher verlinkt. Der Beitrag ist zugleich
-// der Fachunterbau für die Branchenseite /branchen/it-systemhaeuser – beide
-// verlinken sich gegenseitig, die Landingpage verkauft, der Beitrag erklärt.
 //
 // TODO(Nico): Der Abschnitt "Die drei Anlässe" beschreibt Auslöser, die sich
 // aus der Marktlogik ergeben. Welcher davon in deinen IT-Projekten tatsächlich
@@ -14,16 +11,12 @@ import type { BlogPost } from '@/lib/blog-types'
 export const leadgenerierungItDienstleister: BlogPost = {
   slug: 'leadgenerierung-it-dienstleister',
   title: 'Leadgenerierung für IT-Systemhäuser, MSP und SaaS-Anbieter',
-  // Bewusst ohne „Leadgenerierung für IT-Systemhäuser“: Den Begriff trägt die
-  // Branchenseite /branchen/it-systemhaeuser. Beide Seiten hatten fast denselben
-  // Titel und konkurrierten um dieselbe Suche; der Beitrag ist die Erklärung,
-  // die Branchenseite das Angebot.
   seoTitle: 'Akquise für IT-Dienstleister, MSP und SaaS',
   description:
-    'Akquise für IT-Dienstleister, Systemhäuser, MSP und SaaS: wer entscheidet, welche Anlässe einen Wechsel auslösen und wie man technische Entscheider anspricht.',
+    'Wie sprechen Sie technische Entscheider an? Beispiele für Vertriebsgespräche bei IT-Systemhäusern, Managed Service Providern und SaaS-Anbietern.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-18',
-  updatedAt: '2026-09-10',
+  updatedAt: '2026-12-30',
   category: 'Branchenspezifisch',
   tags: [
     'Leadgenerierung IT',
@@ -35,7 +28,7 @@ export const leadgenerierungItDienstleister: BlogPost = {
     'Technischer Vertrieb',
     'IT-Dienstleister',
   ],
-  featured: true,
+  featured: false,
   image: '/images/blog/leadgenerierung-it.webp',
   faqs: [
     {
@@ -86,7 +79,7 @@ IT-Betreuung wird selten aus Unzufriedenheit gewechselt und fast immer aus einem
 
 **Sicherheitsvorfall oder Regulierung.** Der stärkste Auslöser überhaupt, aber der heikelste im Gespräch. Ein Unternehmen, das gerade einen Vorfall hatte, will nicht darauf angesprochen werden. Was funktioniert, ist der regulatorische Weg: Anforderungen an Nachweispflichten und Sicherheitsniveau erzeugen Bedarf, ohne jemanden bloßzustellen.
 
-Wer einen dieser drei Anlässe recherchiert hat, führt ein anderes Gespräch. Er erfüllt zugleich die Voraussetzung des [§ 7 Abs. 2 Nr. 1 UWG](https://www.gesetze-im-internet.de/uwg_2004/__7.html) nicht nur formal: Der sachliche Bezug zur Geschäftstätigkeit ist dann nicht behauptet, sondern belegbar.
+Wer einen dieser drei Anlässe recherchiert hat, führt ein anderes Gespräch. Ein solcher Anlass allein reicht für eine mutmaßliche Einwilligung nach [§ 7 Abs. 2 Nr. 1 UWG](https://www.gesetze-im-internet.de/uwg_2004/__7.html) nicht aus. Es müssen konkrete Anhaltspunkte dafür vorliegen, dass der Adressat gerade mit einem Anruf zu diesem Angebot einverstanden ist.
 
 ## Wie man mit technischen Entscheidern spricht
 
@@ -163,7 +156,9 @@ MSP verdienen an wiederkehrenden Verträgen. Daraus folgen drei Besonderheiten f
 
 Schritt sechs ist der, der über zwölf Monate den größten Anteil der Abschlüsse erzeugt – und der, der ohne System zuverlässig ausfällt. Wie man ihn verankert, steht im [Beitrag zur Vertriebssteuerung](/blog/vertriebssteuerung-kpis-pipeline).
 
-Eine ausführliche Darstellung dessen, was wir für IT-Systemhäuser und Managed Service Provider konkret übernehmen, steht auf der [Branchenseite für IT-Systemhäuser](/branchen/it-systemhaeuser). Wie sich die Lage in Agenturen, Beratungen, Maschinenbau und Startups davon unterscheidet, zeigt der [Beitrag zur Akquise nach Branche](/blog/akquise-nach-branche-b2b-dienstleister). Der allgemeine Leistungsumfang steht unter [Leistungen](/leistungen), für den Raum Köln unter [Kaltakquise Köln](/kaltakquise/koeln).
+Wie sich die Ansprache in anderen Branchen unterscheidet, zeigt der [Vergleich von Agenturen, Beratungen, Maschinenbau und Startups](/blog/akquise-nach-branche-b2b-dienstleister). Für den Vertrieb von SaaS, KI und Prozessautomatisierung finden Sie weitere Informationen auf [ki-vertriebler.de](https://ki-vertriebler.de/).
+
+Wenn Sie als Personalvermittler Softwareentwickler oder andere Fachkräfte in Festanstellung vermitteln, geht es um eine andere Frage. Welche Arbeitgeber würden Ihre Vorschläge für eine offene Stelle prüfen? Darauf ist unsere [Arbeitgeberakquise für Personalvermittler](/leistungen) ausgerichtet, etwa in [Köln](/kaltakquise/koeln).
 
 ## Quellen
 

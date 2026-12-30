@@ -1,17 +1,11 @@
 'use client'
 
 import { createContext, useContext, ReactNode } from 'react'
-import dynamic from 'next/dynamic'
 import { useCookieConsent, CookieConsent } from './useCookieConsent'
-
-// Dynamic import for CookieBanner - non-critical, load after hydration
-const CookieBanner = dynamic(() => import('./CookieBanner'), {
-  ssr: false,
-})
 
 type CookieConsentContextType = {
   consent: CookieConsent | null
-  showBanner: boolean
+  showBanner: boolean | null
   acceptAll: () => void
   acceptNecessary: () => void
   updateConsent: (consent: Partial<CookieConsent>) => void
@@ -43,7 +37,6 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
   return (
     <CookieConsentContext.Provider value={cookieConsent}>
       {children}
-      <CookieBanner />
     </CookieConsentContext.Provider>
   )
 }

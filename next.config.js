@@ -84,7 +84,7 @@ const nextConfig = {
     // dem Buchungsfenster.
     //
     // Nicht gelistet und auch nicht nötig:
-    // - fonts.googleapis.com / fonts.gstatic.com: next/font liefert Inter beim
+    // - fonts.googleapis.com / fonts.gstatic.com: next/font liefert beide Schriften beim
     //   Build lokal aus, zur Laufzeit geht kein Request an Google (§ 25 TDDDG).
     // - api.anthropic.com: der KI-Chat ist am 16.09.2026 entfallen.
     // - t.contentsquare.net: Hotjar wurde ersatzlos entfernt.

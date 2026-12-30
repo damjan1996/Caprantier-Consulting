@@ -1,135 +1,42 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { clamp01 } from './useScrollScene'
+import { useEffect, useState } from 'react'
 import styles from './basis.module.css'
 
-/**
- * Fortschrittsleiste am rechten Rand.
- *
- * Ein Strich je Abschnitt. Der Strich des Abschnitts, in dem man steht, füllt
- * sich von links nach rechts, während man ihn durchscrollt; die darüber stehen
- * voll, die darunter leer. Daneben steht der Name — aber nur beim aktiven
- * Punkt, sonst wäre die Leiste eine zweite Navigation.
- *
- * Der Zweck ist Orientierung, nicht Schmuck: Die Startseite ist gut zehn
- * Bildschirmhöhen lang und ihre Abschnitte sehen einander ähnlich. Ohne Anzeige
- * weiß man beim Scrollen weder, wie viel noch kommt, noch wo man gerade ist.
- *
- * Der Fortschritt wird pro Frame direkt ins DOM geschrieben — `transform` auf
- * einem Element ohne Layout-Einfluss, das kostet den Compositor fast nichts.
- * React-State wechselt nur, wenn ein anderer Abschnitt aktiv wird; das
- * passiert beim Scrollen über die ganze Seite zehnmal, nicht sechzigmal pro
- * Sekunde.
- */
+export type RailSection = { id: string; label: string }
 
-/**
- * Bezugslinie im Fenster, an der abgelesen wird, in welchem Abschnitt man
- * steht — etwas oberhalb der Mitte. Genau die Mitte fühlt sich zu träge an:
- * Der neue Abschnitt füllt dann schon das halbe Bild, bevor die Leiste
- * umspringt.
- */
-const FOCUS_RATIO = 0.42
-
-/** Ein Punkt der Leiste: Sprungmarke plus kurze Beschriftung. */
-export type RailSection = {
-  /** Sprungmarke am `<section>`; zugleich Ziel des Verweises in der Leiste. */
-  id: string
-  /** Kurzform für die Leiste — mehr als etwa zwölf Zeichen drängen sich dort. */
-  label: string
-}
-
-/**
- * Die Abschnitte kommen von der Seite, nicht aus dieser Datei. Die Leiste ist
- * allgemein; welche Punkte sie zeigt, weiß nur die Seite, die sie einsetzt.
- */
-export default function SectionRail({ sections }: { sections: RailSection[] }) {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const [isVisible, setIsVisible] = useState(false)
-
-  const fillRefs = useRef<(HTMLSpanElement | null)[]>([])
-  const activeRef = useRef(0)
-
+/** Sprungmarken nur dort, wo neben dem Inhalt genug Platz ist. */
+export default function SectionRail({ sections }: { sections: readonly RailSection[] }) {
+  const [active, setActive] = useState('')
   useEffect(() => {
-    const elements = sections.map((section) => document.getElementById(section.id))
-    // Ohne auffindbare Abschnitte bleibt die Leiste weg, statt leer zu stehen.
-    if (!elements.some(Boolean)) return
-
-    let frame = 0
-
+    const wide = window.matchMedia('(min-width: 1540px) and (min-height: 620px)')
+    const targets = sections.map(item => document.getElementById(item.id))
     const update = () => {
-      frame = 0
-      const focus = window.scrollY + window.innerHeight * FOCUS_RATIO
-      let current = 0
-
-      for (let i = 0; i < elements.length; i += 1) {
-        const element = elements[i]
-        const fill = fillRefs.current[i]
-        if (!element) continue
-
-        const top = element.offsetTop
-        const height = element.offsetHeight || 1
-        const progress = clamp01((focus - top) / height)
-
-        if (fill) fill.style.transform = `scaleX(${progress})`
-        // Der letzte Abschnitt, dessen Anfang die Bezugslinie passiert hat.
-        if (progress > 0) current = i
-      }
-
-      if (current !== activeRef.current) {
-        activeRef.current = current
-        setActiveIndex(current)
-      }
+      const line = window.innerHeight * 0.4
+      const current = targets.findLast(target => target && target.getBoundingClientRect().top <= line)
+      setActive(window.scrollY > window.innerHeight * 0.6 ? current?.id ?? '' : '')
     }
-
-    const onScroll = () => {
-      if (frame) return
-      frame = requestAnimationFrame(update)
+    const configure = () => {
+      window.removeEventListener('scroll', update)
+      if (!wide.matches) return
+      window.addEventListener('scroll', update, { passive: true })
+      update()
     }
-
-    // Erst einblenden, wenn der Einstieg durchgescrollt ist. Über der ersten
-    // Bildschirmhöhe steht die Leiste sonst neben einer Seite, von der man
-    // noch gar nichts gesehen hat.
-    const onVisibility = () => setIsVisible(window.scrollY > window.innerHeight * 0.6)
-
-    const onAny = () => {
-      onScroll()
-      onVisibility()
-    }
-
-    window.addEventListener('scroll', onAny, { passive: true })
-    window.addEventListener('resize', onAny)
-    onAny()
-
+    configure()
+    wide.addEventListener('change', configure)
     return () => {
-      window.removeEventListener('scroll', onAny)
-      window.removeEventListener('resize', onAny)
-      if (frame) cancelAnimationFrame(frame)
+      wide.removeEventListener('change', configure)
+      window.removeEventListener('scroll', update)
     }
   }, [sections])
 
   return (
-    <nav
-      className={`${styles.rail} ${isVisible ? styles.railOn : ''}`}
-      aria-label="Abschnitte dieser Seite"
-    >
+    <nav hidden={!active} className={styles.rail} aria-label="Abschnitte dieser Seite">
       <ol className={styles.railList}>
-        {sections.map((section, index) => (
-          <li key={section.id}>
-            <a
-              href={`#${section.id}`}
-              className={`${styles.railItem} ${index === activeIndex ? styles.railItemOn : ''}`}
-              aria-current={index === activeIndex ? 'true' : undefined}
-            >
-              <span className={styles.railLabel}>{section.label}</span>
-              <span className={styles.railTrack} aria-hidden="true">
-                <span
-                  ref={(element) => {
-                    fillRefs.current[index] = element
-                  }}
-                  className={styles.railFill}
-                />
-              </span>
+        {sections.map(({ id, label }) => (
+          <li key={id}>
+            <a href={'#' + id} className={styles.railItem} aria-current={id === active ? 'location' : undefined}>
+              {label}
             </a>
           </li>
         ))}

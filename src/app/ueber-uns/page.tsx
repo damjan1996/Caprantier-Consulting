@@ -4,6 +4,7 @@ import HausSection from './_components/HausSection'
 import HerkunftScene from './_components/HerkunftScene'
 import TerminScene from '@/components/seite/TerminScene'
 import { TERMIN } from './_components/termin'
+import { inlineImage } from '@/lib/inline-image'
 import UeberUnsIntro from './_components/UeberUnsIntro'
 import ZusagenSection from './_components/ZusagenSection'
 import { UEBER_UNS_SECTIONS } from './_components/sections'
@@ -15,24 +16,15 @@ import { OG_GRUNDWERTE } from '@/lib/open-graph'
 
 const PAGE_URL = `${businessInfo.website}/ueber-uns`
 
-/*
- * Die frühere Beschreibung arbeitete mit Häkchen („✓ Erfahrene
- * Vertriebsexperten ✓ Persönliche Betreuung ✓ Messbare Ergebnisse") und
- * Superlativen. Beides steht so nirgends auf der Seite, und die Häkchen
- * werden im Suchergebnis als Zeichenmüll ausgeliefert — dieselbe Bereinigung
- * wie beim Umbau von `/leistungen/[stadt]`.
- */
+const description = `${businessInfo.owner.name} ruft für Personalvermittler persönlich bei Arbeitgebern an, die Personal in Festanstellung suchen. Lernen Sie ihn kennen.`
+
 export const metadata: Metadata = {
-  /* Kurz gehalten: Die Vorlage im Wurzel-Layout hängt „ | Carpantier
-     Consulting" an, und ab etwa 65 Zeichen schneidet Google ab. */
-  title: 'Über uns: Nico-Luca Carpantier',
-  description:
-    'Carpantier Consulting ist eine B2B-Vertriebsagentur aus Köln. Wer die Anrufe führt, woher die Arbeitsweise stammt und warum es fünf Kunden gleichzeitig sind.',
+  title: `Über uns – ${businessInfo.owner.name}`,
+  description,
   openGraph: {
     ...OG_GRUNDWERTE,
-    title: 'Über uns | Carpantier Consulting',
-    description:
-      'Wer bei Carpantier Consulting telefoniert, woher die Arbeitsweise stammt und woran Sie uns messen können.',
+    title: `Über uns | ${businessInfo.name}`,
+    description,
     url: PAGE_URL,
   },
   alternates: {
@@ -40,37 +32,6 @@ export const metadata: Metadata = {
   },
 }
 
-/**
- * „Über uns“ — wer in Ihrem Namen telefoniert.
- *
- * Sechs Abschnitte, zwei davon als Klebe-Bühne, rund vierzehn
- * Bildschirmhöhen; damit trägt die Seite die Fortschrittsleiste
- * (Baukasten § 7, beide Kriterien erfüllt).
- *
- * ## Welche Frage diese Seite beantwortet
- *
- * Nicht „was können die“ — das steht auf `/leistungen`. Hier geht es um den
- * Tausch, der dem Geschäft zugrunde liegt: Der Auftraggeber lässt jemand
- * Fremdes unter seinem Firmennamen anrufen. Die Seite beantwortet deshalb der
- * Reihe nach, wer das ist, woher die Arbeitsweise stammt, woran man sie
- * festhalten kann, wo ihre Grenze liegt und was sich nachprüfen lässt.
- *
- * ## Was von der Vorgängerfassung bewusst entfallen ist
- *
- * - **„3+ Jahre B2B“** stand als Auszeichnung im Einstieg, ohne zweite
- *   Quelle, neben „jahrelange Erfahrung“ im selben Bildschirm. Eine Zahl
- *   ohne Quelle ist schlechter als keine (Textleitfaden § 6.2).
- * - **Die vier Wertekarten** („Ergebnisorientiert“, „Partnerschaftlich“,
- *   „Kontinuierlich“, „Professionell“) sind durch vier Zusagen mit Gegenprobe
- *   ersetzt. Jeden der vier Sätze hätte ein Wettbewerber unverändert
- *   übernehmen können.
- * - **Die schwebenden Karten am Einstiegsbild** („Leidenschaft“, „Erfahrung“)
- *   trugen dunklen Text auf halbdurchsichtigem Grund und lagen damit bei
- *   1,52:1 Kontrast — weit unter der Schwelle von 4,5:1.
- *
- * Kein `'use client'`: Die Abschnitte bringen es selbst mit, wo sie Zustand
- * oder Scroll brauchen.
- */
 export default function UeberUnsPage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Startseite', url: businessInfo.website },
@@ -88,7 +49,8 @@ export default function UeberUnsPage() {
     '@type': 'AboutPage',
     '@id': `${PAGE_URL}#about`,
     url: PAGE_URL,
-    name: 'Über Carpantier Consulting',
+    name: `Über ${businessInfo.name}`,
+    description,
     inLanguage: 'de-DE',
     mainEntity: { '@id': `${businessInfo.website}/#organization` },
   }
@@ -104,7 +66,7 @@ export default function UeberUnsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
       />
 
-      <UeberUnsIntro />
+      <UeberUnsIntro preview={inlineImage('src/assets/previews/nico-office.webp')} />
       <HerkunftScene />
       <ZusagenSection />
       <GrenzeSection />

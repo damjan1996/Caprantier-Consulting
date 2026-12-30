@@ -1,122 +1,70 @@
-'use client'
-
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import type { City } from '@/content/cities'
-import { useCalendly } from '@/components/calendly/CalendlyProvider'
-import { useReveal } from '@/components/seite/useReveal'
+import TerminButton from '../../_components/TerminButton'
 import styles from './kaltakquise.module.css'
 
-/**
- * Einstieg der Kaltakquise-Stadtseiten.
- *
- * Bewusst **keine** Klebe-Bühne. Wer hier ankommt, sucht „Kaltakquise Agentur
- * <Stadt>“ und will zwei Dinge wissen: ob das hier stattfindet und ob es
- * zulässig ist. Der Einstieg beantwortet das Erste auf gut zwei Dritteln der
- * Bildschirmhöhe und gibt den Weg nach unten frei.
- *
- * Rechts steht kein Porträt und kein Stadtbild, sondern das Schaubild des
- * Abschnitts: die zwei Angaben, die ein Termin voraussetzt.
- *
- * Die Merkmalszeile nennt dieselben Zahlen wie Startseite und Leistungsseite:
- * fünf Kunden pro Monat, erste Termine in vierzehn Tagen. Zwei Fassungen
- * derselben Zusage, die auseinanderlaufen, wären schlimmer als keine.
- */
-
-/**
- * Was ein Termin voraussetzt.
- *
- * Bewusst ohne Beispielzahlen und ohne Beispielquote. Die Liste nennt, **was**
- * geklärt ist — das ist die Aussage, an der die Rechtmäßigkeit des Anrufs hängt.
- */
-const DOKUMENTATION = [
+const TERMINKRITERIEN = [
   {
-    label: 'Entscheider',
-    text: 'Ein Gespräch mit jemandem, der über das Angebot entscheiden kann.',
+    label: 'Aktueller Personalbedarf',
+    text: 'Der Arbeitgeber bestätigt, welche Stelle er jetzt fest besetzen möchte.',
   },
   {
-    label: 'Interesse',
-    text: 'Ein erkennbarer Bedarf und grundlegendes Interesse am Angebot.',
+    label: 'Zuständiger Entscheider',
+    text: 'Ihr Gesprächspartner entscheidet über die Zusammenarbeit mit einer Personalvermittlung.',
+  },
+  {
+    label: 'Interesse an Ihren Kandidaten',
+    text: 'Der Entscheider würde Ihre Vorschläge prüfen und möchte die Stelle mit Ihnen besprechen.',
   },
 ]
 
 export default function StadtIntro({ city }: { city: City }) {
-  const { openCalendly, onHover } = useCalendly()
-  const { ref, isIn } = useReveal<HTMLDivElement>()
-
   return (
     <section id="einstieg" className={styles.intro} aria-labelledby="intro-title">
-      <div ref={ref} className={styles.introGrid}>
+      <div className={styles.introGrid}>
         <div className={styles.introCopy}>
           <Breadcrumbs
             items={[{ label: 'Kaltakquise', href: '/kaltakquise' }, { label: city.name }]}
           />
 
-          <div
-            className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-          >
-            B2B-Telefonakquise
+          <div className={styles.eyebrow}>
+            Arbeitgeberakquise für Festanstellungen
           </div>
 
           <h1
             id="intro-title"
-            className={`${styles.introTitle} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.08s' } as React.CSSProperties}
+            className={styles.introTitle}
           >
-            Kaltakquise in {city.name} – jeder Anruf hat einen Anlass.
+            Kaltakquise {city.name} für Personalvermittler
           </h1>
 
-          <p
-            className={`${styles.introText} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.16s' } as React.CSSProperties}
-          >
-            Wir übernehmen die telefonische Erstansprache Ihrer Zielkunden und liefern Termine, bei
-            denen Bedarf, Zuständigkeit und Zeitpunkt vorher geklärt sind.
+          <p className={styles.introText}>
+            Nico Carpantier ruft in Ihrem Namen Arbeitgeber in {city.name} an. Sie erhalten Termine mit
+            Entscheidern, die aktuell Personal in Festanstellung suchen und Ihre
+            Kandidatenvorschläge prüfen würden.
           </p>
 
-          <div
-            className={`${styles.actionRow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--ry': '14px', '--rd': '0.24s' } as React.CSSProperties}
-          >
-            <button
-              type="button"
-              className={styles.btnPrimary}
-              onClick={openCalendly}
-              onMouseEnter={onHover}
-            >
-              <span>Erstgespräch buchen</span>
-              <span className={styles.btnHint}>15 Min.</span>
-            </button>
+          <div className={styles.actionRow}>
+            <TerminButton />
             <span className={styles.metaNote}>Kostenlos, direkt mit dem Gründer</span>
           </div>
 
-          <div
-            className={`${styles.introMeta} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.32s' } as React.CSSProperties}
-          >
-            <span>Unverbindlich</span>
+          <div className={styles.introMeta}>
+            <span>Berufe nach Ihrer Wahl</span>
             <span className={styles.dot} aria-hidden="true" />
-            <span>Maximal 5 Kunden gleichzeitig</span>
+            <span>Region nach Absprache</span>
             <span className={styles.dot} aria-hidden="true" />
-            <span>Erste Termine in 14 Tagen</span>
+            <span>Gesprächsnotiz zum Termin</span>
           </div>
         </div>
 
-        <div
-          className={`${styles.introDoc} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--ry': '28px', '--rd': '0.2s' } as React.CSSProperties}
-        >
+        <div className={styles.introDoc}>
           {/* Kein Symbol daneben: Ein Symbol gibt es nur als Marke einer
               Karte, nicht neben einer Beschriftung (Designleitfaden § 7). */}
           <span className={styles.introDocHead}>Was ein Termin voraussetzt</span>
 
           <ul className={styles.introDocList}>
-            {DOKUMENTATION.map((zeile) => (
+            {TERMINKRITERIEN.map((zeile) => (
               <li key={zeile.label}>
                 <span className={styles.introDocLabel}>{zeile.label}</span>
                 <span className={styles.introDocText}>{zeile.text}</span>
@@ -125,7 +73,8 @@ export default function StadtIntro({ city }: { city: City }) {
           </ul>
 
           <span className={styles.introDocNote}>
-            Die Beweislast für die mutmaßliche Einwilligung liegt beim werbenden Unternehmen.
+            Ob Sie einen Vermittlungsauftrag erhalten und welches Honorar Sie vereinbaren,
+            klären Sie direkt mit dem Arbeitgeber.
           </span>
         </div>
       </div>

@@ -1,8 +1,6 @@
-'use client'
-
 import Link from 'next/link'
+import { referenzen } from '@/content/case-studies'
 import { businessInfo } from '@/content/local-seo'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './ueber-uns.module.css'
 
 /**
@@ -29,8 +27,6 @@ import styles from './ueber-uns.module.css'
 const OEFFNUNGSZEIT = businessInfo.openingHours.monday.replace('-', '–')
 
 export default function HausSection() {
-  const { ref, isIn } = useReveal<HTMLElement>()
-
   const angaben = [
     { label: 'Firma', wert: businessInfo.name },
     {
@@ -62,39 +58,26 @@ export default function HausSection() {
   ]
 
   return (
-    <section id="haus" ref={ref} className={styles.section} aria-labelledby="haus-title">
+    <section id="haus" className={styles.section} aria-labelledby="haus-title">
       <div className={styles.hausHead}>
-        <div
-          className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-        >
+        <div className={styles.eyebrow}>
           Das Unternehmen
         </div>
 
         <h2
           id="haus-title"
-          className={`${styles.h2} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.08s' } as React.CSSProperties}
+          className={styles.h2}
         >
-          Alles, was sich nachprüfen lässt, steht hier oder im Impressum.
+          {businessInfo.name} in {businessInfo.address.city}
         </h2>
 
-        <p
-          className={`${styles.lead} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.16s' } as React.CSSProperties}
-        >
-          Sitz, Inhaber und Erreichbarkeit – dazu die beiden Punkte, die man einer
-          Vertriebsagentur zu Recht vorher stellt: Datenschutz und der Umgang mit KI.
+        <p className={styles.lead}>
+          Zu meinen <Link href="/referenzen" className={styles.referenceLink}>Referenzen aus der Personalvermittlung</Link>{' '}
+          zählen {referenzen.jungwild.name} und {referenzen.jukeTalents.name}.
         </p>
       </div>
 
-      <dl
-        className={`${styles.hausGrid} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '20px', '--rd': '0.24s' } as React.CSSProperties}
-      >
+      <dl className={styles.hausGrid}>
         {angaben.map((angabe) => (
           <div key={angabe.label} className={styles.hausZeile}>
             <dt className={styles.hausLabel}>{angabe.label}</dt>
@@ -103,13 +86,9 @@ export default function HausSection() {
         ))}
       </dl>
 
-      <div
-        className={`${styles.hausNotes} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '20px', '--rd': '0.34s' } as React.CSSProperties}
-      >
+      <div className={styles.hausNotes}>
         <div className={styles.hausNote}>
-          <h3 className={styles.hausNoteTitel}>Bevor der erste Anruf rausgeht</h3>
+          <h3 className={styles.hausNoteTitel}>Datenschutz vor dem ersten Anruf</h3>
           <p className={styles.hausNoteText}>
             Wir verarbeiten Kontaktdaten in Ihrem Auftrag. Dafür steht vor Projektbeginn ein
             Auftragsverarbeitungsvertrag nach Art. 28 DSGVO. Welche Daten dabei anfallen und wie
@@ -121,7 +100,7 @@ export default function HausSection() {
         </div>
 
         <div className={styles.hausNote}>
-          <h3 className={styles.hausNoteTitel}>Die Bilder sind KI-erzeugt</h3>
+          <h3 className={styles.hausNoteTitel}>KI-generierte Porträts</h3>
           <p className={styles.hausNoteText}>
             Die Porträts auf dieser Website sind mit künstlicher Intelligenz erzeugt und am Bild
             selbst gekennzeichnet, wie es Art. 50 Abs. 4 KI-VO verlangt. Wo sonst KI im Einsatz
@@ -133,16 +112,12 @@ export default function HausSection() {
         </div>
       </div>
 
-      <div
-        className={`${styles.hausFoot} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--rd': '0.44s' } as React.CSSProperties}
-      >
+      <div className={styles.hausFoot}>
         <Link href="/impressum" className={styles.textLink}>
           Impressum
         </Link>
-        <Link href="/referenzen" className={`${styles.textLink} ${styles.textLinkMuted}`}>
-          Woran Sie uns ohne Referenzen prüfen
+        <Link href="/kontakt" className={`${styles.textLink} ${styles.textLinkMuted}`}>
+          Kontakt aufnehmen
         </Link>
       </div>
     </section>

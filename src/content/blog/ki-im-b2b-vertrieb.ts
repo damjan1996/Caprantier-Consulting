@@ -9,13 +9,13 @@ import type { BlogPost } from '@/lib/blog-types'
 
 export const kiImB2bVertrieb: BlogPost = {
   slug: 'ki-im-b2b-vertrieb',
-  title: 'KI im B2B-Vertrieb: Was sie übernimmt und was sie nicht kann',
-  seoTitle: 'KI im B2B-Vertrieb: was sie kann und was nicht',
+  title: 'Wo KI im B2B-Vertrieb Arbeit abnimmt',
+  seoTitle: 'KI im B2B-Vertrieb sinnvoll einsetzen',
   description:
-    'KI im B2B-Vertrieb: wo Sprachmodelle Recherche, Vorbereitung, Dokumentation und Auswertung abnehmen – und wo DSGVO und KI-Verordnung Grenzen setzen.',
+    'Welche Aufgaben kann KI im B2B-Vertrieb übernehmen? Beispiele aus Recherche, Gesprächsvorbereitung und Dokumentation zeigen den Nutzen und die Grenzen.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-18',
-  updatedAt: '2026-09-10',
+  updatedAt: '2026-12-30',
   category: 'Trends',
   tags: [
     'KI im Vertrieb',
@@ -157,7 +157,9 @@ KI verschiebt im B2B-Vertrieb nicht, **ob** verkauft wird, sondern wie viel Zeit
 
 Was dagegen unverändert bleibt: die Liste, der Anlass, das Zuhören und die Nachfassdisziplin. Der Weg dorthin steht im [Leitfaden zur B2B-Kaltakquise](/blog/b2b-kaltakquise-leitfaden), und die Frage, welcher Kanal überhaupt zur eigenen Zielgruppengröße passt, im [Kanalvergleich](/blog/b2b-leadgenerierung-kanaele).
 
-Was wir übernehmen – und an welchen Stellen wir dabei Werkzeuge einsetzen – steht unter [Leistungen](/leistungen), regional etwa für die [Vertriebsagentur München](/leistungen/muenchen).
+Für Anbieter von SaaS, KI und Prozessautomatisierung gibt es weitere Informationen auf [ki-vertriebler.de](https://ki-vertriebler.de/).
+
+Bei der [Arbeitgeberakquise für Personalvermittler](/leistungen) führt Nico-Luca Carpantier die Telefonate selbst. Wie das in einer Region aussieht, lesen Sie am Beispiel [München](/leistungen/muenchen).
 
 ## Quellen
 

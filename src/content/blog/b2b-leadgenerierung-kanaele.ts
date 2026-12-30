@@ -19,12 +19,13 @@ import type { BlogPost } from '@/lib/blog-types'
 
 export const b2bLeadgenerierungKanaele: BlogPost = {
   slug: 'b2b-leadgenerierung-kanaele',
-  title: 'B2B-Leadgenerierung: Welcher Kanal wann funktioniert',
+  title: 'Welche Kanäle eignen sich für die B2B-Leadgenerierung?',
+  seoTitle: 'B2B-Leadgenerierung im Kanalvergleich',
   description:
-    'B2B-Leadgenerierung im Kanalvergleich: Telefon, LinkedIn, E-Mail, Content, Webinare, Messen und ABM – Aufwand, Vorlauf und rechtliche Grenzen je Kanal.',
+    'Vergleichen Sie Telefon, LinkedIn, E-Mail, Webinare, Messen und weitere Kanäle für die B2B-Leadgenerierung nach Aufwand, Vorlauf und Zielgruppe.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-16',
-  updatedAt: '2026-09-10',
+  updatedAt: '2026-12-30',
   category: 'Leadgenerierung',
   tags: [
     'B2B Leadgenerierung',
@@ -187,7 +188,7 @@ Man nehme die Zahl der Unternehmen, die als Kunde realistisch infrage kommen:
 
 Der häufigste Fehler ist, einen Kanal zu wählen, weil er gerade besprochen wird, statt weil er zur Zielgruppengröße passt. Der zweithäufigste ist, alle sieben gleichzeitig anzufangen.
 
-Welchen Teil davon wir übernehmen, steht unter [Leistungen](/leistungen); für den regionalen Zuschnitt gibt es Seiten wie die zur [Vertriebsagentur Frankfurt](/leistungen/frankfurt) und zur [Kaltakquise in Köln](/kaltakquise/koeln).
+Wie sich das Telefon für die Festvermittlung einsetzen lässt, zeigt der [Leitfaden für Personalvermittler](/blog/arbeitgeber-gewinnen-personalvermittlung). Den Ablauf der [Arbeitgeberakquise](/leistungen) können Sie auch für einzelne Regionen nachlesen, etwa für [Frankfurt](/leistungen/frankfurt) und [Köln](/kaltakquise/koeln).
 
 ## Quellen
 

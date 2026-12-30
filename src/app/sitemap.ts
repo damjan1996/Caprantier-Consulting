@@ -114,6 +114,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.85,
     },
+    { url: baseUrl + '/terminvereinbarung', changeFrequency: 'monthly', priority: 0.9 },
+    { url: baseUrl + '/terminrechner', changeFrequency: 'monthly', priority: 0.8 },
     ...cityPages,
     ...kaltakquiseCityPages,
     ...industryDetailPages,

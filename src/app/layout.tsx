@@ -1,18 +1,23 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
+import CookieBanner from '@/components/consent/CookieBanner'
+import { COOKIE_CONSENT_KEY, COOKIE_CONSENT_VERSION } from '@/components/consent/storage'
 import { Providers } from '@/components/providers/Providers'
 import { ClientSideComponents } from '@/components/layout/ClientComponents'
+import { cities } from '@/content/cities'
 import { businessInfo } from '@/content/local-seo'
-import { OG_GRUNDWERTE } from '@/lib/open-graph'
+import { OG_GRUNDWERTE, OG_IMAGE_URL } from '@/lib/open-graph'
+import { inlineImage } from '@/lib/inline-image'
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-  preload: true,
+const sans = localFont({
+  src: './fonts/dm-sans.woff2',
+  variable: '--font-dm',
+  weight: '100 1000',
+  display: 'optional',
+  adjustFontFallback: false,
 })
 
 /*
@@ -36,12 +41,12 @@ export const metadata: Metadata = {
   // ebenfalls. Seiten mit demselben Titelbegriff konkurrieren miteinander statt
   // mit dem Wettbewerb. Höchstens 65 Zeichen samt Firmenname (`check-seo.mjs`).
   title: {
-    default: 'B2B-Vertriebsagentur aus Köln | Carpantier Consulting',
+    default: 'Akquise für Personalvermittler | Carpantier Consulting',
     template: '%s | Carpantier Consulting',
   },
   description:
-    'B2B-Vertriebsagentur aus Köln: Telefonakquise und Terminvereinbarung – qualifizierte Termine mit Entscheidern, direkt in Ihrem Kalender.',
-  authors: [{ name: 'Nico-Luca Carpantier', url: 'https://carpantier-consulting.de' }],
+    'Nico Carpantier vereinbart Termine mit Arbeitgebern, die fest einstellen und mit Ihnen über Kandidatenvorschläge und den gesamten Recruiting-Prozess sprechen.',
+  authors: [{ name: businessInfo.owner.name, url: 'https://carpantier-consulting.de' }],
   creator: 'Carpantier Consulting',
   publisher: 'Carpantier Consulting',
   category: 'Business Services',
@@ -61,16 +66,16 @@ export const metadata: Metadata = {
   openGraph: {
     ...OG_GRUNDWERTE,
     url: 'https://carpantier-consulting.de',
-    title: 'B2B-Vertriebsagentur aus Köln | Carpantier Consulting',
+    title: 'Akquise für Personalvermittler | Carpantier Consulting',
     description:
-      'Telefonakquise und Terminvereinbarung für B2B-Dienstleister: qualifizierte Termine mit Entscheidern, direkt in Ihrem Kalender.',
+      'Nico Carpantier vereinbart Termine mit Arbeitgebern, die fest einstellen und mit Ihnen über Kandidatenvorschläge und den gesamten Recruiting-Prozess sprechen.',
   },
   // Bewusst ohne `title` und `description`: Jede Unterseite ohne eigenen
   // twitter-Block erbte sonst Titel und Beschreibung der Startseite. Ohne sie
   // greift X auf `og:title` und `og:description` der jeweiligen Seite zurück.
   twitter: {
     card: 'summary_large_image',
-    images: ['https://carpantier-consulting.de/images/og-image.jpg'],
+    images: [OG_IMAGE_URL],
     creator: '@carpantier',
   },
   alternates: {
@@ -99,10 +104,10 @@ const jsonLd = {
     {
       '@type': 'LocalBusiness',
       '@id': 'https://carpantier-consulting.de/#organization',
-      name: 'Carpantier Consulting',
-      alternateName: 'Carpantier Consulting - B2B Vertriebsagentur',
+      name: businessInfo.name,
+      alternateName: 'Carpantier Consulting – Vertriebsagentur für Personalvermittler',
       description:
-        'Vertriebsagentur & Vertriebsdienstleister für B2B Vertrieb, Telefonakquise & Leadgenerierung. Wir liefern qualifizierte Termine mit Entscheidern für Agenturen, IT-Dienstleister und Beratungsunternehmen.',
+        businessInfo.description,
       url: 'https://carpantier-consulting.de',
       logo: {
         '@type': 'ImageObject',
@@ -115,7 +120,7 @@ const jsonLd = {
       // KI-Porträt hier würde in Rich Results als Foto des Unternehmens
       // erscheinen, ohne dass der Hinweis mitgeliefert wird (Art. 50 KI-VO).
       image: [
-        'https://carpantier-consulting.de/images/og-image.jpg',
+        OG_IMAGE_URL,
         'https://carpantier-consulting.de/logo/Logo%20-%20Schwarz.png',
       ],
       // NAP-Daten ausschliesslich aus `businessInfo`. Abweichende Schreibweisen
@@ -137,28 +142,8 @@ const jsonLd = {
         longitude: businessInfo.geo.longitude,
       },
       areaServed: [
-        { '@type': 'City', name: 'Köln' },
-        { '@type': 'City', name: 'Düsseldorf' },
-        { '@type': 'City', name: 'Bonn' },
-        { '@type': 'City', name: 'Essen' },
-        { '@type': 'City', name: 'Dortmund' },
-        { '@type': 'City', name: 'Frankfurt' },
-        { '@type': 'City', name: 'München' },
-        { '@type': 'City', name: 'Hamburg' },
-        { '@type': 'City', name: 'Berlin' },
-        { '@type': 'City', name: 'Stuttgart' },
-        { '@type': 'City', name: 'Hannover' },
-        { '@type': 'City', name: 'Leipzig' },
-        { '@type': 'City', name: 'Dresden' },
-        { '@type': 'City', name: 'Nürnberg' },
-        { '@type': 'City', name: 'Bremen' },
-        { '@type': 'State', name: 'Nordrhein-Westfalen' },
-        { '@type': 'State', name: 'Bayern' },
-        { '@type': 'State', name: 'Baden-Württemberg' },
-        { '@type': 'State', name: 'Hessen' },
-        { '@type': 'State', name: 'Niedersachsen' },
-        { '@type': 'State', name: 'Sachsen' },
         { '@type': 'Country', name: 'Deutschland' },
+        ...cities.map(({ name }) => ({ '@type': 'City', name })),
       ],
       // Bewusst kein aggregateRating: Die frueher hier gesetzten 5,0 Sterne aus
       // 12 Bewertungen waren frei erfunden. Erfundene Bewertungsdaten sind eine
@@ -180,8 +165,9 @@ const jsonLd = {
       ],
       founder: {
         '@type': 'Person',
-        name: 'Nico-Luca Carpantier',
-        jobTitle: 'Inhaber',
+        name: businessInfo.owner.name,
+        jobTitle: businessInfo.owner.title,
+        knowsAbout: ['Personalvermittlung in Festanstellung', 'Arbeitgeberakquise', 'B2B-Telefonakquise'],
         sameAs: [
           businessInfo.social.linkedinPerson,
           businessInfo.social.youtube,
@@ -193,8 +179,8 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': 'https://carpantier-consulting.de/#website',
       url: 'https://carpantier-consulting.de',
-      name: 'Carpantier Consulting',
-      description: 'Vertriebsagentur für B2B Vertrieb & Leadgenerierung aus Köln',
+      name: businessInfo.name,
+      description: businessInfo.shortDescription,
       publisher: {
         '@id': 'https://carpantier-consulting.de/#organization',
       },
@@ -216,56 +202,11 @@ const jsonLd = {
       },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'B2B Akquise Dienstleistungen',
+        name: 'B2B-Akquise',
         itemListElement: [
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'B2B Telefonakquise',
-              description: 'Professionelle Kaltakquise zur Terminvereinbarung mit Entscheidern',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Leadgenerierung',
-              description: 'Qualifizierte B2B Leads für Ihr Vertriebsteam',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Vertriebsoutsourcing',
-              description: 'Komplette Auslagerung Ihres B2B-Vertriebs an erfahrene Profis',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'SDR as a Service',
-              description: 'Sales Development Representatives als externe Dienstleistung',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Terminqualifizierung',
-              description: 'Qualifizierte Termine mit echten Entscheidern',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Sales Consulting',
-              description: 'Strategische Beratung zur Optimierung Ihres Vertriebs',
-            },
-          },
+          { '@type': 'Service', name: 'Vertrieb auslagern', url: businessInfo.website + '/leistungen' },
+          { '@type': 'Service', name: 'Telefonakquise', url: businessInfo.website + '/kaltakquise' },
+          { '@id': businessInfo.website + '/terminvereinbarung#service', '@type': 'Service', name: 'B2B-Terminvereinbarung', url: businessInfo.website + '/terminvereinbarung' },
         ],
       },
     },
@@ -278,8 +219,23 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="de" className="dark">
+    <html lang="de">
       <head>
+        {/* Der Hinweis ist im ersten HTML enthalten. Nur die Sichtbarkeit vor
+            der Hydrierung wird hier festgelegt. Die Dienste bleiben gesperrt. */}
+        <style id="initial-consent">{`
+          [data-consent-pending] { display: none }
+          body:has([data-consent-pending]) { padding-bottom: 0 !important }
+        `}</style>
+        <script dangerouslySetInnerHTML={{ __html: `
+          (function () {
+            try {
+              var saved = JSON.parse(localStorage.getItem(${JSON.stringify(COOKIE_CONSENT_KEY)}) || 'null');
+              if (saved?.version === ${JSON.stringify(COOKIE_CONSENT_VERSION)} && saved.consent?.necessary === true) return;
+            } catch {}
+            document.getElementById('initial-consent').sheet.disabled = true;
+          })();
+        ` }} />
         {/* Google Analytics mit Consent Mode v2 - DSGVO-konform */}
         {/* Consent-Defaults setzen — rein lokal, kein Netzwerk-Request */}
         <script
@@ -296,22 +252,6 @@ export default function RootLayout({
                 'ad_personalization': 'denied',
                 'wait_for_update': 500
               });
-
-              // Prüfe gespeicherten Consent und aktualisiere sofort
-              try {
-                var stored = localStorage.getItem('cookie-consent');
-                if (stored) {
-                  var parsed = JSON.parse(stored);
-                  if (parsed.consent) {
-                    gtag('consent', 'update', {
-                      'analytics_storage': parsed.consent.analytics ? 'granted' : 'denied',
-                      'ad_storage': parsed.consent.marketing ? 'granted' : 'denied',
-                      'ad_user_data': parsed.consent.marketing ? 'granted' : 'denied',
-                      'ad_personalization': parsed.consent.marketing ? 'granted' : 'denied'
-                    });
-                  }
-                }
-              } catch(e) {}
             `,
           }}
         />
@@ -332,7 +272,7 @@ export default function RootLayout({
           Datenschutzerklärung, dass bis zur Zustimmung keine Verbindung zu
           Calendly aufgebaut wird.
 
-          Schriften brauchen ohnehin keinen Hinweis: next/font liefert Inter
+          Schriften brauchen ohnehin keinen Hinweis: next/font liefert die Schriften
           beim Build lokal aus.
         */}
 
@@ -369,21 +309,12 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="Carpantier" />
 
-        {/*
-          Ohne JavaScript bleiben alle FadeIn-Container auf opacity:0 stehen —
-          Impressum und Datenschutzerklärung wären dann zwar im HTML vorhanden,
-          aber für Besucher unsichtbar. § 5 DDG verlangt „leicht erkennbar“,
-          Art. 12 Abs. 1 DSGVO „leicht zugänglich“. Deshalb blenden wir die
-          Einblende-Animation ohne JavaScript vollständig aus.
-        */}
-        <noscript>
-          <style>{`[data-fade-in]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-
       </head>
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className={`${sans.variable} font-sans antialiased`}>
         <Providers>
-          <Header />
+          <a className="skip-content" href="#inhalt">Zum Inhalt</a>
+          <CookieBanner />
+          <Header logo={inlineImage('src/assets/previews/brand.png')} />
           {/*
             Bewusst kein `src/app/loading.tsx`. Bis zum 01.10.2026 lag dort ein
             Lade-Kreisel, und Next.js legt um jede Seite unter einer solchen Datei
@@ -395,7 +326,7 @@ export default function RootLayout({
             verwerfen `hidden` ganz. `scripts/check-ssr.mjs` prüft deshalb, dass
             der Inhalt in <main> steht.
           */}
-          <main>{children}</main>
+          <main id="inhalt" tabIndex={-1}>{children}</main>
           <Footer />
           {/* Client-side Components (Chat Widget + Tracking) */}
           <ClientSideComponents />

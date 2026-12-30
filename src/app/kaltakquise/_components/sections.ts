@@ -12,8 +12,8 @@ import type { RailSection } from '@/components/seite/SectionRail'
  */
 export const KALTAKQUISE_START_SECTIONS: RailSection[] = [
   { id: 'einstieg', label: 'Einstieg' },
-  { id: 'maerkte', label: 'Märkte' },
+  { id: 'maerkte', label: 'Regionen' },
   { id: 'grenzen', label: 'Grenzen' },
-  { id: 'unterschied', label: 'Unterschied' },
+  { id: 'unterschied', label: 'Ablauf' },
   { id: 'termin', label: 'Termin' },
 ]

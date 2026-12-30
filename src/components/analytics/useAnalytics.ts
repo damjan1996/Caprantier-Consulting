@@ -10,14 +10,16 @@ import { useWebVitals } from './useWebVitals'
  */
 function usePageTracking() {
   const pathname = usePathname()
+  const previous = useRef(pathname)
   // Bewusst ohne Startwert: Date.now() im Render wäre nicht idempotent. Der
   // Effekt unten setzt den Zeitpunkt beim ersten Lauf und bei jedem
   // Seitenwechsel.
   const startTime = useRef<number>(0)
 
-  // Track page views on route change
+  // Der erste Aufruf kommt aus TrackingScripts, auch bei gespeicherter Zustimmung.
   useEffect(() => {
-    trackPageView(pathname)
+    if (previous.current !== pathname) trackPageView(pathname)
+    previous.current = pathname
     startTime.current = Date.now()
   }, [pathname])
 
@@ -37,9 +39,10 @@ function usePageTracking() {
  * Hook for scroll depth tracking
  */
 function useScrollTracking() {
-  const tracked = useRef<Set<number>>(new Set())
+  const pathname = usePathname()
 
   useEffect(() => {
+    const tracked = new Set<number>()
     const thresholds = [25, 50, 75, 90, 100]
 
     const handleScroll = () => {
@@ -48,8 +51,8 @@ function useScrollTracking() {
       const percentage = Math.round((scrolled / scrollHeight) * 100)
 
       thresholds.forEach((threshold) => {
-        if (percentage >= threshold && !tracked.current.has(threshold)) {
-          tracked.current.add(threshold)
+        if (percentage >= threshold && !tracked.has(threshold)) {
+          tracked.add(threshold)
           trackScrollDepth(threshold)
         }
       })
@@ -57,7 +60,7 @@ function useScrollTracking() {
 
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [pathname])
 }
 
 /**

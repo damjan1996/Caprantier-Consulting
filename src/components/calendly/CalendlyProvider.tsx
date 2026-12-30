@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, useCallback, ReactNode } from 'react'
+import { trackEvent } from '@/lib/analytics'
 import dynamic from 'next/dynamic'
 import CalendlyConsentCard from './CalendlyConsentCard'
 
@@ -34,9 +35,15 @@ const CalendlyContext = createContext<CalendlyContextType | null>(null)
 export function CalendlyProvider({ children }: { children: ReactNode }) {
   const [stage, setStage] = useState<Stage>('closed')
 
-  const openCalendly = useCallback(() => setStage('notice'), [])
+  const openCalendly = useCallback(() => {
+    trackEvent('booking_start', 'contact', 'calendly')
+    setStage('notice')
+  }, [])
   const closeCalendly = useCallback(() => setStage('closed'), [])
-  const acceptCalendly = useCallback(() => setStage('booking'), [])
+  const acceptCalendly = useCallback(() => {
+    trackEvent('booking_calendar_open', 'contact', 'calendly')
+    setStage('booking')
+  }, [])
 
   // Bewusst ein No-op: Vorladen von Calendly beim Hover würde die IP-Adresse
   // des Besuchers ohne Einwilligung in die USA übertragen.

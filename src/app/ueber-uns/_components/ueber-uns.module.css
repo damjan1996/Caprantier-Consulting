@@ -1,35 +1,4 @@
-/*
- * Über uns — wer in Ihrem Namen telefoniert.
- *
- * Enthält nur, was diese Seite eigen hat. Token, Textgerüst, Klebe-Bühne,
- * Schaltflächen, Einblendungen und Fortschrittsleiste kommen aus
- * `src/components/seite/basis.module.css`.
- *
- * Aufbau (sechs Abschnitte, zwei davon als Bühne):
- *   Einstieg   Fluss, mit Porträt — das einzige Bild-Schaubild der Familie
- *   Herkunft   Bühne, drei Einträge: woher die Arbeitsweise stammt
- *   Zusagen    Fluss, vier Karten mit Gegenprobe
- *   Grenze     Fluss, dunkle Karte
- *   Haus       Fluss, nachprüfbare Angaben
- *   Termin     Bühne, dunkle Abschlusskarte
- *
- * ## Zwei Abweichungen, beide aus dem Inhalt
- *
- * **Der Einstieg trägt ein Bild.** Auf den Stadtseiten wurde das Porträt
- * ausdrücklich verworfen: fünfzehn Seiten mit demselben Gesicht sind
- * fünfzehnmal dasselbe LCP-Bild und nullmal ein Argument (Designleitfaden
- * § 9.1). Hier ist es umgekehrt — auf dieser einen Seite **ist** das Gesicht
- * das Argument. Deshalb steht es oben und nicht in einer Bühne.
- *
- * **Die Zusagen haben eine Gegenprobe.** Das Bauteil gibt es sonst nirgends:
- * Zu jeder Zusage steht, woran man merkt, dass sie gebrochen wurde. Eine
- * Zusage, die sich nicht widerlegen lässt, ist eine Floskel — und eine
- * Werteliste aus vier Symbolkarten wäre genau das gewesen (§ 9.2).
- *
- * Dunkle Flächen: die Grenze und der Abschluss. Dazwischen liegt „Das
- * Unternehmen" als helle Fläche — zwei dunkle Flächen dürfen nicht
- * aneinandergrenzen (§ 2.2).
- */
+/* Über uns — wer in Ihrem Namen telefoniert. */
 
 /* ------------------------------------------------- Grundlage einbinden */
 
@@ -81,14 +50,6 @@
   composes: pinAction from '../../../components/seite/basis.module.css';
 }
 
-.reveal {
-  composes: reveal from '../../../components/seite/basis.module.css';
-}
-
-.revealIn {
-  composes: revealIn from '../../../components/seite/basis.module.css';
-}
-
 .sceneAside {
   composes: sceneAside from '../../../components/seite/basis.module.css';
 }
@@ -105,32 +66,12 @@
   composes: sceneItem from '../../../components/seite/basis.module.css';
 }
 
-.sceneItemDone {
-  composes: sceneItemDone from '../../../components/seite/basis.module.css';
-}
-
-.sceneItemOn {
-  composes: sceneItemOn from '../../../components/seite/basis.module.css';
-}
-
-.sceneRail {
-  composes: sceneRail from '../../../components/seite/basis.module.css';
-}
-
-.sceneRailFill {
-  composes: sceneRailFill from '../../../components/seite/basis.module.css';
-}
-
 .sceneSlot {
   composes: sceneSlot from '../../../components/seite/basis.module.css';
 }
 
 .sceneStage {
   composes: sceneStage from '../../../components/seite/basis.module.css';
-}
-
-.sceneWrap {
-  composes: sceneWrap from '../../../components/seite/basis.module.css';
 }
 
 .section {
@@ -177,7 +118,8 @@
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.05;
-  text-wrap: balance;
+  text-wrap: pretty;
+  hyphens: none;
   max-width: 18ch;
 }
 
@@ -190,14 +132,6 @@
   color: var(--ink-3);
 }
 
-/*
- * Das Porträt.
- *
- * Bewusst nicht die überlappende weisse Plakette der Startseite: Dort klebt
- * das Bild in einer Bühne und braucht einen Anker, hier steht es im Fluss.
- * Die Beschriftung sitzt deshalb unter dem Rahmen — ruhiger, und sie
- * überdeckt nichts.
- */
 .portrait {
   min-width: 0;
   display: flex;
@@ -266,25 +200,9 @@
 
 /* ------------------------------------------------------------------ Herkunft */
 
-/*
- * Woher die Arbeitsweise stammt — drei Einträge auf einer Bühne.
- *
- * Eine Reihenfolge gibt es hier nicht als Ablauf, aber als Herleitung: erst
- * das Gespräch, dann der Anlass davor, dann das, was danach ausgewertet wird.
- * Damit erfüllt der Abschnitt die Bedingung aus Designleitfaden § 5.2 —
- * gleichrangige Einträge mit einer Ordnung.
- */
 .sceneHerkunft {
   padding: 0;
   border-top: 1px solid var(--line-soft);
-  --scene-cols: minmax(0, 5fr) minmax(0, 7fr);
-  /* Gemessen über acht Fenstergrössen: höchster Eintrag 334px (1920×1080),
-     257px auf schmalen und flachen Fenstern. Die Untergrenze liegt knapp
-     darüber — geschätzt war sie auf jeder bisher umgebauten Seite falsch
-     (Baukasten § 4.4, Regel 2). */
-  --scene-slot: clamp(298px, 37vh, 344px);
-  /* Drei Einträge. */
-  --scene-height: 420vh;
 }
 
 .herkCard {
@@ -328,15 +246,10 @@
   line-height: 1.6;
   color: var(--ink-2);
   text-wrap: pretty;
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
-/*
- * Die Belegzeile zitiert eine Leistungszusage aus `src/content/leistungen.ts` —
- * nicht abgetippt, sondern gelesen. Zwei Textstände liefen beim ersten
- * Umformulieren auseinander (Baukasten § 8.3).
- */
 .herkBeleg {
   display: flex;
   flex-direction: column;
@@ -364,19 +277,6 @@
 
 /* ------------------------------------------------------------------- Zusagen */
 
-/*
- * Vier Zusagen, jede mit ihrer Gegenprobe.
- *
- * Das Bauteil dieser Seite. Die Vorgängerfassung hatte an dieser Stelle vier
- * Wertekarten mit Symbolen — „Ergebnisorientiert", „Partnerschaftlich",
- * „Kontinuierlich", „Professionell". Jeden dieser Sätze könnte ein
- * Wettbewerber unverändert übernehmen; das ist die Prüffrage aus
- * Textleitfaden § 1, und sie ist dort viermal durchgefallen.
- *
- * Die Gegenprobe macht den Unterschied: Sie steht in einem eigenen Fuss auf
- * grauer Fläche und nennt den beobachtbaren Fall, in dem die Zusage gebrochen
- * ist. Was sich nicht widerlegen lässt, ist keine Zusage.
- */
 .zusagenHead {
   display: flex;
   flex-direction: column;
@@ -430,7 +330,7 @@
   line-height: 1.6;
   color: var(--ink-2);
   text-wrap: pretty;
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -505,7 +405,7 @@
   color: rgba(255, 255, 255, 0.75);
   max-width: 36em;
   text-wrap: pretty;
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -557,6 +457,15 @@
 }
 
 /* ---------------------------------------------------------------- Unternehmen */
+
+.referenceLink {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.referenceLink:hover { color: var(--ink); }
+.referenceLink:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 /*
  * Die nachprüfbaren Angaben.
@@ -641,7 +550,7 @@
   line-height: 1.55;
   color: var(--ink-2);
   text-wrap: pretty;
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -656,8 +565,7 @@
 /* ------------------------------------------------------------------ Umbrüche */
 
 @media (max-width: 1100px) {
-  /* Das Porträt steht über dem Text, nicht daneben — dieselbe Stufe, auf der
-     auch die Bühnen stapeln. */
+
   .introGrid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: clamp(28px, 5vw, 44px);

@@ -62,8 +62,8 @@ export const businessInfo = {
 
   // Geschäftsdetails
   businessType: 'Vertriebsagentur',
-  description: 'Professionelle B2B Telefonakquise & Leadgenerierung aus Köln. Wir liefern qualifizierte Termine mit Entscheidern für Personalvermittler, IT-Systemhäuser, Unternehmensberater, SaaS-Anbieter und Software-Agenturen.',
-  shortDescription: 'B2B Vertriebsagentur für Telefonakquise & Leadgenerierung',
+  description: 'Carpantier Consulting aus Köln übernimmt bundesweit die Arbeitgeberakquise für Personalvermittler. Nico Carpantier vereinbart persönlich Termine mit Entscheidern, die eine Festanstellung zu besetzen haben und für Kandidatenvorschläge sowie die Begleitung des gesamten Recruiting-Prozesses offen sind.',
+  shortDescription: 'Vertriebsagentur für Personalvermittler mit Schwerpunkt Festanstellung',
 
   // Inhaber
   owner: {

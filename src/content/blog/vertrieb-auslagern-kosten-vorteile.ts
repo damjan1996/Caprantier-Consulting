@@ -1,3 +1,4 @@
+import { GESPRAECHSDAUER } from '@/content/erstgespraech'
 import type { BlogPost } from '@/lib/blog-types'
 
 // Zusammenführung vom 10.09.2026: ersetzt zusätzlich sdr-as-a-service,
@@ -44,15 +45,15 @@ import type { BlogPost } from '@/lib/blog-types'
 
 export const vertriebAuslagernKostenVorteile: BlogPost = {
   slug: 'vertrieb-auslagern-kosten-vorteile',
-  title: 'Vertrieb auslagern: Kosten, Modelle und wann es sich rechnet',
+  title: 'Was es kostet, den Vertrieb auszulagern',
   // Nicht „Vertrieb auslagern: …“ — damit beginnt der Titel von /leistungen. Der
   // Beitrag beantwortet die Kostenfrage, die Leistungsseite das Angebot.
   seoTitle: 'Was kostet es, den Vertrieb auszulagern?',
   description:
-    'Was Vertriebsoutsourcing kostet: Marktspannen, Abrechnungsmodelle und der Vollkostenvergleich mit einem eigenen SDR – mit Rechenbeispiel fürs erste Quartal.',
+    'Was kostet Vertriebsoutsourcing im Vergleich zu einem eigenen Mitarbeiter? Mit vier Abrechnungsmodellen und einer Beispielrechnung für das erste Quartal.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-18',
-  updatedAt: '2026-10-01',
+  updatedAt: '2026-12-30',
   category: 'Vertriebsoutsourcing',
   tags: [
     'Vertrieb auslagern',
@@ -171,7 +172,9 @@ Ein Rechenbeispiel mit einem angenommenen Gehalt wäre schnell gemacht – und g
 
 **Eigener SDR.** Nach dem Einarbeitungsplan aus dem Beitrag zum Vertriebsteam hört eine neue Kraft in den Wochen 1 und 2 zu, telefoniert in den Wochen 3 und 4 begleitet, vereinbart ab Woche 5 erste eigene Termine und trägt ab Woche 9 Ergebnisverantwortung. Bezahlt werden alle 13 Wochen des Quartals, eigene Termine entstehen in höchstens neun davon. Dazu kommen die Kosten der Stellenbesetzung und die Zeit der Geschäftsführung für Begleitung und Auswertung.
 
-**Vertriebsoutsourcing bei uns.** Der Anlauf kostet Sie ein Erstgespräch von 15 Minuten und einen Kick-off von 45 bis 60 Minuten. Die ersten Anrufe laufen in der Regel nach 10 bis 14 Tagen; bei laufender Akquise kommen Abstimmungen und Berichte dazu, deren Umfang wir mit Ihnen vereinbaren. Eine Lernphase gibt es auch hier – die ersten Wochen kalibrieren Liste, Einstieg und Einwände, und ein Pilot lässt sich oft erst nach etwa zwei Monaten bewerten. Wer sie bezahlt, hängt am Modell: Wird nach Terminen abgerechnet, trägt sie der Dienstleister.
+Wenn Sie Personal in Festanstellung vermitteln, legen Sie vor dem Vergleich die Kriterien für die [externe Terminvereinbarung](/terminvereinbarung) fest. Der [Umsatzrechner für Personalvermittler](/terminrechner) zeigt, welcher Umsatz mit Ihrer Terminzahl, Ihren Quoten und Ihrem Vermittlungshonorar möglich wäre.
+
+**Arbeitgeberakquise für die Festvermittlung.** Planen Sie bei uns ein Erstgespräch von ${GESPRAECHSDAUER} Minuten und einen Auftakt von 45 bis 60 Minuten ein. In der Regel beginnen die Anrufe nach 10 bis 14 Tagen. Wie häufig wir Ergebnisse besprechen und Berichte liefern, vereinbaren wir mit Ihnen. Während der ersten Wochen passen wir Arbeitgeberliste, Gesprächseinstieg und Fragen an die Rückmeldungen der Entscheider an. Ein Pilot lässt sich oft erst nach etwa zwei Monaten bewerten.
 
 | Erstes Quartal, 13 Wochen | Eigener SDR | Vertriebsoutsourcing bei uns |
 |---|---|---|
@@ -243,19 +246,19 @@ Drei Fälle, in denen keine Agentur hilft:
 
 ## So rechnen wir ab
 
-Anders als beim Stundenkontingent oben verkaufen wir Termine, nicht Akquisestunden – das Ergebnisrisiko liegt dann bei uns. Drei Modelle stehen zur Wahl, jedes mit seiner Grenze:
+Bei Carpantier Consulting können Sie die Arbeitgeberakquise für die Vermittlung in Festanstellung auslagern. Grundlage der Abrechnung sind qualifizierte Termine. Der Entscheider sucht aktuell Personal und würde Kandidatenvorschläge Ihrer Vermittlung prüfen. Ob daraus ein Auftrag wird, klären Sie selbst im Gespräch.
 
-- **Pilotprojekt:** ein festes Kontingent von 10–15 qualifizierten Terminen über einen Monat. Bezahlt werden dabei Termine, nicht die Kalibrierung. Ein Monat zeigt, ob die Zielgruppe trägt; weil nicht alle Termine innerhalb dieser 30 Tage stattfinden, lässt sich ein Pilot oft erst nach etwa zwei Monaten vollständig bewerten.
-- **Laufende Akquise:** eine feste, schriftlich vereinbarte Terminzahl pro Monat. Sinnvoll erst, wenn intern jemand die Termine innerhalb weniger Tage wahrnehmen kann.
-- **Pro qualifiziertem Termin:** abgerechnet nach stattgefundenen, nicht nach vereinbarten Terminen – auf Grundlage einer schriftlichen Definition des qualifizierten Termins vor Projektbeginn.
+- **Beim Pilotprojekt** vereinbaren wir 10 bis 15 qualifizierte Termine über einen Monat. Einige Gespräche finden erst später statt. Deshalb lässt sich der Pilot oft erst nach etwa zwei Monaten vollständig bewerten.
+- **Für die laufende Akquise** vereinbaren wir schriftlich eine feste Terminzahl pro Monat. Prüfen Sie vorher, wie viele Termine Ihr Team wahrnehmen kann.
+- **Bei der Abrechnung pro qualifiziertem Termin** zählen die tatsächlich geführten Gespräche, die unsere vorab schriftlich festgelegten Kriterien erfüllen.
 
-Beträge stehen hier bewusst nicht: Wir verkaufen keine Standardpakete, deshalb variiert der Preis. Im Erstgespräch nennen wir Ihnen nach kurzer Analyse eine transparente Hausnummer. Die drei Modelle mit allem, was dazugehört, stehen auf der [Leistungsseite unter "Zusammenarbeit"](/leistungen#preise).
+Im Erstgespräch besprechen wir die Zielgruppe, den Umfang und den Preis. Die drei Modelle finden Sie auf der [Leistungsseite](/leistungen#preise).
 
 ## Worauf man bei der Auswahl achtet
 
 Ein Preisvergleich allein führt in die Irre, weil die Leistungsdefinitionen auseinandergehen. Was zu prüfen ist – vom Auftragsverarbeitungsvertrag über die Terminqualität bis zum Reporting – steht in der [Checkliste zur Auswahl einer Vertriebsagentur](/blog/vertriebsagentur-finden-checkliste). Der rechtliche Rahmen, der für jeden Anbieter gleich gilt, steht im [Beitrag zu den rechtlichen Grundlagen](/blog/kaltakquise-rechtliche-grundlagen).
 
-Wie wir arbeiten, welche Zielgruppen wir übernehmen und wie ein Pilotprojekt bei uns abläuft, steht unter [Leistungen](/leistungen). Für Unternehmen im Rheinland gibt es eigene Seiten zur [Vertriebsagentur Köln](/leistungen/koeln) und zur [Vertriebsagentur Düsseldorf](/leistungen/duesseldorf).
+Wie die [Arbeitgeberakquise für Personalvermittler](/leistungen) abläuft, können Sie auch für einzelne Regionen nachlesen, etwa [Köln](/leistungen/koeln) und [Düsseldorf](/leistungen/duesseldorf).
 
 ## Quellen
 

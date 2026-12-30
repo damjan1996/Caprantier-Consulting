@@ -128,13 +128,15 @@ export default function Markdown({ content }: MarkdownProps) {
       '<li data-liste="ol" class="mb-2 text-muted-foreground">$1</li>'
     )
 
+    // Nach der Liste eine neue Zeile anfangen, damit der folgende Absatz
+    // nicht mit dem schließenden Listentag in einer Zeile landet.
     result = result.replace(
       /(?:<li data-liste="ul"[\s\S]*?<\/li>\s*)+/g,
-      (treffer) => `<ul class="list-disc list-outside ml-6 my-4 space-y-1">${treffer}</ul>`
+      (treffer) => `<ul class="list-disc list-outside ml-6 my-4 space-y-1">${treffer.trimEnd()}</ul>\n`
     )
     result = result.replace(
       /(?:<li data-liste="ol"[\s\S]*?<\/li>\s*)+/g,
-      (treffer) => `<ol class="list-decimal list-outside ml-6 my-4 space-y-1">${treffer}</ol>`
+      (treffer) => `<ol class="list-decimal list-outside ml-6 my-4 space-y-1">${treffer.trimEnd()}</ol>\n`
     )
 
     // Das Marker-Attribut hat seine Aufgabe erfüllt, sobald die Listen
@@ -142,8 +144,8 @@ export default function Markdown({ content }: MarkdownProps) {
     // es ein Implementierungsdetail, das jeder Besucher im Quelltext sieht.
     result = result.replace(/ data-liste="(?:ul|ol)"/g, '')
 
-    // Absätze: alles, was noch keine HTML-Zeile ist
-    result = result.replace(/^(?!<[a-z]|<\/|$)(.+)$/gim, '<p class="text-muted-foreground leading-relaxed mb-4">$1</p>')
+    // Auch mit einem fett gesetzten Sprecher oder Link beginnt ein eigener Absatz.
+    result = result.replace(/^(?!<\/?(?:h[1-4]|div|blockquote|ul|ol|li)\b|$)(.+)$/gim, '<p class="text-muted-foreground leading-relaxed mb-4">$1</p>')
 
     // Leere Absätze entfernen
     result = result.replace(/<p[^>]*>\s*<\/p>/g, '')
@@ -153,7 +155,7 @@ export default function Markdown({ content }: MarkdownProps) {
 
   return (
     <div
-      className="blog-content"
+      className="blog-content [overflow-wrap:anywhere]"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   )

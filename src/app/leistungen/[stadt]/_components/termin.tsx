@@ -1,41 +1,31 @@
+import { GESPRAECHSDAUER } from '@/content/erstgespraech'
 import type { City } from '@/content/cities'
 import type { TerminInhalt } from '@/components/seite/TerminScene'
 
-/**
- * Rechts steht nicht die Tagesordnung des Erstgesprächs (die trägt
- * `/leistungen`) und nicht der Zwei-Wochen-Ablauf (den trägt
- * `/kaltakquise/[stadt]`), sondern das, was im Gespräch für diese
- * Seitenfamilie zählt: was ein Termin wert ist, was bei Ihnen bleibt und
- * woran sich zeigt, ob es passt.
- *
- * Über Liste, Notizen und Gesprächsgerüst nach dem Ende der Zusammenarbeit
- * steht hier nichts: Das richtet sich nach der Vereinbarung.
- */
 const GEKLAERT = [
   {
-    when: 'Der Wert',
-    what: 'Was ein Termin für Sie zählt',
-    detail: 'Welche Rolle, welcher Bedarf und welcher Kundenwert einen Termin für Sie qualifizieren.',
+    when: 'Die Region',
+    what: 'Wo Ihre Kandidaten arbeiten möchten',
+    detail: 'Wir grenzen den Umkreis ein und besprechen, welche Stellen Sie dort besetzen können.',
   },
   {
-    when: 'Die Abgabe',
-    what: 'Was bei Ihnen bleibt',
-    detail: 'Verkaufsgespräch, Preis und Entscheidung bleiben bei Ihnen. Alles bis zum Termin übernehmen wir.',
+    when: 'Die Arbeitgeber',
+    what: 'Wen wir für Sie anrufen',
+    detail: 'Wir legen fest, welche Unternehmen infrage kommen und welche Sie bereits betreuen.',
   },
   {
-    when: 'Die Passung',
-    what: 'Ob wir zusammenpassen',
-    detail: 'Passt es nicht, sagen wir das im Gespräch und nicht erst in einem Angebot.',
+    when: 'Die Zusammenarbeit',
+    what: 'Wie viele Termine zu Ihrem Team passen',
+    detail: 'Wir besprechen Ihre Kapazität, die Übergabe der Termine und den Kostenrahmen.',
   },
 ]
 
-/** Inhalt der Abschluss-Bühne; gerendert von `@/components/seite/TerminScene`. */
 export function termin(city: City): TerminInhalt {
   return {
-    title: 'Am Ende des Gesprächs wissen Sie, ob das für Sie passt.',
-    text: <>15 Minuten, in denen Sie schildern, wen Sie in {city.name} erreichen wollen, und wir sagen, ob wir das können. Kein Pitch, keine Präsentation.</>,
-    planHead: 'Was in den 15 Minuten geklärt wird',
+    title: `Wen möchten Sie in ${city.name} erreichen?`,
+    text: 'Wir vereinbaren Termine für die Vermittlung in Festanstellung, auch wenn sie nur ein Teil Ihres Geschäfts ist. Zeitarbeit (Arbeitnehmerüberlassung) und die Vermittlung von Freelancern schließen wir aus.',
+    planHead: `Was wir in ${GESPRAECHSDAUER} Minuten besprechen`,
     items: GEKLAERT,
-    planNote: 'Unverbindlich und kostenlos.',
+    planNote: 'Nennen Sie uns gern eine Stelle, die Sie zuletzt besetzt haben.',
   }
 }

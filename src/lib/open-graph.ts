@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import { businessInfo } from '@/content/local-seo'
 
+// Das Motiv wird über scripts/render-social-card.mjs aus der Startseite gerendert.
+export const OG_IMAGE_URL = businessInfo.website + '/images/og-image.jpg?v=festvermittlung'
+
 /**
  * Grundwerte für den Open-Graph-Block jeder Seite.
  *
@@ -22,10 +25,10 @@ export const OG_GRUNDWERTE = {
   siteName: businessInfo.name,
   images: [
     {
-      url: '/images/og-image.jpg',
+      url: OG_IMAGE_URL,
       width: 1200,
       height: 630,
-      alt: `${businessInfo.name} – B2B-Vertriebsagentur aus Köln`,
+      alt: `${businessInfo.name} – Arbeitgeberakquise für Personalvermittler mit Nico Carpantier (KI-generiertes Bild)`,
     },
   ],
 } satisfies NonNullable<Metadata['openGraph']>

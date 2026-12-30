@@ -1,10 +1,4 @@
-/*
- * Abschluss-Bühne „Termin“ — gemeinsam für alle Seiten mit dieser Szene.
- *
- * Bis zum 23.09.2026 stand jede Regel hier sechsmal, je einmal im Stylesheet
- * der Seite, und die Kopien waren bis auf die Mindesthöhe der Listeneinträge
- * gleich. Die Bausteine kommen wie überall aus basis.module.css.
- */
+/* Gemeinsamer Abschluss mit Terminplan. */
 
 .actionRow {
   composes: actionRow from './basis.module.css';
@@ -26,14 +20,6 @@
   composes: eyebrow from './basis.module.css';
 }
 
-.reveal {
-  composes: reveal from './basis.module.css';
-}
-
-.revealIn {
-  composes: revealIn from './basis.module.css';
-}
-
 .sceneCopy {
   composes: sceneCopy from './basis.module.css';
 }
@@ -46,32 +32,12 @@
   composes: sceneItem from './basis.module.css';
 }
 
-.sceneItemDone {
-  composes: sceneItemDone from './basis.module.css';
-}
-
-.sceneItemOn {
-  composes: sceneItemOn from './basis.module.css';
-}
-
-.sceneRail {
-  composes: sceneRail from './basis.module.css';
-}
-
-.sceneRailFill {
-  composes: sceneRailFill from './basis.module.css';
-}
-
 .sceneSlot {
   composes: sceneSlot from './basis.module.css';
 }
 
 .sceneStage {
   composes: sceneStage from './basis.module.css';
-}
-
-.sceneWrap {
-  composes: sceneWrap from './basis.module.css';
 }
 
 .textLink {
@@ -81,29 +47,13 @@
 .sceneTermin {
   padding: 0;
   border-top: 1px solid var(--line-soft);
-  --scene-cols: minmax(0, 7fr) minmax(0, 5fr);
-  /* Gemessen: höchster Punkt 100px. */
-  --scene-slot: clamp(102px, 12vh, 110px);
-  --scene-height: 400vh;
 }
 
 /* Längere Einträge (Kontakt, Über uns). Gemessen: höchster Punkt 100px bei
    1080 und 900 Pixel Fensterhöhe, 92px auf flachen Fenstern. */
-.sceneTerminTall {
-  --scene-slot: clamp(106px, 12vh, 110px);
-}
-
-.sceneTermin .sceneStage {
-  padding-bottom: clamp(16px, 3vh, 40px);
-}
 
 .sceneTermin .sceneCopy {
   gap: clamp(20px, 3.4vh, 36px);
-}
-
-/* Auf dunklem Grund wäre die helle Spur schon gefüllt. */
-.sceneTermin .sceneRail {
-  background: rgba(255, 255, 255, 0.16);
 }
 
 .closeCard {
@@ -113,7 +63,6 @@
   background: var(--dark);
   color: #fff;
   padding: clamp(24px, 3.8vh, 64px) clamp(24px, 4vw, 72px);
-  min-height: min(72vh, 720px);
   gap: clamp(28px, 4vw, 72px);
 }
 
@@ -138,9 +87,7 @@
   color: rgba(255, 255, 255, 0.75);
   max-width: 32em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -213,12 +160,6 @@
 .closePlanNote {
   font-size: 12px;
   color: rgba(255, 255, 255, 0.6);
-}
-
-@media (max-width: 1100px) {
-  .sceneTermin .sceneStage {
-    padding-bottom: var(--section-y);
-  }
 }
 
 @media (max-height: 760px) {

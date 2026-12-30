@@ -1,6 +1,6 @@
 // GA4 Event Tracking Utility
 
-const COOKIE_CONSENT_KEY = 'cookie-consent'
+import { COOKIE_CONSENT_KEY, COOKIE_CONSENT_VERSION } from '@/components/consent/storage'
 
 declare global {
   interface Window {
@@ -26,7 +26,8 @@ function hasAnalyticsConsent(): boolean {
   try {
     const stored = window.localStorage.getItem(COOKIE_CONSENT_KEY)
     if (!stored) return false
-    return JSON.parse(stored)?.consent?.analytics === true
+    const data = JSON.parse(stored)
+    return data?.version === COOKIE_CONSENT_VERSION && data.consent?.necessary === true && data.consent.analytics === true
   } catch {
     return false
   }

@@ -1,22 +1,4 @@
-/*
- * Branchen — Einstieg in die Seitenfamilie `/branchen/[branche]`.
- *
- * Enthält nur, was diese Seite eigen hat. Token, Textgerüst, Klebe-Bühne,
- * Schaltflächen, Einblendungen und Fortschrittsleiste kommen aus
- * `src/components/seite/basis.module.css`.
- *
- * Aufbau (fünf Abschnitte, zwei davon als Bühne):
- *   Einstieg     Fluss, knapp eine Bildschirmhöhe, ohne Schaubild
- *   Branchen     Fluss, zwei Karten — der Wegweiser
- *   Unterschied  Bühne, drei Einträge: woran sich die Branchen unterscheiden
- *   Zuschnitt    Fluss, dunkle Karte
- *   Termin       Bühne, dunkle Abschlusskarte
- *
- * Derselbe Zuschnitt wie `/kaltakquise` und `/wissen` (Designleitfaden § 9.1,
- * Familien-Einstieg) — mit einem Unterschied: Diese Familie hat nur zwei
- * Kinder. Der Wegweiser ist deshalb kurz, und das Gewicht der Seite liegt auf
- * der Bühne, die erklärt, warum es überhaupt zwei getrennte Seiten gibt.
- */
+/* Branchen — Einstieg in die Seitenfamilie `/branchen/[branche]`. */
 
 /* ------------------------------------------------- Grundlage einbinden */
 
@@ -68,14 +50,6 @@
   composes: pinAction from '../../../components/seite/basis.module.css';
 }
 
-.reveal {
-  composes: reveal from '../../../components/seite/basis.module.css';
-}
-
-.revealIn {
-  composes: revealIn from '../../../components/seite/basis.module.css';
-}
-
 .sceneAside {
   composes: sceneAside from '../../../components/seite/basis.module.css';
 }
@@ -92,32 +66,12 @@
   composes: sceneItem from '../../../components/seite/basis.module.css';
 }
 
-.sceneItemDone {
-  composes: sceneItemDone from '../../../components/seite/basis.module.css';
-}
-
-.sceneItemOn {
-  composes: sceneItemOn from '../../../components/seite/basis.module.css';
-}
-
-.sceneRail {
-  composes: sceneRail from '../../../components/seite/basis.module.css';
-}
-
-.sceneRailFill {
-  composes: sceneRailFill from '../../../components/seite/basis.module.css';
-}
-
 .sceneSlot {
   composes: sceneSlot from '../../../components/seite/basis.module.css';
 }
 
 .sceneStage {
   composes: sceneStage from '../../../components/seite/basis.module.css';
-}
-
-.sceneWrap {
-  composes: sceneWrap from '../../../components/seite/basis.module.css';
 }
 
 .section {
@@ -217,7 +171,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-4);
+  color: var(--ink-3);
 }
 
 .wegTitel {
@@ -240,9 +194,7 @@
   color: var(--ink-2);
   text-wrap: pretty;
   flex-grow: 1;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -259,20 +211,9 @@
 
 /* --------------------------------------------------------------- Unterschied */
 
-/*
- * Der einzige Abschnitt, den nur diese Seite haben kann: Er stellt die beiden
- * Branchen nebeneinander. Eine einzelne Branchenseite kann das nicht, sie
- * kennt nur ihren eigenen Markt.
- */
 .sceneUnterschied {
   padding: 0;
   border-top: 1px solid var(--line-soft);
-  --scene-cols: minmax(0, 5fr) minmax(0, 7fr);
-  /* Gemessen über acht Fenstergrössen: höchste Karte 311px (1920×1080),
-     256px auf flachen Fenstern. */
-  --scene-slot: clamp(264px, 35vh, 318px);
-  /* Drei Einträge. */
-  --scene-height: 420vh;
 }
 
 .untCard {
@@ -304,7 +245,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-4);
+  color: var(--ink-3);
   white-space: nowrap;
 }
 
@@ -314,13 +255,11 @@
   line-height: 1.6;
   color: var(--ink-2);
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
-/* Die Gegenüberstellung: links die Branche, rechts was dort gilt. */
+/* Links der Fachbereich, rechts die passende Frage. */
 .untBeleg {
   list-style: none;
   margin: 0;
@@ -332,11 +271,7 @@
 
 .untBeleg li {
   display: grid;
-  /* 12,5em statt 9: „Personaldienstleistung“ ist ein einzelnes Wort von rund
-     175px und lässt sich nicht umbrechen — in einer schmaleren Spalte lief es
-     in den Text daneben. `hyphens` fängt den Rest ab, falls je ein längerer
-     Branchenname dazukommt. */
-  grid-template-columns: minmax(0, 12.5em) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 9em) minmax(0, 1fr);
   align-items: baseline;
   gap: 4px 16px;
   padding: 10px 0;
@@ -392,9 +327,7 @@
   color: rgba(255, 255, 255, 0.75);
   max-width: 36em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -415,11 +348,12 @@
 }
 
 .zuschnittBlockLabel {
-  font-size: 11px;
+  margin: 0;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.64);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .zuschnittBlockText {
@@ -476,8 +410,7 @@
   }
 }
 
-/* Auf schmalen Fenstern steht die Branche über der Aussage statt daneben. */
-@media (max-width: 640px) {
+@container (max-width: 485px) {
   .untBeleg li {
     grid-template-columns: minmax(0, 1fr);
   }

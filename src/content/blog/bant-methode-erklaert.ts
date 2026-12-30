@@ -15,13 +15,13 @@ import type { BlogPost } from '@/lib/blog-types'
 
 export const bantMethodeErklaert: BlogPost = {
   slug: 'bant-methode-erklaert',
-  title: 'Leads qualifizieren: BANT, Lead Scoring und das Buying Center',
-  seoTitle: 'BANT-Methode: Leads im B2B qualifizieren',
+  title: 'Leads qualifizieren mit BANT und Lead Scoring',
+  seoTitle: 'Leads im B2B mit der BANT-Methode qualifizieren',
   description:
-    'BANT-Methode im B2B: Leads nach Budget, Entscheidungsbefugnis, Bedarf und Zeitpunkt qualifizieren – dazu Lead Scoring, Buying Center und der Discovery Call.',
+    'Mit der BANT-Methode prüfen Sie Budget, Entscheidungsbefugnis, Bedarf und Zeitpunkt. So erkennen Sie im ersten Gespräch, wer über einen Auftrag entscheidet.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-16',
-  updatedAt: '2026-09-10',
+  updatedAt: '2026-12-30',
   category: 'Vertriebsmethoden',
   tags: [
     'BANT',
@@ -168,7 +168,7 @@ Die Kennzahl dazu heißt Disqualifizierungsquote, und sie sollte deutlich über 
 
 ## Qualifizierung dokumentieren, sonst zählt sie nicht
 
-Qualifizierung, die nur im Kopf des Gesprächsführenden existiert, geht beim nächsten Kontakt verloren. Vier Felder je Kontakt genügen, und sie gehören in dasselbe System, in dem auch die Termine liegen:
+Wenn die Ergebnisse des ersten Gesprächs nur im Gedächtnis des Mitarbeiters bleiben, muss der Kollege beim nächsten Termin von vorn anfangen. Ergänzen Sie in dem System, in dem Sie die Termine führen, vier Felder je Kontakt.
 
 | Feld | Beispielinhalt |
 |---|---|
@@ -183,7 +183,9 @@ Der erste und der dritte Punkt sind die, die beim zweiten Kontakt den Unterschie
 
 Qualifizierung beginnt nicht im Discovery Call, sondern im Akquisetelefonat. Ein Termin, bei dem Bedarf, Zuständigkeit und Zeitpunkt vorher nicht geklärt wurden, ist ein Termin auf Verdacht. Genau diese Vorqualifizierung unterscheidet einen brauchbaren Kalender von einem vollen – und sie ist der Grund, warum die Definition des qualifizierten Termins in jedem Agenturvertrag stehen sollte, wie die [Checkliste zur Agenturauswahl](/blog/vertriebsagentur-finden-checkliste) zeigt.
 
-Wie die Fragen im Telefonat gestellt werden, ohne dass daraus ein Verhör wird, steht im [Leitfaden zur B2B-Kaltakquise](/blog/b2b-kaltakquise-leitfaden). Was wir bei der Vorqualifizierung übernehmen, steht unter [Leistungen](/leistungen), regional etwa für die [Vertriebsagentur Köln](/leistungen/koeln).
+Wie Sie diese Fragen im Telefonat stellen, steht im [Leitfaden zur B2B-Kaltakquise](/blog/b2b-kaltakquise-leitfaden). In der Festvermittlung brauchen Sie zusätzlich die Antwort auf eine Frage. Würde der Arbeitgeber Ihre Kandidatenvorschläge für die aktuelle Stelle prüfen? Der [Gesprächsausschnitt aus der Arbeitgeberakquise](/blog/arbeitgeber-gewinnen-personalvermittlung) zeigt, wie Sie das klären.
+
+Unsere [Leistungen für Personalvermittler](/leistungen) umfassen diese Vorqualifizierung, etwa bei der [Arbeitgeberakquise in Köln](/leistungen/koeln).
 
 ## Quellen
 

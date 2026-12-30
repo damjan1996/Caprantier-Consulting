@@ -16,13 +16,13 @@ import type { BlogPost } from '@/lib/blog-types'
 
 export const akquiseNachBrancheB2bDienstleister: BlogPost = {
   slug: 'akquise-nach-branche-b2b-dienstleister',
-  title: 'Akquise nach Branche: Agenturen, Beratungen, Maschinenbau, Startups',
-  seoTitle: 'Akquise nach Branche: Agenturen bis Maschinenbau',
+  title: 'Wie sich die B2B-Akquise je nach Branche unterscheidet',
+  seoTitle: 'B2B-Akquise im Branchenvergleich',
   description:
-    'Akquise nach Branche: was sich in der B2B-Neukundengewinnung für Agenturen, Beratungen, Maschinenbau und Startups unterscheidet – Auslöser, Zyklus, Engpass.',
+    'Wer entscheidet und wie lange dauert der Weg zum Auftrag? Vergleichen Sie die Akquise von Agenturen, Beratungen, Maschinenbauern und Startups.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-05',
-  updatedAt: '2026-09-10',
+  updatedAt: '2026-12-30',
   category: 'Branchenspezifisch',
   tags: [
     'Agentur Neukundengewinnung',
@@ -162,7 +162,11 @@ Bei aller Unterschiedlichkeit sind es vier Dinge, die überall über das Ergebni
 
 **Das Nachfassen.** Je länger der Zyklus, desto größer der Anteil der Abschlüsse, die aus Wiedervorlagen stammen. Im Maschinenbau ist es die Mehrheit.
 
-Welche dieser vier Stellen bei uns wie abgedeckt wird, steht unter [Leistungen](/leistungen). Für zwei Branchen gibt es eigene Seiten: [Personaldienstleister](/branchen/personaldienstleister) und [IT-Systemhäuser](/branchen/it-systemhaeuser). Regional etwa [Vertriebsagentur Hamburg](/leistungen/hamburg) und [Kaltakquise Frankfurt](/kaltakquise/frankfurt).
+## Wie Sie als Personalvermittler Arbeitgeber ansprechen
+
+Für die Festvermittlung lohnt sich ein Blick auf beide Seiten des Gesprächs. Ein Maschinenbauer entscheidet über eine neue Anlage womöglich erst im nächsten Geschäftsjahr. Für die Stelle in der Instandhaltung kann er heute schon Bewerber brauchen. Behalten Sie deshalb den geplanten Eintrittstermin im Blick und fragen Sie, wer über externe Kandidatenvorschläge entscheidet.
+
+Der [Leitfaden für Personalvermittler](/blog/arbeitgeber-gewinnen-personalvermittlung) enthält ein Gesprächsbeispiel und eine Vorlage. Unsere [Leistungen](/leistungen) richten sich an [Personalvermittler mit Festvermittlung](/branchen/personaldienstleister). Beispiele für die regionale Ansprache finden Sie für [Hamburg](/leistungen/hamburg) und [Frankfurt](/kaltakquise/frankfurt).
 
 ## Quellen
 

@@ -1,101 +1,78 @@
-'use client'
+import type { CSSProperties } from 'react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import Link from 'next/link'
+import { referenzen } from '@/content/case-studies'
+import { inlineImage } from '@/lib/inline-image'
+import styles from './logos.module.css'
 
-import { useReveal } from '@/components/seite/useReveal'
-import styles from './home.module.css'
+type Logo = {
+  name: string
+  src: string
+  href: string
+  width: number
+  height: number
+  className?: string
+}
 
-/**
- * Kundenlogos direkt unter dem Einstieg.
- *
- * Bewusst ein ruhiges Raster statt des früheren Laufbands: Logos, die endlos
- * vorbeiziehen, lesen sich wie eine Platzhalter-Animation. Stehend kann man
- * sie zählen — und eine zählbare Handvoll echter Namen ist ein besseres
- * Signal als eine Endlosschleife, die Menge vortäuscht.
- *
- * Dies ist die einzige Stelle der Website, an der Kundenlogos stehen. Weder
- * `/referenzen` noch der Referenzabschnitt der Startseite zeigen Namen: Dort
- * gilt die Freigaberegel aus `src/lib/case-studies.ts`, weil dort Zahlen
- * danebenstehen. Ein Logo ohne Kennzahl ist davon nicht betroffen.
- */
-
-/*
- * Breite und Höhe geben das tatsächliche Seitenverhältnis der Datei wieder
- * (Lixt 794×305, Jungwild 500×125, Syntriq 836×246, SMYCO 1000×240,
- * Roth & Gutenkunst 311×88, JUKE Talents 95×141). Ohne sie rechnet der
- * Browser bis zum Laden mit einem falschen Verhältnis und die Zeile springt.
- */
-const LOGO_HEIGHT = 28
-
-/*
- * `height` nur dort setzen, wo die Einheitshöhe nicht trägt.
- *
- * Vier der Logos sind einzeilige Wortmarken und vertragen die 28px. Zwei
- * nicht: Roth & Gutenkunst ist ein gestapelter Block aus Signet, zwei
- * Textzeilen und Zusatz — auf 28px wäre der Zusatz keine drei Pixel hoch.
- * JUKE Talents steht sogar hochkant (schmaler als hoch); auf 28px gebracht
- * wäre die Marke nur 19px breit und verschwände zwischen den Wortmarken.
- * Beide bekommen deshalb mehr Höhe, damit die Reihe optisch gleich gewichtet
- * bleibt — gleiche Pixelhöhe wäre hier gerade nicht gleiche Wirkung.
- */
-const LOGOS: { name: string; src: string; href: string; ratio: number; height?: number }[] = [
-  { name: 'Lixt AG', src: '/logo/lixt.svg', href: 'https://www.lixt.ch', ratio: 794 / 305 },
-  { name: 'Jungwild', src: '/logo/jungwild.svg', href: 'https://jungwild.io', ratio: 500 / 125 },
-  { name: 'Syntriq', src: '/logo/syntriq.png', href: 'https://syntriq.de', ratio: 836 / 246 },
-  { name: 'SMYCO', src: '/logo/smyco.svg', href: 'https://www.smyco.de', ratio: 1000 / 240 },
+const { jungwild, jukeTalents } = referenzen
+const weitereKunden: Logo[] = [
+  { name: 'Lixt AG', src: 'lixt.svg', href: 'https://www.lixt.ch', width: 86, height: 33, className: styles.lixt },
+  { name: 'Syntriq', src: 'syntriq.webp', href: 'https://syntriq.de', width: 126, height: 37 },
+  { name: 'SMYCO', src: 'smyco.svg', href: 'https://www.smyco.de', width: 113, height: 27, className: styles.smyco },
   {
     name: 'Roth & Gutenkunst',
-    src: '/logo/roth-gutenkunst.png',
+    src: 'roth-gutenkunst.png',
     href: 'https://roth-gutenkunst.de',
-    ratio: 311 / 88,
-    height: 36,
-  },
-  {
-    name: 'JUKE Talents',
-    src: '/logo/juke-talents.svg',
-    href: 'https://juke-talents.de',
-    ratio: 95.466 / 141.231,
-    height: 48,
+    width: 145,
+    height: 41,
   },
 ]
 
-export default function TrustedLogos() {
-  const { ref, isIn } = useReveal<HTMLElement>()
-
+// Alle Marken sind im ersten HTML enthalten und benötigen keine Fremdabrufe.
+function LogoLink({ name, src, href, width, height, className }: Logo) {
   return (
-    <section ref={ref} className={styles.logos} aria-label="Unternehmen, die uns vertrauen">
-      <p
-        className={`${styles.logosLabel} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '12px' } as React.CSSProperties}
-      >
-        Unternehmen, die uns vertrauen
-      </p>
+    <a
+      className={styles.brand}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={name + ' – Website in neuem Tab öffnen'}
+      style={{ '--width': width } as CSSProperties}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={inlineImage(`public/logo/${src}`)} alt={name} width={width} height={height} decoding="sync" className={className} />
+      <ArrowUpRight aria-hidden size={16} />
+    </a>
+  )
+}
 
-      <div className={styles.logoGrid}>
-        {LOGOS.map((logo, index) => (
-          <a
-            key={logo.name}
-            href={logo.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${logo.name} — Website öffnen`}
-            className={`${styles.logoLink} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--ry': '12px', '--rd': `${0.1 + index * 0.08}s` } as React.CSSProperties}
-          >
-            {/* Kein next/image: Drei der vier Dateien sind SVG, die der
-                Bildoptimierer ohnehin unverändert durchreicht. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={logo.src}
-              alt={`Logo ${logo.name}`}
-              width={Math.round((logo.height ?? LOGO_HEIGHT) * logo.ratio)}
-              height={logo.height ?? LOGO_HEIGHT}
-              style={logo.height ? { height: `${logo.height}px` } : undefined}
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-        ))}
+export default function TrustedLogos() {
+  const { anzahl, zeitraum } = jungwild.ergebnis
+  return (
+    <section className={styles.logos} aria-label="Kunden">
+      <div className={styles.inner}>
+        <div className={styles.featured}>
+          <div className={styles.jungwild}>
+            <LogoLink {...jungwild} width={148} height={37} />
+            <p className={styles.result}>
+              <strong>{anzahl}</strong>{' '}
+              <span>Erstgespräche {zeitraum} <span>für {jungwild.name} vereinbart.</span></span>
+            </p>
+          </div>
+          <div className={styles.juke}>
+            <LogoLink {...jukeTalents} width={47} height={70} />
+            <p>{jukeTalents.name}</p>
+          </div>
+        </div>
+        <div className={styles.others}>
+          <p>Weitere Kunden</p>
+          <div className={styles.marks}>
+            {weitereKunden.map(logo => <LogoLink key={logo.name} {...logo} />)}
+          </div>
+          <Link className={styles.references} href="/referenzen">
+            Referenzen ansehen <ArrowRight size={17} aria-hidden />
+          </Link>
+        </div>
       </div>
     </section>
   )

@@ -1,7 +1,4 @@
-'use client'
-
 import Link from 'next/link'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './uebersicht.module.css'
 
 /**
@@ -36,49 +33,31 @@ const GRENZEN = [
 ]
 
 export default function GrenzenSection() {
-  const { ref, isIn } = useReveal<HTMLElement>()
-
   return (
-    <section id="grenzen" ref={ref} className={styles.section} aria-labelledby="grenzen-title">
-      <div
-        className={`${styles.grenzCard} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '28px' } as React.CSSProperties}
-      >
+    <section id="grenzen" className={styles.section} aria-labelledby="grenzen-title">
+      <div className={styles.grenzCard}>
         <div className={styles.grenzHead}>
           <div
-            className={`${styles.eyebrow} ${styles.grenzEyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.1s' } as React.CSSProperties}
+            className={`${styles.eyebrow} ${styles.grenzEyebrow}`}
           >
-            Wo wir aufhören
+            Telefonische Arbeitgeberakquise
           </div>
 
           <h2
             id="grenzen-title"
-            className={`${styles.grenzTitle} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.16s' } as React.CSSProperties}
+            className={styles.grenzTitle}
           >
-            Drei Dinge tun wir nicht – auch nicht auf Wunsch.
+            Welche Grenzen gelten für unsere Anrufe?
           </h2>
 
-          <p
-            className={`${styles.grenzText} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.22s' } as React.CSSProperties}
-          >
-            Kaltakquise ist gegenüber Unternehmen zulässig, wenn der Anruf einen sachlichen Bezug
-            zu deren Geschäftstätigkeit hat. Drei Wege, auf denen sie es nicht mehr ist, kommen in
-            Anfragen immer wieder vor – deshalb stehen sie hier und nicht im Kleingedruckten.
+          <p className={styles.grenzText}>
+            Für den Anruf bei einem Unternehmen verlangt § 7 Abs. 2 Nr. 1 UWG eine zumindest
+            mutmaßliche Einwilligung. Wir prüfen vor jedem Anruf, welche konkreten Anhaltspunkte
+            für ein Interesse an Ihrer Vermittlungsleistung und der telefonischen Ansprache sprechen.
           </p>
         </div>
 
-        <div
-          className={`${styles.grenzGrid} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--ry': '22px', '--rd': '0.3s' } as React.CSSProperties}
-        >
+        <div className={styles.grenzGrid}>
           {GRENZEN.map((grenze) => (
             <div key={grenze.label} className={styles.grenzBlock}>
               <span className={styles.grenzBlockLabel}>{grenze.label}</span>
@@ -87,11 +66,7 @@ export default function GrenzenSection() {
           ))}
         </div>
 
-        <div
-          className={`${styles.grenzFoot} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.38s' } as React.CSSProperties}
-        >
+        <div className={styles.grenzFoot}>
           <p className={styles.grenzNote}>
             Allgemeine Einordnung, keine Rechtsberatung. Die ausführliche Fassung mit Quellen steht
             im Beitrag zu den rechtlichen Grundlagen.

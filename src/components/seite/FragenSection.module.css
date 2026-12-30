@@ -33,14 +33,6 @@
   composes: pinAction from './basis.module.css';
 }
 
-.reveal {
-  composes: reveal from './basis.module.css';
-}
-
-.revealIn {
-  composes: revealIn from './basis.module.css';
-}
-
 .section {
   composes: section from './basis.module.css';
 }

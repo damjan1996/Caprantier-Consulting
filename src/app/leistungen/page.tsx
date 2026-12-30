@@ -1,5 +1,6 @@
 import ClosingScene from './_components/ClosingScene'
 import EngagementScene from './_components/EngagementScene'
+import { inlineImage } from '@/lib/inline-image'
 import LeistungenIntro from './_components/LeistungenIntro'
 import RegionsSection from './_components/RegionsSection'
 import ServicesScene from './_components/ServicesScene'
@@ -13,19 +14,9 @@ import styles from './_components/leistungen.module.css'
 /**
  * Leistungen.
  *
- * Aufgebaut wie die Startseite, aber kürzer: fünf Abschnitte statt zehn, drei
- * davon als Klebe-Bühne. Wer hier ankommt, kommt aus der Navigation oder der
- * Suche und will wissen, was geliefert wird — er muss nicht erst über das
- * Thema aufgeklärt werden. Deshalb kein bildschirmfüllender Einstieg und
- * keine Wiederholung von Problem, Abgrenzung und Referenzen; das steht auf
- * der Startseite und wäre hier dieselbe Seite ein zweites Mal.
- *
  * Die Reihenfolge folgt der Frage, die jemand auf dieser Seite stellt: Was
  * genau macht ihr (Leistungen) — wie werdet ihr beauftragt (Zusammenarbeit) —
  * arbeitet ihr auch bei mir (Regionen) — und dann der Abschluss.
- *
- * Kein `'use client'`: Die Abschnitte bringen es selbst mit, wo sie Zustand
- * oder Scroll brauchen.
  */
 export default function LeistungenPage() {
   /*
@@ -61,7 +52,7 @@ export default function LeistungenPage() {
         />
       )}
 
-      <LeistungenIntro />
+      <LeistungenIntro preview={inlineImage('src/assets/previews/nico-sales-call.webp')} />
       <ServicesScene />
       <EngagementScene />
       <RegionsSection />

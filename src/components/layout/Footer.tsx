@@ -1,3 +1,5 @@
+import { GESPRAECHSDAUER } from '@/content/erstgespraech'
+import { businessInfo } from '@/content/local-seo'
 import Link from 'next/link'
 import Image from 'next/image'
 import { YOUTUBE_CHANNEL_URL } from '@/lib/youtube'
@@ -5,7 +7,7 @@ import CookieSettingsButton from '@/components/consent/CookieSettingsButton'
 import FooterRegions from './FooterRegions'
 import styles from './footer.module.css'
 
-import logoBlack from '@/../public/logo/Logo - Schwarz.png'
+import { inlineImage } from '@/lib/inline-image'
 
 /**
  * Fußzeile.
@@ -16,7 +18,7 @@ import logoBlack from '@/../public/logo/Logo - Schwarz.png'
  * bei, was die Beschriftung nicht schon sagt.
  *
  * Das Verzeichnis der Verweise ist länger als im Entwurf. Kaltakquise,
- * Branchen und Referenzen sind eigene Seitenfamilien und brauchen von jeder
+ * Fachbereiche und Referenzen sind eigene Seitenfamilien und brauchen von jeder
  * Seite aus einen Verweis — ohne den waren sie nur über die Sitemap
  * erreichbar. Das Layout stammt aus dem Entwurf, der Bestand aus der Website.
  */
@@ -36,11 +38,12 @@ const navigation = [
 ]
 
 const services = [
-  { name: 'B2B Telefonakquise', href: '/kaltakquise' },
-  { name: 'Leadgenerierung', href: '/leistungen' },
-  { name: 'Vertriebsoutsourcing', href: '/leistungen' },
-  { name: 'Vertrieb für Personaldienstleister', href: '/branchen/personaldienstleister' },
-  { name: 'Leadgenerierung für IT-Systemhäuser', href: '/branchen/it-systemhaeuser' },
+  { name: 'Telefonakquise', href: '/kaltakquise' },
+  { name: 'Arbeitgebertermine', href: '/terminvereinbarung' },
+  { name: 'Umsatzrechner', href: '/terminrechner' },
+  { name: 'Akquise auslagern', href: '/leistungen' },
+  { name: 'Arbeitgeberakquise', href: '/branchen/personaldienstleister' },
+  { name: 'IT-Festvermittlung', href: '/branchen/it-systemhaeuser' },
 ]
 
 const legal = [
@@ -58,11 +61,11 @@ export default function Footer() {
         <div className={styles.brand}>
           <Link href="/" className={styles.brandMark}>
             <Image
-              src={logoBlack}
+              src={inlineImage('src/assets/previews/brand.png')}
               alt=""
               width={40}
               height={40}
-              sizes="26px"
+              unoptimized
               aria-hidden="true"
             />
             <span>
@@ -71,13 +74,13 @@ export default function Footer() {
           </Link>
 
           <p className={styles.brandText}>
-            Ihre Vertriebsagentur für planbare Neukundengewinnung. Professionelle B2B-Kaltakquise
-            und Leadgenerierung aus Köln – bundesweit.
+            Nico Carpantier vereinbart für Personalvermittler Gespräche mit Arbeitgebern, die Mitarbeiter fest einstellen möchten.
           </p>
 
           <div className={styles.brandLinks}>
-            <a href="mailto:info@carpantier-consulting.de">info@carpantier-consulting.de</a>
-            <span className={styles.brandPlace}>Köln, Deutschland</span>
+            <a href={'tel:' + businessInfo.phoneInternational}>{businessInfo.phone}</a>
+            <a href={'mailto:' + businessInfo.emailGeneral}>{businessInfo.emailGeneral}</a>
+            <span className={styles.brandPlace}>{businessInfo.address.street}, {businessInfo.address.postalCode} {businessInfo.address.city}</span>
             {/* Reiner Verweis: Es wird nichts von YouTube geladen, solange
                 niemand darauf klickt. */}
             <a
@@ -94,7 +97,7 @@ export default function Footer() {
         <nav className={styles.column} aria-label="Navigation">
           <span className={styles.columnTitle}>Navigation</span>
           {navigation.map((item) => (
-            <Link key={item.href + item.name} href={item.href} className={styles.link}>
+            <Link prefetch={false} key={item.href + item.name} href={item.href} className={styles.link}>
               {item.name}
             </Link>
           ))}
@@ -103,19 +106,22 @@ export default function Footer() {
         <nav className={styles.column} aria-label="Vertrieb & Akquise">
           <span className={styles.columnTitle}>Vertrieb &amp; Akquise</span>
           {services.map((item) => (
-            <Link key={item.name} href={item.href} className={styles.link}>
+            <Link prefetch={false} key={item.name} href={item.href} className={styles.link}>
               {item.name}
             </Link>
           ))}
+          <a href="https://ki-vertriebler.de/" className={styles.link}>
+            Vertrieb für SaaS, KI und Prozessautomatisierung bei KI-Vertriebler ↗
+          </a>
           <Link href="/kontakt" className={styles.linkAccent}>
-            Erstgespräch buchen · 15 Min.
+            Erstgespräch · {GESPRAECHSDAUER} Min.
           </Link>
         </nav>
 
         <nav className={styles.column} aria-label="Rechtliches">
           <span className={styles.columnTitle}>Rechtliches</span>
           {legal.map((item) => (
-            <Link key={item.href} href={item.href} className={styles.link}>
+            <Link prefetch={false} key={item.href} href={item.href} className={styles.link}>
               {item.name}
             </Link>
           ))}
@@ -127,7 +133,7 @@ export default function Footer() {
 
       <div className={styles.bottom}>
         <span>&copy; {currentYear} Carpantier Consulting. Alle Rechte vorbehalten.</span>
-        <span>Vertriebsagentur &middot; B2B Akquise &middot; Leadgenerierung &middot; Köln</span>
+        <span>Arbeitgeberakquise &middot; Aus Köln für ganz Deutschland</span>
       </div>
     </footer>
   )

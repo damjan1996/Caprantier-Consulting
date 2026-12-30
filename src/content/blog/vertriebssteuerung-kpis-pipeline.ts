@@ -13,13 +13,13 @@ import type { BlogPost } from '@/lib/blog-types'
 
 export const vertriebssteuerungKpisPipeline: BlogPost = {
   slug: 'vertriebssteuerung-kpis-pipeline',
-  title: 'Vertriebssteuerung: Von der Jahreszahl zur Wochenaktivität',
-  seoTitle: 'Vertriebssteuerung: KPIs und Pipeline im B2B',
+  title: 'Vertriebssteuerung vom Jahresziel bis zur Wochenplanung',
+  seoTitle: 'Vertriebssteuerung mit vier Kennzahlen im B2B',
   description:
-    'Vertriebssteuerung im B2B: vom Umsatzziel zur Wochenaktivität, die vier Kennzahlen, die im Mittelstand reichen, und eine Pipeline, die zeigt, wo es klemmt.',
+    'So rechnen Sie Ihr Umsatzziel auf eine Woche herunter. Vier Kennzahlen zeigen Ihnen, ob Sie mehr Gespräche brauchen oder bei den Abschlüssen ansetzen sollten.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2025-12-30',
-  updatedAt: '2026-09-10',
+  updatedAt: '2026-12-30',
   category: 'Strategie',
   tags: [
     'Vertriebssteuerung',
@@ -176,7 +176,9 @@ Dreißig Minuten, immer gleicher Ablauf: die vier Kennzahlen gegen die Vorwoche,
 
 Dieser Termin ist der eigentliche Unterschied zwischen Vertrieb, der über Monate besser wird, und Vertrieb, der jedes Jahr neu anfängt.
 
-Wenn die Kapazität für die abgeleitete Wochenzahl nicht reicht, ist Auslagern eine der drei möglichen Antworten – die anderen beiden sind ein höherer Auftragswert oder ein niedrigeres Ziel. Was das kostet, steht im [Beitrag zu den Kosten von Vertriebsoutsourcing](/blog/vertrieb-auslagern-kosten-vorteile); was wir übernehmen, unter [Leistungen](/leistungen) und regional etwa für die [Vertriebsagentur Berlin](/leistungen/berlin).
+In der Festvermittlung lohnt es sich, je Arbeitgeber zwischen Gespräch, Auftrag und Besetzung zu unterscheiden. Geben Sie im [Umsatzrechner für Personalvermittler](/terminrechner) Ihre Termine und Quoten ein und prüfen Sie, wie stark sich das Ergebnis bei einer anderen Besetzungsquote verändert.
+
+Wenn Ihnen Zeit für die Ansprache fehlt, vergleichen Sie die [Kosten von Vertriebsoutsourcing](/blog/vertrieb-auslagern-kosten-vorteile) mit einer eigenen Stelle. Hier finden Sie unsere [Leistungen für die Festvermittlung](/leistungen) und Informationen zur [Arbeitgeberakquise in Berlin](/leistungen/berlin).
 
 ## Quellen
 

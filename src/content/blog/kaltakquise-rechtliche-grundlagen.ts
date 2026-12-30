@@ -21,15 +21,15 @@ import type { BlogPost } from '@/lib/blog-types'
 
 export const kaltakquiseRechtlicheGrundlagen: BlogPost = {
   slug: 'kaltakquise-rechtliche-grundlagen',
-  title: 'Kaltakquise und Recht: Was im B2B erlaubt ist und was nicht',
+  title: 'Rechtliche Grundlagen der Kaltakquise im B2B',
   // Nie verkürzt auf „was erlaubt ist“ (Textleitfaden § 7.1): Die Grenze gehört
   // zur Aussage, auch im Suchergebnis.
-  seoTitle: 'Kaltakquise im B2B: was erlaubt ist und was nicht',
+  seoTitle: 'Rechtliche Grundlagen der B2B-Kaltakquise',
   description:
-    'Kaltakquise im B2B: Anrufe sind nach § 7 UWG bei mutmaßlicher Einwilligung zulässig, Werbe-E-Mails ohne Einwilligung nicht. Dazu Beweislast, DSGVO, Widerspruch.',
+    'Was unterscheidet Telefonakquise und Werbe-E-Mails im B2B? Ein Überblick zu § 7 UWG, Datenschutz, Dokumentation und dem Umgang mit Widersprüchen.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-17',
-  updatedAt: '2026-10-01',
+  updatedAt: '2026-12-30',
   category: 'Rechtliches',
   tags: [
     'Kaltakquise Recht',
@@ -47,7 +47,7 @@ export const kaltakquiseRechtlicheGrundlagen: BlogPost = {
     {
       question: 'Ist Kaltakquise per Telefon im B2B erlaubt?',
       answer:
-        'Ja, wenn eine mutmaßliche Einwilligung vorliegt. § 7 Abs. 2 Nr. 1 UWG verlangt gegenüber einem sonstigen Marktteilnehmer – also einem Unternehmen – nur eine zumindest mutmaßliche Einwilligung, nicht die ausdrückliche, die beim Verbraucher gefordert ist. Mutmaßlich einwilligen wird ein Unternehmen, wenn das Angebot einen konkreten sachlichen Bezug zu seiner Geschäftstätigkeit hat.',
+        'Ja, wenn eine mutmaßliche Einwilligung vorliegt. § 7 Abs. 2 Nr. 1 UWG verlangt gegenüber einem sonstigen Marktteilnehmer – also einem Unternehmen – nur eine zumindest mutmaßliche Einwilligung, nicht die ausdrückliche, die beim Verbraucher gefordert ist. Schon vor dem Anruf müssen konkrete Umstände dafür sprechen, dass der Angerufene gerade diese telefonische Ansprache erwartet oder ihr positiv gegenübersteht.',
     },
     {
       question: 'Ist Kaltakquise per E-Mail im B2B erlaubt?',
@@ -57,7 +57,7 @@ export const kaltakquiseRechtlicheGrundlagen: BlogPost = {
     {
       question: 'Wer muss die mutmaßliche Einwilligung beweisen?',
       answer:
-        'Der Anrufende. Im Streitfall muss das werbende Unternehmen darlegen, worauf es die Annahme gestützt hat, der Angerufene sei mit dem Anruf einverstanden. Deshalb gehört der Anlass jedes Anrufs dokumentiert: aus welcher Quelle der Kontakt stammt und welcher sachliche Bezug zum Geschäft des Angerufenen besteht.',
+        'Der Anrufer. Im Streitfall muss das werbende Unternehmen darlegen, worauf es die Annahme gestützt hat, der Angerufene sei mit dem Anruf einverstanden. Dokumentieren Sie daher für jeden Anruf, aus welcher Quelle der Kontakt stammt und welcher sachliche Bezug zum Geschäft des Angerufenen besteht.',
     },
     {
       question: 'Was gilt datenschutzrechtlich für recherchierte Kontaktdaten?',
@@ -97,17 +97,15 @@ Der Satz enthält zwei völlig verschiedene Maßstäbe, und der Unterschied ist 
 
 ## Was "mutmaßliche Einwilligung" konkret verlangt
 
-Mutmaßlich einwilligen bedeutet nicht: Das Unternehmen wird schon nichts dagegen haben. Es bedeutet: Aus den Umständen ergibt sich, dass ein Interesse an dem angebotenen Geschäft besteht.
+Welche Umstände sprechen dafür, dass ein bestimmter Ansprechpartner mit genau diesem Werbeanruf einverstanden ist? Entscheidend ist der Einzelfall. Drei Fragen helfen bei der Prüfung.
 
-Drei Fragen entscheiden darüber:
+**1. Was ist über den konkreten Bedarf bekannt?** Eine Stellenanzeige belegt, dass ein Arbeitgeber Personal sucht. Für sich genommen sagt sie nichts darüber aus, ob er die Hilfe eines externen Personalvermittlers wünscht.
 
-**1. Gibt es einen sachlichen Bezug zur Geschäftstätigkeit?** Ein Angebot zur Vertriebsunterstützung an ein Unternehmen, das erkennbar wächst und offene Vertriebsstellen ausgeschrieben hat, hat einen solchen Bezug. Dasselbe Angebot an eine Steuerkanzlei mit drei Mitarbeitern hat ihn nicht.
+**2. Was spricht für einen Anruf?** Auch wer grundsätzlich mit Personalvermittlern arbeitet, möchte nicht automatisch telefonisch auf deren Angebote angesprochen werden. Prüfen Sie, wie der Arbeitgeber die Kontaktaufnahme geregelt hat. Beachten Sie ausdrückliche Ablehnungen.
 
-**2. Richtet sich der Anruf an die richtige Rolle?** Ein Anruf zum Thema Neukundengewinnung an die Geschäftsführung ist begründbar. Derselbe Anruf in die Buchhaltung ist es nicht.
+**3. Was war schon vor dem Anruf bekannt?** Dokumentieren Sie Quelle, Zeitpunkt und konkrete Anhaltspunkte für das vermutete Einverständnis mit der telefonischen Ansprache. Eine passende Branche, die richtige Funktion oder eine öffentlich auffindbare Telefonnummer reichen dafür allein nicht aus.
 
-**3. Ist der Bezug vor dem Anruf feststellbar?** Der entscheidende Punkt. Die Begründung muss **vor** dem Wählen existieren, nicht nachträglich konstruiert werden. Praktisch heißt das: Die Liste braucht ein dokumentiertes Auswahlkriterium.
-
-Die Beweislast trägt im Streitfall das werbende Unternehmen. Wer die Herkunft eines Kontakts und den Anlass des Anrufs nicht belegen kann, verliert – unabhängig davon, wie höflich das Gespräch verlaufen ist.
+Hinweise zur Einzelfallprüfung finden Sie bei der [IHK Rhein-Neckar](https://www.ihk.de/rhein-neckar/recht/wettbewerbsrecht/lauterer-wettbewerb/werbung-was-ist-erlaubt-938948).
 
 ## E-Mail: die Erleichterung gilt hier nicht
 
@@ -185,7 +183,9 @@ Fünf Punkte, die ein sauberes Akquiseprojekt ohnehin erfüllt:
 
 Wer diese fünf Punkte einhält, muss den Rechtsrahmen nicht fürchten – er ist ihm günstig gesinnt. Der deutsche Gesetzgeber hat B2B-Telefonakquise ausdrücklich anders behandelt als Verbraucherwerbung, und das ist eine bewusste Entscheidung. Wer die Akquise mit eigenem Personal aufbaut, nimmt diesen Rahmen in die erste Woche der Einarbeitung auf; wie die ersten 90 Tage insgesamt aussehen, steht im [Beitrag zum Aufbau eines Vertriebsteams](/blog/vertriebsteam-aufbauen-recruiting).
 
-Wie das Gespräch danach aufgebaut wird, steht im [Leitfaden zur B2B-Kaltakquise](/blog/b2b-kaltakquise-leitfaden); wie man auf die häufigsten Reaktionen antwortet, im [Beitrag zur Einwandbehandlung](/blog/einwandbehandlung-vertrieb). Was wir bei einer Zusammenarbeit an dieser Stelle übernehmen – Listenaufbau, Dokumentation, Sperrliste – steht unter [Leistungen](/leistungen), für den Heimatmarkt unter [Kaltakquise Köln](/kaltakquise/koeln) und für alle übrigen Städte unter [Kaltakquise nach Standort](/kaltakquise).
+Den Gesprächsaufbau erläutert der [Leitfaden zur B2B-Kaltakquise](/blog/b2b-kaltakquise-leitfaden). Beispiele für Rückfragen finden Sie im [Beitrag zur Einwandbehandlung](/blog/einwandbehandlung-vertrieb).
+
+Wie wir die [Arbeitgeberakquise für Personalvermittler](/leistungen) vorbereiten, lesen Sie am Beispiel [Köln](/kaltakquise/koeln) und in der [Übersicht nach Standort](/kaltakquise).
 
 **Hinweis:** Dieser Beitrag gibt den Rechtsrahmen wieder, ersetzt aber keine Rechtsberatung im Einzelfall.
 

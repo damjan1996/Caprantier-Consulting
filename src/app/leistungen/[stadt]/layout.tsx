@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getCityBySlug, getAllCitySlugs, STANDARD_SUCHBEGRIFF } from '@/content/cities'
+import { getCityBySlug, getAllCitySlugs } from '@/content/cities'
+import { businessInfo } from '@/content/local-seo'
 import { OG_GRUNDWERTE } from '@/lib/open-graph'
 
 interface Props {
@@ -19,37 +20,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     notFound()
   }
 
-  /*
-   * Titel und Beschreibung besetzen bewusst andere Begriffe als
-   * `/kaltakquise/[stadt]`: dort „Kaltakquise“ und „Telefonakquise“, hier
-   * „Vertrieb“, „Vertriebsagentur“ und „Vertrieb auslagern“. Zwei Seiten
-   * derselben Domain, die auf denselben Begriff optimiert sind, konkurrieren
-   * miteinander statt mit dem Wettbewerb.
-   *
-   * Die frühere Beschreibung trug zwei Häkchen-Zeichen und ein Ausrufezeichen
-   * und warb mit „Strategiegespräch“. Auf der ganzen Website steht kein
-   * einziges Ausrufezeichen (Textleitfaden § 1), Häkchen im Snippet sind
-   * Dekoration ohne Aussage, und das Gespräch heißt überall sonst
-   * „Erstgespräch“.
-   *
-   * Seit dem 01.10.2026 steht der Suchbegriff, für den diese Familie rankt
-   * (`vertriebsagentur <stadt>`, am 10.09.2026 Frankfurt #2, Düsseldorf #4,
-   * Köln #7), wortgleich am Anfang des Titels — vorher stand dort „Vertrieb
-   * <Stadt>“. `absolute` mit dem kurzen Firmennamen, weil die Vorlage aus
-   * `layout.tsx` mit „Carpantier Consulting“ das Zielband von 65 Zeichen
-   * sprengt. Die Beschreibung bleibt unter 160 Zeichen, auch für Düsseldorf.
-   *
-   * Seit dem Search-Console-Abgleich vom 01.10.2026 kann eine Stadt nach dem
-   * Doppelpunkt einen eigenen Begriff tragen (`suchbegriff` in `cities.ts`) —
-   * Hamburg wird über „akquise agentur hamburg“ gefunden, und „Akquise“ stand
-   * nirgends im Titel. Die Beschreibung nennt „Vertriebsoutsourcing“: Der
-   * Begriff wird für Nürnberg (Ø Position 5,4), Hamburg und zusammen mit
-   * „kosten“ gesucht und stand bis dahin auf keiner Stadtseite. Längste
-   * Fassung (Frankfurt): 157 Zeichen.
-   */
-  const suchbegriff = city.suchbegriff ?? STANDARD_SUCHBEGRIFF
-  const title = `Vertriebsagentur ${city.name}: ${suchbegriff.titel} | Carpantier`
-  const description = `Vertrieb auslagern in ${city.name}: Vertriebsoutsourcing für Akquise und Termine ${city.businessContext} – das Verkaufsgespräch führen Sie.`
+  // Der kurze Markenname hält auch den längsten Städtetitel unter 65 Zeichen.
+  const title = `Vertriebsagentur ${city.name} für Personalvermittler | Carpantier`
+  const description = `Wir vereinbaren für Personalvermittler Termine mit Entscheidern in ${city.name}, die fest einstellen und offen für den gesamten Recruiting-Prozess mit Ihnen sind.`
+  const url = `${businessInfo.website}/leistungen/${city.slug}`
 
   return {
     title: { absolute: title },
@@ -58,20 +32,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...OG_GRUNDWERTE,
       title,
       description,
-      url: `https://carpantier-consulting.de/leistungen/${city.slug}`,
-      images: [
-        {
-          url: '/images/og-image.jpg',
-          width: 1200,
-          height: 630,
-          alt: `Carpantier Consulting - Vertrieb & Vertriebsagentur ${city.name}`,
-        },
-      ],
+      url,
     },
     alternates: {
-      canonical: `https://carpantier-consulting.de/leistungen/${city.slug}`,
+      canonical: url,
       languages: {
-        'de-DE': `https://carpantier-consulting.de/leistungen/${city.slug}`,
+        'de-DE': url,
       },
     },
     other: {

@@ -14,13 +14,13 @@ import type { BlogPost } from '@/lib/blog-types'
 
 export const angebotVerhandlungAbschlussB2b: BlogPost = {
   slug: 'angebot-verhandlung-abschluss-b2b',
-  title: 'Vom Angebot zum Abschluss: B2B-Angebote, Preisverhandlung und Closing',
+  title: 'Wie Sie B2B-Angebote schreiben und Preise verhandeln',
   seoTitle: 'B2B-Angebot, Preisverhandlung und Closing',
   description:
-    'B2B-Angebot und Preisverhandlung: wie Angebote entschieden werden, Rabatt nur gegen Gegenleistung – und warum der häufigste Verlust die Nichtentscheidung ist.',
+    'Ein B2B-Angebot soll die Entscheidung im Unternehmen erleichtern. So beschreiben Sie die Leistung, verhandeln Rabatte und vereinbaren die nächsten Schritte.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-10',
-  updatedAt: '2026-09-10',
+  updatedAt: '2026-12-30',
   category: 'Vertriebsmethoden',
   tags: [
     'B2B Angebot',
@@ -169,7 +169,9 @@ Daraus folgt der wirksamste Eingriff in jedes Angebot: die Konsequenz des Nichts
 
 **Nach der Absage** gehört genau eine Frage gestellt: woran es gelegen hat. Nicht um zu diskutieren – um es zu erfahren. Die Antwort ist die einzige belastbare Information über den eigenen Markt, die kostenlos zu haben ist, und sie gehört in dieselbe Kategorienliste wie oben. Wie man sie systematisch auswertet, steht im [Beitrag zur Vertriebssteuerung](/blog/vertriebssteuerung-kpis-pipeline).
 
-Wenn es an Terminen fehlt, an denen dieser Prozess überhaupt beginnen kann, steht der Weg dorthin im [Leitfaden zur B2B-Kaltakquise](/blog/b2b-kaltakquise-leitfaden). Was wir dabei übernehmen, steht unter [Leistungen](/leistungen), regional etwa für die [Vertriebsagentur Stuttgart](/leistungen/stuttgart).
+Ein Beispiel aus der Personalvermittlung zeigt, warum sich diese Unterscheidung lohnt. Die Bereitschaft eines Arbeitgebers, Kandidatenvorschläge zu prüfen, lässt Honorar und Auftrag noch offen. Klären Sie im Termin, wer die Vermittlung zu welchen Bedingungen beauftragen kann.
+
+Zur Vorbereitung helfen der [Leitfaden zur B2B-Kaltakquise](/blog/b2b-kaltakquise-leitfaden) und das [Gesprächsbeispiel für Personalvermittler](/blog/arbeitgeber-gewinnen-personalvermittlung). Wie wir für die Festvermittlung Termine vereinbaren, steht unter [Leistungen](/leistungen) und auf der Seite zur [Arbeitgeberakquise in Stuttgart](/leistungen/stuttgart).
 
 ## Quellen
 

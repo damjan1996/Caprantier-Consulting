@@ -1,7 +1,9 @@
 # Carpantier Consulting — carpantier-consulting.de
 
-Website einer B2B-Vertriebsagentur (Nico Carpantier, Köln): Telefonakquise und
-Terminvereinbarung. Next.js 16 (App Router), React 19, TypeScript, CSS-Module,
+Arbeitgeberakquise für Personalvermittler in der Festvermittlung. Nico Carpantier
+aus Köln ruft selbst an. Der Umsatzrechner steht direkt unter den Kundenlogos.
+Der fiktive Beispielanruf gehört auf die Seite zur Terminvereinbarung.
+Next.js 16 (App Router), React 19, TypeScript, CSS-Module,
 pnpm 11. Deployt auf Vercel (Region fra1). Sprache der Seite, der Dokumente und
 der Commits: Deutsch.
 
@@ -87,6 +89,14 @@ Vollständig in `docs/sichtbarkeit/AUFTRAG-SICHTBARKEIT-2026-09.md`, Abschnitt 3
 
 ## Arbeitsweise
 
+- Vercel veröffentlicht den GitHub-Zweig `main` automatisch. Vor Änderungen
+  `git fetch origin main` ausführen und den Arbeitsstand mit `origin/main`
+  vergleichen. Bei sauberem, zurückliegendem `main` mit
+  `git merge --ff-only origin/main` aktualisieren. Eigene Änderungen bewahren.
+- Einen direkt auf Vercel veröffentlichten Stand auch im Hauptzweig sichern,
+  damit die nächste Veröffentlichung ihn übernimmt. Nach der Freigabe prüfen,
+  ob der Git-Commit der Domain zum veröffentlichten Stand passt. Anschließend
+  `pnpm check:live https://carpantier-consulting.de` ausführen.
 - Oft arbeiten mehrere Claude-Sitzungen gleichzeitig an diesem Repository.
   Vor der ersten Änderung prüfen, ob Dateien gerade anderweitig geändert werden
   (`git status`, Änderungszeiten); größere Umbauten in einem eigenen Worktree.

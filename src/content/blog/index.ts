@@ -1,5 +1,6 @@
 import type { BlogPost } from '@/lib/blog-types'
 
+import { arbeitgeberGewinnenPersonalvermittlung } from './arbeitgeber-gewinnen-personalvermittlung'
 import { b2bKaltakquiseLeitfaden } from './b2b-kaltakquise-leitfaden'
 import { einwandbehandlungVertrieb } from './einwandbehandlung-vertrieb'
 import { kaltakquiseRechtlicheGrundlagen } from './kaltakquise-rechtliche-grundlagen'
@@ -22,7 +23,7 @@ import { vertriebsteamAufbauenRecruiting } from './vertriebsteam-aufbauen-recrui
  * gecrawlt und nicht aufgenommen. Die Diagnose steht in
  * `docs/archiv/2026-09/ap1-indexierung-befund.md`.
  *
- * Die 52 wurden auf diese 13 zusammengeführt. Jeder entfernte Slug wird per
+ * Die 52 wurden damals auf 13 zusammengeführt. Jeder entfernte Slug wird per
  * 301 auf seinen Zielbeitrag umgeleitet – die Zuordnung steht in
  * `config/blog-redirects.js`, und `scripts/check-blog-redirects.mjs` stellt
  * sicher, dass keiner vergessen wurde.
@@ -34,6 +35,7 @@ import { vertriebsteamAufbauenRecruiting } from './vertriebsteam-aufbauen-recrui
  * Nichtindexierten zu verschwinden.
  */
 export const blogPosts: BlogPost[] = [
+  arbeitgeberGewinnenPersonalvermittlung,
   b2bKaltakquiseLeitfaden,
   vertriebAuslagernKostenVorteile,
   vertriebsagenturFindenCheckliste,

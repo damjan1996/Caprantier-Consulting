@@ -1,0 +1,274 @@
+.logos {
+  background: #fff;
+  border-bottom: 1px solid #e6eaf1;
+}
+
+.inner {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+
+.featured {
+  --unit: min(.095vw, 1px);
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
+  align-items: center;
+  padding-block: clamp(24px, 3.2vw, 48px);
+}
+
+.jungwild,
+.juke,
+.result,
+.marks,
+.others,
+.references {
+  display: flex;
+  align-items: center;
+}
+
+.jungwild {
+  gap: clamp(20px, 4vw, 64px);
+}
+
+.result {
+  gap: clamp(14px, 1.8vw, 28px);
+  font-size: clamp(1rem, 1.55vw, 1.31rem);
+  font-weight: 610;
+  letter-spacing: -.025em;
+  line-height: 1.36;
+}
+
+.result strong {
+  flex: none;
+  color: var(--accent);
+  font: italic 500 clamp(2.6rem, 5vw, 4.65rem)/1 var(--font-editorial), Georgia, serif;
+  letter-spacing: -.06em;
+  white-space: nowrap;
+}
+
+.result > span {
+  display: block;
+  text-wrap: balance;
+}
+
+.result span span {
+  display: block;
+  color: var(--ink-2);
+  font-weight: 460;
+}
+
+.juke {
+  gap: clamp(8px, 1vw, 16px);
+  justify-content: center;
+  border-left: 1px solid #d5deed;
+  font-size: clamp(1.25rem, 2vw, 1.875rem);
+  font-weight: 620;
+  letter-spacing: -.045em;
+}
+
+.others {
+  gap: clamp(24px, 6vw, 96px);
+  padding-block: clamp(18px, 1.7vw, 24px);
+  border-top: 1px solid #e1e7f1;
+  font-size: clamp(.875rem, 1.1vw, 1rem);
+}
+
+.others p {
+  color: var(--ink-2);
+  font-weight: 520;
+  line-height: 1.35;
+}
+
+.references {
+  min-height: 44px;
+  justify-content: flex-end;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 620;
+  letter-spacing: -.02em;
+}
+
+.references svg { transition: transform .24s var(--enter); }
+.references:is(:active, :focus-visible) { color: var(--ink); }
+
+.marks {
+  --unit: min(.074vw, .81px);
+  flex: 1;
+  min-width: 0;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  --show: 0;
+  --mark-width: calc(var(--width) * var(--unit));
+  display: grid;
+  place-items: center;
+  width: calc(var(--mark-width) + 32px);
+  min-width: 48px;
+  min-height: 48px;
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+  color: var(--accent);
+}
+
+.brand img {
+  width: min(100%, var(--mark-width));
+  height: auto;
+  filter: grayscale(calc(1 - var(--show))) brightness(calc(.28 + .72 * var(--show)));
+  transition: filter .22s ease-out, transform .28s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Die Tinte färbt nur die dunklen Bildteile, Weiß bleibt weiß. */
+.brand::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ink);
+  mix-blend-mode: screen;
+  opacity: calc(1 - var(--show));
+  transition: opacity .22s ease-out;
+}
+
+.lixt {
+  position: relative;
+  top: calc(-3 * var(--unit));
+}
+
+/* Die weiße SMYCO-Schrift wird auf Weiß dunkel, der Bogen behält sein Grün. */
+.brand .smyco {
+  filter: invert(1) saturate(.25) hue-rotate(180deg) brightness(calc(4 * var(--show)));
+  position: relative;
+  top: calc(2 * var(--unit));
+}
+
+.brand svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  opacity: var(--show);
+  transform: translate(calc((var(--show) - 1) * 4px), calc((1 - var(--show)) * 4px));
+  transition: opacity .18s ease-out, transform .28s cubic-bezier(.2, .8, .2, 1);
+}
+
+.brand:is(:focus-visible, :active) {
+  --show: 1;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@media (hover: hover) {
+  .references:hover svg { transform: translateX(3px); }
+  .brand:hover {
+    --show: 1;
+  }
+}
+
+.brand:active img {
+  transform: scale(.96);
+  transition-duration: .09s;
+}
+
+@media (max-width: 960px) {
+  .featured { --unit: .78px; }
+  .result { display: block; }
+  .result strong {
+    display: block;
+    margin-bottom: 8px;
+  }
+  .others { gap: 24px; }
+}
+
+@media (max-width: 740px) {
+  .featured {
+    --unit: min(.21vw, .92px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding-block: 28px 20px;
+  }
+
+  .jungwild, .juke {
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    justify-items: start;
+    gap: clamp(12px, 4vw, 24px);
+  }
+
+  .featured .brand {
+    width: 100%;
+    justify-self: center;
+  }
+
+  .featured img { max-width: 95%; }
+
+  .juke {
+    border-left: 0;
+    border-top: 1px solid #e1e7f1;
+    padding-top: 20px;
+  }
+
+  .result { font-size: clamp(.96rem, 3.8vw, 1.13rem); }
+  .result strong { font-size: clamp(2.6rem, 11vw, 3.6rem); }
+
+  .others {
+    display: grid;
+    gap: 10px 8px;
+    grid-template-columns: auto auto;
+    padding-block: 12px 20px;
+  }
+
+  .marks {
+    --unit: min(.16vw, .8px);
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .marks .brand { width: var(--mark-width); }
+  .brand { min-height: 48px; }
+  .brand svg { top: -4px; width: 12px; height: 12px; }
+  .references { gap: 4px; }
+}
+
+@media (max-width: 380px) {
+  .others { font-size: .8125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .references:hover svg,
+  .references svg,
+  .brand img,
+  .brand:active img,
+  .brand svg {
+    transform: none;
+    transition: none;
+  }
+
+  .brand::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .brand::after {
+    display: none;
+  }
+
+  .brand img,
+  .brand .smyco {
+    filter: brightness(0);
+  }
+}
+
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .brand img,
+  .brand .smyco {
+    filter: brightness(0) invert(1);
+  }
+}

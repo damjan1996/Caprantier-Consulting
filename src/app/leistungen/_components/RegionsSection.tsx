@@ -1,9 +1,6 @@
-'use client'
-
 import Link from 'next/link'
 import { MapPin } from 'lucide-react'
 import { cities } from '@/content/cities'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './leistungen.module.css'
 
 /**
@@ -25,42 +22,27 @@ import styles from './leistungen.module.css'
  * dabei — Google kannte sie zu dem Zeitpunkt nicht.
  */
 export default function RegionsSection() {
-  const { ref, isIn } = useReveal<HTMLElement>()
-
   return (
-    <section id="regionen" ref={ref} className={styles.section} aria-labelledby="regions-title">
+    <section id="regionen" className={styles.section} aria-labelledby="regions-title">
       <div className={styles.regionHead}>
-        <div
-          className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-        >
+        <div className={styles.eyebrow}>
           Einzugsgebiet
         </div>
 
         <h2
           id="regions-title"
-          className={`${styles.h2} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.08s' } as React.CSSProperties}
+          className={styles.h2}
         >
-          Von Köln aus – telefoniert wird bundesweit.
+          Wo möchten Sie neue Arbeitgeber erreichen?
         </h2>
 
-        <p
-          className={`${styles.lead} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.16s' } as React.CSSProperties}
-        >
-          Akquise am Telefon braucht keine Anfahrt. Für fünfzehn Wirtschaftsregionen steht,
-          welche Branchen dort sitzen und wie die Ansprache dort aussieht.
+        <p className={styles.lead}>
+          Von Köln aus sprechen wir Arbeitgeber in ganz Deutschland an. Sie legen fest, wo
+          Ihre Kandidaten arbeiten möchten und welche Standorte wir in die Suche aufnehmen.
         </p>
       </div>
 
-      <div
-        className={`${styles.regionGrid} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--ry': '20px', '--rd': '0.22s' } as React.CSSProperties}
-      >
+      <div className={styles.regionGrid}>
         {cities.map((city) => (
           <Link key={city.slug} href={`/leistungen/${city.slug}`} className={styles.regionCard}>
             <span className={styles.regionMark} aria-hidden="true">
@@ -74,17 +56,13 @@ export default function RegionsSection() {
         ))}
       </div>
 
-      <p
-        className={`${styles.regionNote} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--rd': '0.3s' } as React.CSSProperties}
-      >
-        Ihr Standort ist nicht dabei? Das ändert nichts am Ablauf –{' '}
-        <Link href="/kontakt">sprechen Sie uns an</Link>. Wie der Anruf selbst je Standort aussieht,
-        steht unter <Link href="/kaltakquise">Kaltakquise nach Standort</Link>; was in einzelnen
-        Branchen anders läuft, unter <Link href="/branchen">Branchenlösungen</Link> – ausführlich
-        für <Link href="/branchen/personaldienstleister">Personaldienstleister</Link> und{' '}
-        <Link href="/branchen/it-systemhaeuser">IT-Systemhäuser</Link>.
+      <p className={styles.regionNote}>
+        Mehr zur <Link href="/kaltakquise">Telefonakquise in Ihrer Region</Link> und zur{' '}
+        <Link href="/branchen">Auswahl der Branchen</Link> erfahren Sie auf den Fachseiten.
+        Dort zeigen wir auch, wie wir für{' '}
+        <Link href="/branchen/personaldienstleister">Personaldienstleister</Link> arbeiten und{' '}
+        <Link href="/branchen/it-systemhaeuser">IT-Systemhäuser als Arbeitgeber</Link> ansprechen.{' '}
+        Ihre Region fehlt? <Link href="/kontakt">Sprechen Sie uns an.</Link>
       </p>
     </section>
   )

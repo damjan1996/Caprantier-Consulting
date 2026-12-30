@@ -1,0 +1,205 @@
+.closing {
+  isolation: isolate;
+  overflow: clip;
+  background: #06142e;
+  color: #fff;
+}
+
+.grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 56%) minmax(0, 44%);
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: clamp(72px, 8vw, 128px) var(--edge);
+}
+
+.artwork {
+  position: relative;
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  aspect-ratio: 1.15;
+  width: 100%;
+}
+
+.artwork::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -46% -52%;
+  background: radial-gradient(ellipse, #1548d645, transparent 70%);
+  pointer-events: none;
+}
+
+.title {
+  align-self: end;
+  font-size: clamp(3rem, 8.15cqi, 6rem);
+  font-weight: 650;
+  line-height: .98;
+  letter-spacing: -.07em;
+  hyphens: none;
+}
+
+.title em {
+  display: block;
+  margin-left: -.025em;
+  color: #aecbff;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-style: italic;
+  font-size: 1.155em;
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+
+.content {
+  grid-column: 1;
+  align-self: start;
+  container-type: inline-size;
+}
+
+.lead {
+  max-width: 27em;
+  margin-top: clamp(20px, 4cqi, 28px);
+  color: #cfdbef;
+  font-size: clamp(1.0625rem, 3.2cqi, 1.25rem);
+  line-height: 1.5;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px clamp(20px, 5cqi, 32px);
+  margin-top: clamp(24px, 5cqi, 36px);
+}
+
+.actions button {
+  background: #fff;
+  color: var(--ink);
+  white-space: normal;
+  box-shadow: 0 6px 24px #020b1a38;
+}
+
+.actions button > span {
+  background: var(--accent);
+  color: #fff;
+}
+
+.write,
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  letter-spacing: -.015em;
+}
+
+.write {
+  font-weight: 620;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(20px, 5cqi, 32px);
+  max-width: 33rem;
+  margin-top: clamp(24px, 6cqi, 44px);
+  padding-top: 16px;
+  border-top: 1px solid #d9e7ff36;
+  color: #dae6fc;
+  font-size: .96875rem;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.contacts svg,
+.write svg {
+  flex: none;
+  color: #aecbff;
+}
+
+.email {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.copy {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.feedback {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  font-size: .875rem;
+  color: #fff;
+  text-align: right;
+}
+
+.closing :is(button, a):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .actions button:hover { background: #e4edff; }
+  .write:hover { color: #aecbff; }
+  .contacts a:hover { color: #fff; text-decoration: underline; text-underline-offset: .24em; }
+  .copy:hover { background: #ffffff14; }
+}
+
+.actions button:active { background: #ccddff; }
+.closing a:active { color: #98bcff; }
+.copy:active { background: #ffffff26; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .closing a { transition: color .18s; }
+  .copy { transition: background-color .18s; }
+  .write svg { transition: transform .24s cubic-bezier(.22, 1, .36, 1); }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .write:hover svg { transform: translateX(4px); }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 66%) minmax(0, 34%);
+    padding-block: clamp(40px, 9vw, 56px) 48px;
+  }
+
+  .title {
+    align-self: center;
+    font-size: clamp(1.75rem, 10.1cqi, 4rem);
+  }
+
+  .artwork {
+    grid-row: 1;
+    width: 122%;
+    margin-block: -12%;
+  }
+
+  .content { grid-column: 1 / -1; }
+  .lead { margin-top: 16px; }
+  .contacts { margin-top: 16px; padding-top: 12px; }
+}
+
+@container (max-width: 28rem) {
+  .actions { flex-direction: column; }
+  .actions button { width: 100%; }
+}
+
+@container (max-width: 20rem) {
+  .contacts { font-size: .875rem; }
+  .contacts a { gap: 7px; }
+}

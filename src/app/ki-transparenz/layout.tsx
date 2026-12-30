@@ -4,7 +4,7 @@ import { OG_GRUNDWERTE } from '@/lib/open-graph'
 export const metadata: Metadata = {
   title: 'KI-Transparenz',
   description:
-    'Transparenzangaben nach Art. 50 der KI-Verordnung (EU) 2024/1689: Wo auf carpantier-consulting.de künstliche Intelligenz eingesetzt wird — KI-generierte Bilder und KI-gestützte Texte. Ein KI-Chatbot ist nicht im Einsatz.',
+    'Wo Carpantier Consulting KI für Bilder, Texte und Videostimmen nutzt, wie wir die Inhalte kennzeichnen und wer Ihre Anfragen beantwortet.',
   robots: {
     index: true,
     follow: true,

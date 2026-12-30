@@ -30,14 +30,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: industry.metaTitle,
       description: industry.metaDescription,
       url,
-      images: [
-        {
-          url: '/images/og-image.jpg',
-          width: 1200,
-          height: 630,
-          alt: `Carpantier Consulting – ${industry.shortTitle}`,
-        },
-      ],
     },
     alternates: {
       canonical: url,

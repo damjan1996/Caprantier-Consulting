@@ -5,12 +5,13 @@ import { notFound } from 'next/navigation'
 import { Calendar, Clock, Tag, User } from 'lucide-react'
 import PageWrapper from '@/components/ui/PageWrapper'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
-import FadeIn from '@/components/ui/FadeIn'
+import BookingButton from '@/components/calendly/BookingButton'
 import { getBlogPostBySlug, getAllBlogSlugs, getRelatedPosts, getReadingTime } from '@/lib/blog'
 import { getBlogImage } from '@/lib/blog-images'
 import { generateBlogPostSchema, generateBreadcrumbSchema, generateBlogFAQSchema } from '@/lib/schemas'
 import Markdown from './_components/Markdown'
 import BlogIllustration from './_components/BlogIllustration'
+import Gespraechsnotiz from './_components/Gespraechsnotiz'
 import AiGeneratedBadge from '@/components/ui/AiGeneratedBadge'
 import { AI_GENERATED_MEDIA_ATTRS } from '@/components/ui/ai-media'
 import AiContentNotice from '@/components/ui/AiContentNotice'
@@ -114,7 +115,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* Hero Section */}
       <section className="relative pt-24 pb-8 md:pt-32 md:pb-12">
         <div className="container-custom">
-          <FadeIn className="max-w-3xl mx-auto">
+          <div className="max-w-3xl mx-auto">
             <Breadcrumbs
               items={[
                 { label: 'Wissen', href: '/wissen' },
@@ -159,7 +160,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 {getReadingTime(post)} Lesezeit
               </span>
             </div>
-          </FadeIn>
+          </div>
         </div>
       </section>
 
@@ -167,7 +168,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {getBlogImage(post.slug) && (
         <section className="pb-8">
           <div className="container-custom">
-            <FadeIn delay={0} className="max-w-4xl mx-auto">
+            <div className="max-w-4xl mx-auto">
               <div className="relative aspect-[16/9] rounded-2xl overflow-hidden border border-border">
                 <Image
                   src={getBlogImage(post.slug)!}
@@ -182,7 +183,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 {/* Transparenzhinweis nach Art. 50 Abs. 4 KI-VO */}
                 <AiGeneratedBadge corner="top-right" />
               </div>
-            </FadeIn>
+            </div>
           </div>
         </section>
       )}
@@ -191,11 +192,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {post.illustration && !getBlogImage(post.slug) && (
         <section className="pb-8">
           <div className="container-custom">
-            <FadeIn delay={0} className="max-w-4xl mx-auto">
+            <div className="max-w-4xl mx-auto">
               <div className="rounded-2xl border border-border bg-muted p-4 md:p-8 overflow-hidden">
                 <BlogIllustration name={post.illustration} />
               </div>
-            </FadeIn>
+            </div>
           </div>
         </section>
       )}
@@ -203,10 +204,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* Article Content */}
       <section className="pb-16">
         <div className="container-custom">
-          <FadeIn delay={0} className="max-w-3xl mx-auto">
+          <div className="max-w-3xl mx-auto">
             <article className="prose prose-lg max-w-none">
               <Markdown content={post.content} />
             </article>
+            {post.slug === 'arbeitgeber-gewinnen-personalvermittlung' && <Gespraechsnotiz />}
 
             {/* Transparenzhinweis nach Art. 50 Abs. 4 KI-VO.
                 `updatedAt` ist das Datum der letzten redaktionellen Überarbeitung
@@ -230,7 +232,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 ))}
               </div>
             </div>
-          </FadeIn>
+          </div>
         </div>
       </section>
 
@@ -238,7 +240,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {relatedPosts.length > 0 && (
         <section className="section-padding bg-gray-50 border-t border-border">
           <div className="container-custom">
-            <FadeIn className="max-w-3xl mx-auto">
+            <div className="max-w-3xl mx-auto">
               <h2 className="text-xl font-bold text-foreground mb-6">Weitere Artikel</h2>
               <div className="grid md:grid-cols-3 gap-4">
                 {relatedPosts.map((relatedPost) => (
@@ -276,7 +278,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   Alle Beiträge, Videos und Begriffe im Wissensbereich
                 </Link>
               </div>
-            </FadeIn>
+            </div>
           </div>
         </section>
       )}
@@ -285,7 +287,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {post.faqs && post.faqs.length > 0 && (
         <section className="section-padding bg-gray-50 border-t border-border">
           <div className="container-custom">
-            <FadeIn className="max-w-3xl mx-auto">
+            <div className="max-w-3xl mx-auto">
               <h2 className="text-xl font-bold text-foreground mb-6">Häufig gestellte Fragen</h2>
               <div className="space-y-4">
                 {post.faqs.map((faq, index) => (
@@ -302,7 +304,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   </div>
                 ))}
               </div>
-            </FadeIn>
+            </div>
           </div>
         </section>
       )}
@@ -310,31 +312,27 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       {/* CTA Section */}
       <section className="section-padding">
         <div className="container-custom">
-          <FadeIn className="max-w-3xl mx-auto text-center">
-            <div className="p-8 rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 to-transparent">
+          <div className="max-w-3xl mx-auto text-center">
+            <div className="p-5 md:p-8 rounded-2xl border border-primary/20 bg-muted">
               <h2 className="text-xl md:text-2xl font-bold text-foreground mb-4">
-                Bereit für mehr qualifizierte Termine?
+                Sie vermitteln in Festanstellung und suchen neue Arbeitgeber?
               </h2>
-              {/* Bis zum 01.10.2026 stand hier „Strategiegespräch … auf das
-                  nächste Level“ — beides schließt der Textleitfaden aus (§ 5,
-                  § 9.1). Der Verweis auf die Startseite trägt deren Titelbegriff;
-                  aus Seiteninhalten verwies vorher nur `/ueber-uns` auf sie. */}
               <p className="text-muted-foreground mb-6">
-                Carpantier Consulting ist eine{' '}
+                Nico-Luca Carpantier übernimmt die{' '}
                 <Link href="/" className="text-primary hover:underline">
-                  B2B-Vertriebsagentur aus Köln
-                </Link>
-                : Wir übernehmen Telefonakquise und Terminvereinbarung, das Verkaufsgespräch führen
-                Sie. Ob das zu Ihnen passt, klären wir in einem kostenlosen Erstgespräch.
+                  Arbeitgeberakquise für Personalvermittler
+                </Link>. Er ruft selbst an und vereinbart Termine mit Entscheidern, die
+                aktuell Personal suchen und Ihre Kandidatenvorschläge prüfen würden.
+                Über den Auftrag sprechen Sie direkt mit dem Arbeitgeber.
               </p>
-              <Link
-                href="/kontakt"
-                className="btn-primary inline-flex items-center gap-2"
-              >
-                Kostenlos beraten lassen
-              </Link>
+              <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+                <BookingButton />
+                <Link href="/kontakt" className="inline-flex min-h-11 items-center text-primary hover:underline">
+                  Nachricht schreiben
+                </Link>
+              </div>
             </div>
-          </FadeIn>
+          </div>
         </div>
       </section>
     </PageWrapper>

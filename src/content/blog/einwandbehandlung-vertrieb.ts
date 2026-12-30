@@ -21,13 +21,13 @@ import type { BlogPost } from '@/lib/blog-types'
 
 export const einwandbehandlungVertrieb: BlogPost = {
   slug: 'einwandbehandlung-vertrieb',
-  title: 'Einwandbehandlung im B2B-Vertrieb: Die fünf Sätze, die wirklich kommen',
-  seoTitle: 'Einwandbehandlung: die fünf häufigsten Einwände',
+  title: 'Fünf häufige Einwände im B2B-Vertrieb und wie Sie reagieren',
+  seoTitle: 'Einwandbehandlung im B2B-Vertrieb',
   description:
-    'Einwandbehandlung im B2B: Antworten auf kein Interesse, keine Zeit, zu teuer, Unterlagen und wir haben schon jemanden – und wie man danach sauber nachfasst.',
+    'So reagieren Sie am Telefon auf „Kein Interesse“, „Keine Zeit“ oder „Wir haben schon jemanden“. Mit Beispielen für Rückfragen und den nächsten Schritt.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-14',
-  updatedAt: '2026-10-01',
+  updatedAt: '2026-12-30',
   category: 'Vertriebsmethoden',
   tags: [
     'Einwandbehandlung',
@@ -200,11 +200,11 @@ Der Mitschnitt ist die unbeliebteste und wirksamste Methode. Wer die eigenen ers
 
 ## Warum Einwandbehandlung nicht am Skript hängt
 
-Wer die fünf Antworten auswendig lernt, klingt beim sechsten Gespräch wie ein Anrufbeantworter. Was tatsächlich trägt, ist die Kenntnis der Zielgruppe: Wer weiß, welche drei Probleme ein [IT-Systemhaus](/branchen/it-systemhaeuser) mit 25 Mitarbeitern im Vertrieb hat, braucht keine Einwandtechnik – der Einwand kommt gar nicht erst, weil der Einstieg schon den richtigen Punkt getroffen hat. Wie verschieden diese Probleme je Branche ausfallen, zeigt der [Beitrag zur Akquise nach Branche](/blog/akquise-nach-branche-b2b-dienstleister).
+„Wir haben schon jemanden“ kann in der Festvermittlung zwei Dinge bedeuten. Vielleicht ist die Stelle schon besetzt. Vielleicht arbeitet der Arbeitgeber mit einem Vermittler zusammen und würde trotzdem weitere Vorschläge prüfen. Mit der Rückfrage „Haben Sie die Stelle schon besetzt oder läuft die Suche noch?“ klären Sie den Unterschied. Der [Leitfaden zur Arbeitgeberakquise](/blog/arbeitgeber-gewinnen-personalvermittlung) zeigt, wie das Gespräch in beiden Fällen weitergeht. Weitere Beispiele finden Sie im [Beitrag zur Akquise nach Branche](/blog/akquise-nach-branche-b2b-dienstleister).
 
 Deshalb liegt der Hebel vor dem Gespräch. Der [Leitfaden zur B2B-Kaltakquise](/blog/b2b-kaltakquise-leitfaden) behandelt die Liste, den Anlass und den Einstieg – die drei Stellen, an denen Einwände entstehen oder eben nicht.
 
-Wenn die eigene Kapazität für regelmäßige Akquise nicht reicht, ist die Auslagerung eine Option. Was sie gegenüber einer eigenen Stelle kostet, steht im Beitrag zu den [Kosten für Vertriebsoutsourcing](/blog/vertrieb-auslagern-kosten-vorteile); was wir dabei übernehmen, unter [Leistungen](/leistungen). Für den Raum Düsseldorf gibt es eine eigene Seite zur [Vertriebsagentur Düsseldorf](/leistungen/duesseldorf).
+Wenn Ihnen die Zeit für regelmäßige Anrufe fehlt, hilft der Vergleich der [Kosten für Vertriebsoutsourcing](/blog/vertrieb-auslagern-kosten-vorteile) mit einer eigenen Stelle. Personalvermittler finden hier unsere [Leistungen für die Festvermittlung](/leistungen) und Hinweise zur [Arbeitgeberakquise in Düsseldorf](/leistungen/duesseldorf).
 
 ## Quellen
 

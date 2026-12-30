@@ -24,9 +24,9 @@
  */
 
 .page {
-  --ink: #0a0a0a;
-  --ink-2: #4b4b4b;
-  --ink-3: #6b6b6b;
+  --ink: #101c35;
+  --ink-2: #435169;
+  --ink-3: #536078;
   --ink-4: #8a8a8a;
   --ink-5: #a0a0a0;
   --line: #e6e6e6;
@@ -38,461 +38,125 @@
      als Annahme gekennzeichnet — gesetzt ist der Wert aus dem Designsystem,
      sonst hätte die Startseite ein anderes Blau als Kopfzeile und alle
      übrigen Seiten. */
-  --accent: #1a56db;
+  --accent: #1548d6;
   --accent-dark: #1648b8;
   --accent-soft: rgba(26, 86, 219, 0.08);
   --accent-ring: rgba(26, 86, 219, 0.22);
-  --dark: #2b2f38;
+  --dark: #101c35;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /*
-   * Tempo der Einblendungen.
-   *
-   * Der Entwurf blendet mit 1,1 bis 2,2 Sekunden ein und staffelt die
-   * Kindelemente mit bis zu 1,7 Sekunden Vorlauf. In der Vorschau des
-   * Entwurfswerkzeugs sieht das ruhig aus — beim echten Scrollen ist man am
-   * Abschnitt vorbei, bevor er steht.
-   *
-   * `--rd-scale` staucht sämtliche gestaffelten Verzögerungen an einer
-   * Stelle: Die Reihenfolge der Staffelung bleibt erhalten, die Wartezeit
-   * halbiert sich. Zum Nachjustieren reichen diese beiden Werte.
-   */
-  --reveal-dur: 0.5s;
-  --rd-scale: 0.45;
 
-  /*
-   * Satzbreite — dieselbe Box wie die Kopfzeile.
-   *
-   * Die Kopfzeile läuft über `.container-custom` (globals.css): höchstens
-   * 1280px breit, zentriert, mit 1/1,5/2rem Innenabstand je nach Fenster. Der
-   * Entwurf war randlos gesetzt; über 1280px hinaus rissen Überschrift und
-   * Grafik dann weiter auseinander als Logo und Menü darüber — die Seite
-   * verlor ihre Kante.
-   *
-   * Deshalb tragen die Abschnitte hier dieselben zwei Werte. `--edge` ist
-   * bewusst gestuft und nicht fließend: `.container-custom` ist es auch, und
-   * nur so stehen Logo und Überschrift bei jeder Fensterbreite auf derselben
-   * senkrechten Linie.
-   */
   --page-max: 1280px;
   --edge: 1rem;
-  /*
-   * Höhe eines Abschnitts.
-   *
-   * Vorher clamp(72px, 11vw, 180px). Damit war die Seite zwar vollständig,
-   * aber jeder Abschnitt war in anderthalb Wischbewegungen durch — man kam an,
-   * las die Überschrift und war schon im nächsten. Der Inhalt braucht Raum um
-   * sich herum, damit er als eigener Halt gelesen wird und nicht als nächste
-   * Zeile derselben Liste.
-   */
-  --section-y: clamp(104px, 15vw, 260px);
-  --header-h: 80px;
-
-  /*
-   * Was am unteren Fensterrand dauerhaft belegt ist.
-   *
-   * Die Telefon-Bühne hält den Platz frei. Eine Leiste, die erst beim Scrollen
-   * einfährt, lässt sich beim Laden nicht messen — die Seite meldet ihre Höhe
-   * deshalb hier an (siehe `.mobileBar` in `home.module.css`).
-   */
-  --buehne-unten: 0px;
-
-  background: #fff;
+  --header-h: var(--site-header-height);
+  --section-y: clamp(44px, 7vw, 100px);
+  background: white;
   color: var(--ink);
-  letter-spacing: -0.011em;
+  letter-spacing: -.011em;
 }
 
-/* Die beiden Stufen von `.container-custom`, damit der Rand der Abschnitte
-   dem der Kopfzeile folgt. */
 @media (min-width: 640px) {
-  .page {
-    --edge: 1.5rem;
-  }
+  .page { --edge: 1.5rem; }
 }
 
 @media (min-width: 1024px) {
-  .page {
-    --edge: 2rem;
-  }
+  .page { --edge: 2rem; }
 }
 
-/*
- * Telefonstufe des Abstandstakts.
- *
- * `--section-y` steht oben auf `clamp(104px, 15vw, 260px)`. Auf einem
- * 390px-Fenster greift davon die Untergrenze, also 104px oben *und* unten —
- * zwischen zwei Abschnitten sind das 208px, ein Viertel Bildschirm ohne
- * Inhalt. Gemessen über die Startseite: 2.656px Leerraum in 21 Bändern,
- * zwölf Prozent der Seitenhöhe, und die grössten Bänder lagen genau auf
- * diesen Nahtstellen.
- *
- * Auf einem breiten Fenster ist derselbe Wert richtig — dort trägt ihn die
- * Fläche daneben. Deshalb eine eigene Stufe statt eines kleineren Grundwerts.
- */
-@media (max-width: 767px) {
-  .page {
-    --header-h: 72px;
-    --section-y: clamp(48px, 10vw, 80px);
-  }
-
-  /* Der Kopf eines Abschnitts steht enger über seinem Inhalt. */
-  .sceneCopy {
-    gap: clamp(18px, 3.2vh, 28px);
-  }
-
-  .stack {
-    gap: clamp(36px, 7vw, 56px);
-  }
-
-  .sectionHead {
-    gap: 12px;
-  }
-}
-
-/*
- * Tabletstufe.
- *
- * Zwischen 768 und 1100px stehen die Abschnitte noch untereinander, `--section-y`
- * rechnet dort aber schon mit `15vw` — auf einem 1024er sind das 153px oben und
- * unten, zwischen zwei Abschnitten also gut 300px. Gemessen: 2.753px Leerraum,
- * fünfzehn Prozent der Seitenhöhe. Ab 1100px trägt die Klebe-Bühne den Wert,
- * darunter trägt ihn niemand.
- */
-@media (min-width: 768px) and (max-width: 1100px) {
-  .page {
-    --section-y: clamp(72px, 9vw, 120px);
-  }
-}
-
-/* ---------------------------------------------------------------- Bausteine */
-
-.section {
+.section, .sceneStage {
   max-width: var(--page-max);
   margin-inline: auto;
   padding: var(--section-y) var(--edge);
-  border-top: 1px solid var(--line-soft);
 }
 
-/*
- * Die einzige Stelle, an der die Bühnenlänge gesetzt wird. Abschnitte mit mehr
- * Einträgen geben ihren Wert über `--scene-height` mit (siehe `.sceneCall`).
- *
- * Das ist nicht nur Ordnung: Vorher stand die Länge je Abschnitt als eigene,
- * zweistellige Regel (`.sceneCall .sceneWrap`) und schlug damit das
- * einstellige `height: auto` der gestapelten Fassung. Sieben Abschnitte
- * behielten auf dem Telefon ihre Scrollhöhe und hängten 1.100 bis 2.000px
- * Leerraum unter ihren Inhalt.
- */
-.sceneWrap {
-  position: relative;
-  /* Klebt 100vh, gescrollt wird über die Differenz: 320vh für drei Punkte,
-     also gut eine Bildschirmhöhe je Punkt. */
-  height: var(--scene-height, 420vh);
-}
+.section { border-top: 1px solid var(--line-soft); }
 
-.sceneStage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  max-width: var(--page-max);
-  margin-inline: auto;
-  padding: var(--header-h) var(--edge) 0;
-  box-sizing: border-box;
-}
-
+/* Vergleich und Terminplan bleiben vollständig im Dokumentfluss. */
 .sceneGrid {
-  width: 100%;
   display: grid;
-  /* Je Szene setzbar: Beim Problem steht der Text links breit und das Diagramm
-     rechts schmal, beim Ablauf umgekehrt. */
-  grid-template-columns: var(--scene-cols, minmax(0, 7fr) minmax(0, 5fr));
-  column-gap: clamp(40px, 6vw, 96px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(26px, 4vw, 52px);
 }
 
 .sceneCopy {
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 5vh, 56px);
+  gap: clamp(16px, 1.75vw, 24px);
   min-width: 0;
 }
 
-/*
- * Die drei Punkte liegen übereinander; sichtbar ist immer genau einer.
- * `min-height` ist die Höhe des längsten — ohne sie würde der Kasten bei
- * jedem Wechsel springen, weil absolut gesetzte Kinder keine Höhe beitragen.
- */
+.sceneAside, .sceneItem { min-width: 0; }
 .sceneSlot {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 1.65vw, 24px);
   list-style: none;
-  margin: 0;
   padding: 0;
-  min-height: var(--scene-slot, clamp(150px, 22vh, 210px));
+  margin: 0;
 }
 
-/*
- * Ein Eintrag der Bühne. Bringt nur Lage und Ein-/Ausblenden mit — wie der
- * Inhalt darin aussieht, entscheidet die jeweilige Szene. Beim Problem ist das
- * eine Ziffer neben einem Absatz, beim Ablauf eine ganze Karte.
- */
-.sceneItem {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: translateY(24px);
-  pointer-events: none;
-  transition:
-    opacity 0.5s var(--ease),
-    transform 0.5s var(--ease);
-}
+.sceneAside .sceneItem { container-type: inline-size; }
+.sceneItem > article { height: 100%; }
+.sceneItem > article h3 { font-size: clamp(1.19rem, 1.55vw, 1.45rem); }
+.sceneItem > article p { text-align: start; }
 
-/* Der bereits gelesene Punkt geht nach oben weg, der kommende wartet unten —
-   die Richtung entspricht der Leserichtung. */
-.sceneItemDone {
-  transform: translateY(-24px);
-}
-
-.sceneItemOn {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-
-.sceneRail {
-  position: relative;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--line);
-  overflow: hidden;
-}
-
-.sceneRailFill {
-  position: absolute;
-  inset: 0;
-  transform-origin: left center;
-  background: var(--accent);
-  will-change: transform;
-}
-
-.sceneAside {
-  min-width: 0;
-}
-
-/* Aufruf und Video stehen nach der Bühne im normalen Fluss. */
-.sceneAfter {
-  max-width: var(--page-max);
-  margin-inline: auto;
-  padding: clamp(56px, 9vh, 120px) var(--edge) var(--section-y);
-  display: flex;
-  flex-direction: column;
-  gap: clamp(32px, 5vh, 56px);
-}
-
-@media (max-width: 1100px) {
-  /* Gestapelt gibt es nichts zu kleben: Die Punkte stehen untereinander,
-     das Diagramm darüber. */
-  .sceneWrap {
-    height: auto;
+@container (max-width: 485px) {
+  .sceneItem > article {
+    padding: clamp(17px, 6cqi, 25px);
+    border-radius: 20px;
+    gap: 16px;
   }
-
-  .sceneStage {
-    position: static;
-    height: auto;
-    overflow: visible;
-    padding: var(--section-y) var(--edge) 0;
+  .sceneItem > article > div:first-child {
+    flex-wrap: wrap;
+    gap: 10px;
   }
+  .sceneItem > article > div:first-child > h3 {
+    order: 2;
+    width: 100%;
+  }
+}
 
+@media (min-width: 940px) {
   .sceneGrid {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: clamp(32px, 5vw, 56px);
-  }
-
-  .sceneAside {
-    order: -1;
-  }
-
-  .sceneSlot {
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: clamp(22px, 4.5vw, 40px);
-  }
-
-  .sceneItem {
-    position: static;
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-
-  /* Gestapelt braucht die Bühne keine feste Slot-Höhe mehr. */
-  .sceneSlot {
-    min-height: 0;
-  }
-
-  /*
-   * Was auf dem Desktop die Bühne tut, macht hier der Beobachter aus
-   * `useScrollScene`: Jeder Eintrag blendet ein, wenn er an der Reihe ist.
-   *
-   * Bis zum 16.09.2026 endete die Regel eine Zeile darüber — die Einträge
-   * standen gestapelt sofort alle sichtbar da, und auf dem Telefon war von
-   * der scrollgebundenen Bewegung dieser Website nichts mehr übrig.
-   *
-   * `[data-stapel='an']` setzt ausschliesslich das Skript. Ohne JavaScript
-   * greift keine dieser beiden Regeln, und alles bleibt sichtbar — dieselbe
-   * Absicherung wie `data-fade-in` bei den Einblendungen.
-   *
-   * Die Deckkraft ist nicht auf 0: Ein Eintrag, der erst am Umbruchpunkt
-   * einblendet, wäre sonst für den Moment davor ein Loch in der Seite. 0.25
-   * lässt ihn ahnen, bevor er steht.
-   */
-  [data-stapel='an'] .sceneItem {
-    opacity: 0.25;
-    transform: translateY(18px);
-    transition:
-      opacity var(--reveal-dur) var(--ease),
-      transform var(--reveal-dur) var(--ease);
-  }
-
-  [data-stapel='an'] .sceneItem[data-sichtbar] {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* --------------------------------------------- Klebe-Bühne auf dem Telefon */
-
-  /*
-   * Derselbe Abschnitt wie über 1100px, nur einspaltig und enger gesetzt:
-   * Überschrift oben, Karte darunter, beides steht still, während die Karte
-   * ihre Einträge wechselt.
-   *
-   * **Gestaucht, nicht gekürzt.** Auf ein Telefon passt die Desktop-Fassung
-   * nicht — die Textspalte allein braucht dort 300 bis 620px. Enger gesetzte
-   * Abstände, eine kleinere Überschrift und der Aufruf ausserhalb der Bühne
-   * bringen sie auf ein Mass, mit dem die meisten Szenen hineinpassen. Der
-   * Fliesstext bleibt: Er ist der Grund, warum es den Abschnitt gibt.
-   *
-   * **Ob es passt, misst `useScrollScene`** nach dem Einrichten am fertigen
-   * Gitter und räumt wieder ab, wenn es zu hoch ist. Dann greifen die
-   * `[data-stapel]`-Regeln darüber. Ohne JavaScript wird `data-buehne` nie
-   * gesetzt, und alles steht untereinander da.
-   *
-   * `100svh` statt `100vh`: Die kleine Fensterhöhe ändert sich nicht, wenn die
-   * Browserleiste ein- und ausfährt. Mit `vh` würde die Bühne bei jedem Wisch
-   * die Höhe wechseln.
-   */
-  /*
-   * Zwei Zustände, ein Attribut.
-   *
-   * `data-buehne="messen"` schaltet die Stauchung ein, lässt die Einträge aber
-   * im Fluss — nur so lässt sich messen, wie hoch die *gestauchte* Karte
-   * wirklich ist. Erst `data-buehne="mobil"` legt die Einträge übereinander
-   * und lässt den Abschnitt kleben.
-   *
-   * Ohne diese Trennung wurde die Kastenhöhe an der **ungestauchten** Karte
-   * genommen und als `min-height` festgeschrieben: Die Karten wurden schmaler,
-   * der Kasten blieb hoch, und die Bühne passte trotz Stauchung nicht.
-   */
-  [data-buehne='mobil'] .sceneWrap {
-    height: calc(100svh + var(--buehne-reise));
-  }
-
-  [data-buehne='mobil'] .sceneStage {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    /*
-     * Rückfallwert zwingend: Ist `--buehne-unten` auf einer Seite nicht
-     * gesetzt, ist `var(--buehne-unten)` ohne Ersatz ungültig — und zwar
-     * nicht nur dieser eine Wert, sondern die **ganze** Kurzschreibweise.
-     * Das Polster fiel damit auf 0, und der Text stand auf allen Unterseiten
-     * bis an die Fensterkante.
-     */
-    padding: var(--header-h) var(--edge) var(--buehne-unten, 0px);
-  }
-
-  [data-buehne] .sceneGrid {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: clamp(14px, 2.4vh, 24px);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
     align-items: center;
   }
-
-  /* Die Karte gehört unter die Überschrift, nicht wie gestapelt darüber. */
-  [data-buehne] .sceneAside {
-    order: 0;
+  .sceneGrid:has(> .sceneAside) {
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  [data-buehne] .sceneCopy {
-    gap: clamp(8px, 1.6vh, 16px);
+  .sceneGrid:has(> .sceneAside) > .sceneCopy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(36px, 6vw, 88px);
+    align-items: start;
   }
+  .sceneCopy > .eyebrow { grid-column: 1; grid-row: 1; }
+  .sceneCopy > .h2 { grid-column: 1; grid-row: 2 / span 4; }
+  .sceneCopy > .lead { grid-column: 2; grid-row: 1 / span 2; }
+  .sceneCopy > :is(.pinAction, p:not(.lead)) { grid-column: 2; }
+  .sceneAside > .sceneSlot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
-  [data-buehne] .sceneCopy .h2 {
-    font-size: clamp(22px, 5.8vw, 30px);
-    line-height: 1.14;
-  }
+@media (min-width: 680px) and (max-width: 939px) {
+  .sceneStage { max-width: 760px; }
+  .sceneCopy > .lead { max-width: 56ch; }
+}
 
-  [data-buehne] .sceneCopy .lead {
-    font-size: 14.5px;
-    line-height: 1.45;
-  }
-
-  /*
-   * Der Aufruf steht auf der Bühne nicht mit im Bild.
-   *
-   * Er kostet rund 60px — genug, um mehrere Szenen aus dem Fenster zu
-   * drängen. Verloren geht er nicht: Nach der Bühne steht er im Fluss
-   * (`.sceneAfter`), auf der Startseite zusätzlich in der Buchungsleiste am
-   * unteren Rand, und die Kopfzeile trägt ihn ohnehin.
-   */
-  [data-buehne] .pinAction {
-    display: none;
-  }
-
-  [data-buehne='mobil'] .sceneSlot {
-    display: block;
-    min-height: var(--buehne-slot);
-  }
-
-  [data-buehne='mobil'] .sceneItem {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transform: translateY(16px);
-    pointer-events: none;
-    transition:
-      opacity var(--reveal-dur) var(--ease),
-      transform var(--reveal-dur) var(--ease);
-  }
-
-  /* Wie auf dem Desktop: Gelesenes geht nach oben weg, Kommendes wartet unten. */
-  [data-buehne='mobil'] .sceneItemDone {
-    transform: translateY(-16px);
-  }
-
-  [data-buehne='mobil'] .sceneItemOn {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-
-  .sceneAfter {
-    padding-top: clamp(28px, 5vw, 56px);
-    gap: clamp(24px, 4vw, 40px);
+@media (max-width: 939px) {
+  .sceneGrid:not(:has(> .sceneAside)) {
+    min-height: 0;
+    padding: clamp(18px, 5vw, 36px);
+    gap: 26px;
+    border-radius: 22px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sceneItem {
-    transition: none;
-  }
+.sceneGrid:not(:has(> .sceneAside)) .sceneItem + .sceneItem {
+  border-top: 1px solid rgb(255 255 255 / 16%);
+  padding-top: 16px;
 }
+
 
 .stack {
   display: flex;
@@ -533,9 +197,7 @@
   color: var(--ink-2);
   max-width: 32em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: left;
   hyphens: auto;
 }
 
@@ -546,9 +208,7 @@
   color: var(--ink-2);
   max-width: 36em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: left;
   hyphens: auto;
 }
 
@@ -616,6 +276,7 @@
 }
 
 .btnHint {
+  white-space: nowrap;
   font-weight: 400;
   opacity: 0.8;
 }
@@ -662,155 +323,27 @@
   flex-wrap: wrap;
 }
 
-/* ------------------------------------------------------------- Einblendungen */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(var(--ry, 20px));
-  transition:
-    opacity var(--reveal-dur) var(--ease) calc(var(--rd, 0s) * var(--rd-scale)),
-    transform var(--reveal-dur) var(--ease) calc(var(--rd, 0s) * var(--rd-scale));
+@media (max-width: 939px) {
+  .sectionHead { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .stack { gap: clamp(28px, 6vw, 44px); }
+  .sectionHeadCopy { gap: 12px; }
 }
 
-.revealIn {
-  opacity: 1;
-  transform: none;
+@media (max-width: 600px) {
+  .btnPrimary, .btnDark {
+    justify-content: center;
+    max-width: 100%;
+    padding: 12px 18px;
+    gap: 8px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .actionRow, .sceneCopy .pinAction { gap: 8px 18px; }
+  .actionRow > button, .pinAction > button { width: 100%; }
+  .textLink { min-width: 0; overflow-wrap: anywhere; }
 }
 
-.dot {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #c8c8c8;
-  flex: none;
-}
-
-/*
- * Einblenden beim Laden — nicht beim Scrollen, der Einstieg steht sofort im
- * Bild. Ohne JavaScript greift die noscript-Regel aus dem Layout.
- *
- * Die Bildfolge steht hier und nicht in der Seitendatei: CSS-Module vergeben
- * auch für `@keyframes` lokale Namen. Lag die Folge dort und die Klasse hier,
- * zeigte `animation: heroIn` auf einen Namen, den es in dieser Datei nicht
- * gibt — die Einblendung lief dann stillschweigend gar nicht mehr, und man
- * sah es nur daran, dass der Einstieg ohne Staffelung dastand.
- */
-@keyframes heroIn {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.introIn {
-  animation: heroIn 0.9s var(--ease) both;
-  animation-delay: var(--rd, 0s);
-}
-
-/* ================================================================ Umbrüche */
-
-/*
- * Flache Fenster.
- *
- * Die Bühne ist 100vh hoch und lässt oben die Kopfzeile frei. Auf einem
- * 650px hohen Fenster bleiben davon 570px — bei der Telefon-Szene (Karte plus
- * Aufruf) blieben darin zuletzt nur 8px Rand. `overflow: hidden` an der Bühne
- * würde den Rest abschneiden, statt ihn zu zeigen.
- *
- * Deshalb wird hier der obere Freiraum gekürzt und die Szene enger gesetzt.
- * Die Kopfzeile verdeckt dann im ungünstigsten Fall ein paar Pixel Rand,
- * nicht Inhalt.
- */
-@media (max-height: 760px) {
-  .sceneStage {
-    padding-top: calc(var(--header-h) * 0.5);
-  }
-
-  .sceneCopy {
-    gap: clamp(16px, 2.6vh, 28px);
-  }
-
-  /* Auf flachen Fenstern ist die Überschrift der grösste Einzelposten der
-     Textspalte. Sie gibt zuerst nach, nicht der Inhalt darunter. */
-  .sceneCopy .h2 {
-    font-size: clamp(26px, 3vw, 42px);
-  }
-}
-
-@media (max-height: 620px) {
-  .sceneStage {
-    padding-top: calc(var(--header-h) * 0.25);
-  }
-
-  .sceneCopy .h2 {
-    font-size: clamp(24px, 2.6vw, 34px);
-  }
-}
-
-@media (max-width: 1100px) {
-  .sectionHead {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-}
-
-/* ------------------------------------------------------- Reduzierte Bewegung */
-
-@media (prefers-reduced-motion: reduce) {
-  .page *,
-  .page *::before,
-  .page *::after {
-    animation-duration: 0.001ms !important;
-    animation-delay: 0s !important;
-    transition-duration: 0.001ms !important;
-    transition-delay: 0s !important;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-
-  /*
-   * Die Klebe-Bühnen lösen sich auf.
-   *
-   * Ohne Scroll-Animation steht der Fortschritt sofort am Ende, und sichtbar
-   * wäre nur der letzte Eintrag jeder Bühne — bei den häufigen Fragen eine von
-   * neun Antworten. Die Einträge stehen deshalb untereinander im Fluss, so wie
-   * auf schmalen Bildschirmen. Die Spaltenaufteilung bleibt: Auf einem breiten
-   * Fenster gehören Bild und Text weiterhin nebeneinander.
-   */
-  .sceneWrap {
-    height: auto;
-  }
-
-  .sceneStage {
-    position: static;
-    height: auto;
-    overflow: visible;
-    padding: var(--section-y) var(--edge);
-  }
-
-  .sceneSlot {
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: clamp(28px, 4vw, 44px);
-  }
-
-  .sceneItem {
-    position: static;
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-}
-
-/* Der Aufruf unter dem stehenden Kopf, ruhiger gesetzt als im Fliesstext. */
+/* Abstand zwischen Aktion und erklärendem Text. */
 .pinAction {
   display: flex;
   align-items: center;
@@ -819,136 +352,32 @@
   margin-top: 4px;
 }
 
-/* ------------------------------------------------- Fortschrittsleiste rechts */
-
-/*
- * Ein Strich je Abschnitt, senkrecht gestapelt am rechten Rand.
- *
- * Sichtbar erst ab 1280px. Darunter reicht der Platz neben dem Inhalt nicht —
- * die Seite ist auf `--page-max` begrenzt, und schmaler als das läge die
- * Leiste auf den Karten statt daneben. Auf dem Telefon übernimmt ohnehin die
- * Buchungsleiste am unteren Rand.
- */
-.rail {
-  display: none;
-}
-
-@media (min-width: 1280px) {
-  .rail {
-    position: fixed;
-    right: clamp(14px, 1.4vw, 26px);
-    top: 50%;
-    z-index: 40;
+.rail { display: none; }
+@media (min-width: 1540px) and (min-height: 620px) {
+  .rail:not([hidden]) {
     display: block;
+    position: fixed;
+    right: 12px;
+    top: 50%;
     transform: translateY(-50%);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.45s var(--ease);
+    max-width: 118px;
   }
-
-  .railOn {
-    opacity: 1;
-    pointer-events: auto;
+  .railList { display: grid; justify-items: end; }
+  .railItem {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 4px 10px;
+    font-size: .79rem;
+    color: var(--ink-3);
+    text-align: end;
+    border-right: 2px solid var(--line);
   }
-}
-
-.railList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: flex-end;
-}
-
-.railItem {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-  padding: 3px 0;
-  color: var(--ink-3);
-  text-decoration: none;
-}
-
-/*
- * Die Beschriftung steht auf einer weissen Kachel.
- *
- * Zwischen 1280 und etwa 1500px ragt sie über den Seiteninhalt — dieselbe
- * Lage wie bei den Markierungen im Pipeline-Diagramm, die den Kniff schon
- * verwenden: heller Grund, damit die Schrift auf jedem Untergrund lesbar
- * bleibt, statt sich mit ihm zu beissen.
- */
-.railLabel {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(6px);
-  padding: 3px 8px;
-  border-radius: 999px;
-  opacity: 0;
-  transform: translateX(6px);
-  transition:
-    opacity 0.35s var(--ease),
-    transform 0.35s var(--ease);
-}
-
-.railItem:hover .railLabel,
-.railItem:focus-visible .railLabel,
-.railItemOn .railLabel {
-  opacity: 1;
-  transform: none;
-}
-
-.railTrack {
-  position: relative;
-  display: block;
-  width: 22px;
-  height: 2px;
-  border-radius: 1px;
-  background: #d6d6d6;
-  overflow: hidden;
-  transition: width 0.4s var(--ease);
-}
-
-/* Der Strich des aktiven Abschnitts ist laenger — das Auge findet ihn, ohne
-   die Farbe vergleichen zu muessen. */
-.railItemOn .railTrack,
-.railItem:hover .railTrack {
-  width: 40px;
-}
-
-/*
- * Fuellung von links nach rechts. `scaleX` statt `width`, damit der Wert pro
- * Frame gesetzt werden kann, ohne ein Layout auszuloesen.
- */
-.railFill {
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  will-change: transform;
-}
-
-.railItem:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rail,
-  .railLabel,
-  .railTrack {
-    transition: none;
+  .railItem:is(:hover, :focus-visible, [aria-current]) {
+    color: var(--accent);
+    border-color: currentColor;
   }
 }
-
 /* ================================================================ Aufklappen */
 
 /*
@@ -1094,9 +523,7 @@
   color: var(--ink-2);
   max-width: 44em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: left;
   hyphens: auto;
 }
 
@@ -1105,3 +532,5 @@
     min-height: 56px;
   }
 }
+
+.dot { display: inline-block; flex: none; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .48; }

@@ -9,8 +9,8 @@ import type { RailSection } from '@/components/seite/SectionRail'
  */
 export const BRANCHEN_SECTIONS: RailSection[] = [
   { id: 'einstieg', label: 'Einstieg' },
-  { id: 'branchen', label: 'Branchen' },
-  { id: 'zuschnitt', label: 'Zuschnitt' },
-  { id: 'unterschied', label: 'Unterschied' },
+  { id: 'zuschnitt', label: 'Fachbereiche' },
+  { id: 'unterschied', label: 'Beispiele' },
+  { id: 'branchen', label: 'Akquise' },
   { id: 'termin', label: 'Termin' },
 ]

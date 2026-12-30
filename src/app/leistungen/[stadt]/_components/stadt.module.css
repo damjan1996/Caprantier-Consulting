@@ -1,29 +1,4 @@
-/*
- * Vertrieb nach Stadt — Seitenstylesheet.
- *
- * Eine Vorlage, fünfzehn Adressen. Enthält nur, was diese Seitenfamilie eigen
- * hat; Token, Textgerüst, Klebe-Bühne, Schaltflächen, Einblendungen,
- * Aufklappbereich und Fortschrittsleiste kommen aus
- * `src/components/seite/basis.module.css`.
- *
- * Aufbau (sechs Abschnitte, zwei davon als Bühne; mit Ortswissen sieben):
- *   Einstieg    Fluss, gut zwei Drittel Bildschirmhöhe, rechts das Porträt
- *   Übergabe    Bühne, drei Einträge — die Entscheidung dieser Seite
- *   Vor Ort     Fluss, nur wenn `city.lokal` etwas enthält
- *   Region      Fluss, Ortstext und Verweise
- *   Aufwand     Fluss, dunkle Karte
- *   Fragen      Fluss, sechs Fragen zum Aufklappen
- *   Termin      Bühne, dunkle Abschlusskarte
- *
- * **Abgrenzung zur Schwesterfamilie.** `/kaltakquise/[stadt]` beantwortet die
- * Frage „darf man das, und wen ruft ihr an“. Diese Seite beantwortet eine
- * andere: „soll ich den Vertrieb überhaupt abgeben — und was bleibt dann bei
- * mir“. Deshalb trägt die Bühne hier die Übergabe und nicht den Markt, und
- * deshalb ist die dunkle Karte der Aufwand und nicht der Rechtsrahmen. Zwei
- * Seitenfamilien mit denselben Abschnitten wären dieselbe Seite mit zwei
- * Adressen — genau das, was `scripts/check-content-duplication.mjs` für die
- * Texte verhindert und was für den Aufbau ebenso gilt.
- */
+/* Vertrieb nach Stadt — Seitenstylesheet. */
 
 /* ------------------------------------------------- Grundlage einbinden */
 
@@ -79,14 +54,6 @@
   composes: pinAction from '../../../../components/seite/basis.module.css';
 }
 
-.reveal {
-  composes: reveal from '../../../../components/seite/basis.module.css';
-}
-
-.revealIn {
-  composes: revealIn from '../../../../components/seite/basis.module.css';
-}
-
 .sceneAside {
   composes: sceneAside from '../../../../components/seite/basis.module.css';
 }
@@ -103,22 +70,6 @@
   composes: sceneItem from '../../../../components/seite/basis.module.css';
 }
 
-.sceneItemDone {
-  composes: sceneItemDone from '../../../../components/seite/basis.module.css';
-}
-
-.sceneItemOn {
-  composes: sceneItemOn from '../../../../components/seite/basis.module.css';
-}
-
-.sceneRail {
-  composes: sceneRail from '../../../../components/seite/basis.module.css';
-}
-
-.sceneRailFill {
-  composes: sceneRailFill from '../../../../components/seite/basis.module.css';
-}
-
 .sceneSlot {
   composes: sceneSlot from '../../../../components/seite/basis.module.css';
 }
@@ -127,12 +78,14 @@
   composes: sceneStage from '../../../../components/seite/basis.module.css';
 }
 
-.sceneWrap {
-  composes: sceneWrap from '../../../../components/seite/basis.module.css';
-}
-
 .section {
   composes: section from '../../../../components/seite/basis.module.css';
+}
+
+.textLink {
+  composes: textLink from '../../../../components/seite/basis.module.css';
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ------------------------------------------------------------------ Einstieg */
@@ -168,11 +121,12 @@
 
 .introTitle {
   margin: 0;
-  font-size: clamp(32px, 4.4vw, 58px);
+  font-size: clamp(min(9vw, 32px), 4.4vw, 58px);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.05;
   text-wrap: balance;
+  hyphens: manual;
   max-width: 18ch;
 }
 
@@ -183,9 +137,7 @@
   color: var(--ink-2);
   max-width: 34em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -223,13 +175,6 @@
 .sceneUebergabe {
   padding: 0;
   border-top: 1px solid var(--line-soft);
-  --scene-cols: minmax(0, 5fr) minmax(0, 7fr);
-  /* Gemessen über acht Fenstergrössen: höchste Karte 452px (1920×1080 — „An
-     uns“ mit vier Punkten, die alle umbrechen), 372px auf flachen Fenstern.
-     Der geschätzte erste Wert war bei sieben von acht Grössen zu klein. */
-  --scene-slot: clamp(380px, 50vh, 460px);
-  /* Drei Einträge. */
-  --scene-height: 420vh;
 }
 
 .uebCard {
@@ -241,8 +186,7 @@
   background: var(--surface);
 }
 
-/* Die mittlere Karte ist die Zusage, die den Unterschied macht — sie bekommt
-   einen Rahmen statt einer zweiten Fläche. Eine zweite Farbe gibt es nicht. */
+/* Die mittlere Karte hebt die Aufgaben der Agentur hervor. */
 .uebCardHalten {
   background: #fff;
   border: 1px solid var(--line);
@@ -286,9 +230,7 @@
   line-height: 1.6;
   color: var(--ink-2);
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -354,9 +296,7 @@
   line-height: 1.6;
   color: var(--ink-2);
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -451,11 +391,7 @@
 
 /* ------------------------------------------------------------------- Aufwand */
 
-/*
- * Die Abgrenzung der Seite, auf dunklem Grund. Auf der Schwesterseite steht
- * hier der Rechtsrahmen; für die Frage „Vertrieb auslagern“ ist die ehrliche
- * Gegenrede eine andere: Was es an Zeit, Geduld und Mindestgrösse kostet.
- */
+/* Die drei Kennzahlen des Terminrechners. */
 .aufwandCard {
   display: flex;
   flex-direction: column;
@@ -493,9 +429,7 @@
   color: rgba(255, 255, 255, 0.75);
   max-width: 36em;
   text-wrap: pretty;
-  /* Blocksatz mit Silbentrennung: ohne `hyphens` reissen deutsche
-     Komposita im Blocksatz Löcher in die Zeile. */
-  text-align: justify;
+  text-align: start;
   hyphens: auto;
 }
 
@@ -544,6 +478,16 @@
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.64);
   max-width: 44em;
+}
+
+.aufwandNote a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.aufwandNote a:hover {
+  text-decoration-thickness: 2px;
 }
 
 /* ------------------------------------------------------------------ Umbrüche */

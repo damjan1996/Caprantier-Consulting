@@ -20,9 +20,9 @@ export default function PageBackground({
 
       {/* Subtle decorative gradient */}
       {showGlow && (
-        <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none z-0">
           <div
-            className={`absolute ${glowPositionClasses[glowPosition]} w-[min(800px,150vw)] h-[600px] bg-gradient-to-br from-blue-50 via-indigo-50/50 to-transparent rounded-full blur-3xl opacity-70`}
+            className={`absolute ${glowPositionClasses[glowPosition]} w-[min(800px,150vw)] h-[600px] bg-radial from-blue-50 via-indigo-50/50 to-transparent to-70% opacity-70`}
           />
         </div>
       )}

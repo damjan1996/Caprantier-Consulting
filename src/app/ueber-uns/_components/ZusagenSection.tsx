@@ -1,83 +1,47 @@
-'use client'
-
 import Link from 'next/link'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './ueber-uns.module.css'
 
-/**
- * „Woran Sie uns messen“ — vier Zusagen, jede mit ihrer Gegenprobe.
- *
- * Hier stand vorher eine Werteliste: „Ergebnisorientiert“,
- * „Partnerschaftlich“, „Kontinuierlich“, „Professionell“ — vier Symbolkarten,
- * vier Sätze, die jeder Wettbewerber unverändert übernehmen könnte. Das ist
- * die Prüffrage aus Textleitfaden § 1, und sie ist dort viermal
- * durchgefallen.
- *
- * Das Bauteil dieser Seite dreht das um: Zu jeder Zusage steht der
- * beobachtbare Fall, in dem sie gebrochen ist. Eine Zusage, die sich nicht
- * widerlegen lässt, ist keine Zusage — sie ist eine Floskel. Die Gegenprobe
- * sitzt deshalb nicht im Text, sondern in einem eigenen Fuß auf grauer
- * Fläche: Sie ist der Teil, an dem man uns festhalten kann.
- *
- * Keine Bühne: Vier Zusagen gehören zum Vergleich nebeneinander, sie haben
- * keine Reihenfolge (Designleitfaden § 5.2).
- *
- * Die vier Punkte sind keine neuen Versprechen. Sie fassen zusammen, was auf
- * der Startseite („Über Nico“) und in `src/content/leistungen.ts` bereits
- * zugesagt ist — mit der Gegenprobe als dem, was dort fehlt.
- */
 const ZUSAGEN = [
   {
-    titel: 'Ihr Erstgespräch und Ihren Kick-off führt der Gründer selbst.',
-    text: 'Sie sprechen von der ersten Minute mit dem, der die Verantwortung trägt. Wer danach anruft und wie der Einstieg klingt, legen wir im Kick-off gemeinsam fest.',
-    probe: 'Sie sitzen im Erstgespräch jemandem gegenüber, der Sie anschließend weiterreicht.',
+    titel: 'Ihre Bestandskunden bleiben außen vor.',
+    text: 'Im Kick-off legen Sie mit mir fest, welche Arbeitgeber ich ansprechen darf. Ihre Bestandskunden und die Firmen, mit denen Sie bereits verhandeln, kommen auf eine Sperrliste.',
+    probe: 'Sie können auch einzelne Unternehmen ausschließen.',
   },
   {
-    titel: 'Wir melden uns mit Ihrem Firmennamen, nicht mit unserem.',
-    text: 'Für die Gegenseite sind wir Ihr Vertrieb und sprechen in der Wir-Form. Das ist keine Verkleidung, sondern der Auftrag: Ein Anruf im Namen einer fremden Agentur muss sich erst erklären, bevor er zur Sache kommt.',
-    probe: 'Ein Zielkunde fragt Sie, wer denn diese Agentur gewesen sei, die da angerufen hat.',
+    titel: 'Sie geben die Ansprache frei.',
+    text: 'Ich melde mich mit Ihrem Firmennamen. Vor dem ersten Anruf prüfen Sie die Auswahl der Arbeitgeber und den Gesprächseinstieg.',
+    probe: 'Sie bestimmen mit, wie ich Ihre Personalvermittlung vorstelle.',
   },
   {
-    titel: 'Termine nur mit Entscheidern, die am Angebot interessiert sind.',
-    text: 'Ein Termin steht erst im Kalender, wenn ein relevanter Entscheider Interesse und einen erkennbaren Bedarf hat. Ein Nein auf später halten wir als Wiedervorlage fest.',
-    probe: 'Im Kalender steht ein Termin mit jemandem, der weder entscheidet noch Interesse hat.',
+    titel: 'Ich kläre den Bedarf vor dem Termin.',
+    text: 'Ich kläre, ob der Entscheider fest einstellt und für Ihre Kandidatenvorschläge offen ist. Ich frage auch, ob er sich vorstellen kann, Ihnen den gesamten Recruiting-Prozess anzuvertrauen.',
+    probe: 'Sie erhalten seine Kontaktdaten und eine Gesprächsnotiz.',
   },
   {
-    titel: 'Wir sagen im Erstgespräch ab, wenn wir nicht liefern können.',
-    text: 'Die letzten fünf der 15 Minuten sind für die ehrliche Einschätzung reserviert. Trägt die Zielgruppe nicht oder ist der Kundenwert zu klein, sagen wir das im Gespräch und nicht im Angebot.',
-    probe: 'Nach dem Gespräch kommt trotzdem ein Angebot, obwohl im Gespräch Zweifel standen.',
+    titel: 'Sie erfahren auch von Absagen.',
+    text: 'Ist die Stelle bereits besetzt oder arbeitet der Arbeitgeber nur mit festen Partnern? Ich halte den Grund fest, wenn der Ansprechpartner ihn nennt.',
+    probe: 'Sie können mit mir die Auswahl der Arbeitgeber anpassen.',
   },
 ]
 
 export default function ZusagenSection() {
-  const { ref, isIn } = useReveal<HTMLElement>()
-
   return (
-    <section id="zusagen" ref={ref} className={styles.section} aria-labelledby="zusagen-title">
+    <section id="zusagen" className={styles.section} aria-labelledby="zusagen-title">
       <div className={styles.zusagenHead}>
-        <div
-          className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-        >
-          Woran Sie uns messen
+        <div className={styles.eyebrow}>
+          Meine Zusagen
         </div>
 
         <h2
           id="zusagen-title"
-          className={`${styles.h2} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.08s' } as React.CSSProperties}
+          className={styles.h2}
         >
-          Vier Zusagen – und woran Sie merken, wenn wir sie brechen.
+          So vertrete ich Ihre Personalvermittlung am Telefon.
         </h2>
 
-        <p
-          className={`${styles.lead} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.16s' } as React.CSSProperties}
-        >
-          Eine Zusage, die sich nicht widerlegen lässt, ist eine Floskel. Zu jeder steht deshalb
-          der Fall, in dem wir sie nicht eingehalten haben.
+        <p className={styles.lead}>
+          Vor dem ersten Anruf besprechen wir, wie ich Ihre Spezialisierung erkläre
+          und welche Stellen Sie übernehmen möchten.
         </p>
       </div>
 
@@ -85,11 +49,7 @@ export default function ZusagenSection() {
         {ZUSAGEN.map((zusage, index) => (
           <article
             key={zusage.titel}
-            className={`${styles.zusageCard} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={
-              { '--ry': '22px', '--rd': `${0.22 + index * 0.08}s` } as React.CSSProperties
-            }
+            className={styles.zusageCard}
           >
             <div className={styles.zusageBody}>
               <span className={styles.zusageNr} aria-hidden="true">
@@ -100,18 +60,14 @@ export default function ZusagenSection() {
             </div>
 
             <div className={styles.zusageProbe}>
-              <span className={styles.zusageProbeLabel}>Gebrochen, wenn</span>
+              <span className={styles.zusageProbeLabel}>Für Sie</span>
               <span className={styles.zusageProbeText}>{zusage.probe}</span>
             </div>
           </article>
         ))}
       </div>
 
-      <div
-        className={`${styles.zusagenFoot} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--rd': '0.56s' } as React.CSSProperties}
-      >
+      <div className={styles.zusagenFoot}>
         <Link href="/leistungen" className={styles.textLink}>
           Was wir übernehmen
         </Link>
@@ -119,7 +75,7 @@ export default function ZusagenSection() {
             zeigt dieselben Videos erst nach Einwilligung, verweist selbst auf
             den Kanal — und hatte aus Seiteninhalten nur zwei Verweise. */}
         <Link href="/wissen/videos" className={`${styles.textLink} ${styles.textLinkMuted}`}>
-          Wie das am Telefon klingt
+          Videos zur Telefonakquise
         </Link>
       </div>
     </section>

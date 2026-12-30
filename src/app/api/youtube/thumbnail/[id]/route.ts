@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { isValidVideoId, upstreamThumbnailUrl } from '@/lib/youtube'
+import { isCatalogVideoId } from '@/lib/youtube'
 
 /**
  * Liefert das Vorschaubild eines YouTube-Videos über den eigenen Server aus.
@@ -27,14 +27,17 @@ export async function GET(
 ) {
   const { id } = await params
 
-  // Die Kennung fließt in eine URL, die der Server selbst abruft. Ungeprüft
-  // wäre das eine offene Weiterleitung (SSRF).
-  if (!isValidVideoId(id)) {
+  if (!/^[A-Za-z0-9_-]{11}$/.test(id)) {
     return NextResponse.json({ error: 'Ungültige Video-Kennung' }, { status: 400 })
   }
 
+  // Auch direkte Anfragen dürfen nur Vorschaubilder aus dem Katalog abrufen.
+  if (!isCatalogVideoId(id)) {
+    return NextResponse.json({ error: 'Video nicht gefunden' }, { status: 404 })
+  }
+
   try {
-    const upstream = await fetch(upstreamThumbnailUrl(id), {
+    const upstream = await fetch(`https://i.ytimg.com/vi/${id}/hqdefault.jpg`, {
       signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
       next: { revalidate: CACHE_SECONDS },
     })

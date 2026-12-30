@@ -2,78 +2,50 @@
 
 @theme inline {
   --color-background: #ffffff;
-  --color-foreground: #1a1a2e;
+  --color-foreground: #101c35;
   --color-card: #f8f9fa;
-  --color-card-foreground: #1a1a2e;
-  --color-primary: #1a56db;
+  --color-card-foreground: #101c35;
+  --color-primary: #1548d6;
   --color-primary-foreground: #ffffff;
   --color-secondary: #f0f4ff;
-  --color-secondary-foreground: #1a1a2e;
+  --color-secondary-foreground: #101c35;
   --color-muted: #f3f4f6;
-  --color-muted-foreground: #6b7280;
+  --color-muted-foreground: #536078;
   --color-accent: #e8edf5;
-  --color-accent-foreground: #1a1a2e;
+  --color-accent-foreground: #101c35;
   --color-destructive: #ef4444;
   --color-border: #e5e7eb;
   --color-input: #e5e7eb;
-  --color-ring: #1a56db;
+  --color-ring: #1548d6;
 
   --radius: 0.75rem;
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
 
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-inter), system-ui, sans-serif;
-}
-
-@theme {
-  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
-  --animate-fade-in: fadeIn 1s ease-out forwards;
-  --animate-float-slow: float 6s ease-in-out infinite;
-  --animate-float-slower: float 8s ease-in-out infinite;
-  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-marquee: marquee 35s linear infinite;
-
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  @keyframes fadeInUp {
-    0% { opacity: 0; transform: translateY(20px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeIn {
-    0% { opacity: 0; }
-    100% { opacity: 1; }
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-  }
+  --font-sans: var(--font-dm), system-ui, sans-serif;
+  --font-display: var(--font-dm), system-ui, sans-serif;
 }
 
 @layer base {
   :root {
     --background: #ffffff;
-    --foreground: #1a1a2e;
+    --site-header-height: 94px;
+    --foreground: #101c35;
     --card: #f8f9fa;
-    --card-foreground: #1a1a2e;
-    --primary: #1a56db;
+    --card-foreground: #101c35;
+    --primary: #1548d6;
     --primary-foreground: #ffffff;
     --secondary: #f0f4ff;
-    --secondary-foreground: #1a1a2e;
+    --secondary-foreground: #101c35;
     --muted: #f3f4f6;
-    --muted-foreground: #6b7280;
+    --muted-foreground: #536078;
     --accent: #e8edf5;
-    --accent-foreground: #1a1a2e;
+    --accent-foreground: #101c35;
     --destructive: #ef4444;
     --border: #e5e7eb;
     --input: #e5e7eb;
-    --ring: #1a56db;
+    --ring: #1548d6;
   }
 
   * {
@@ -84,32 +56,38 @@
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
-    /* Die Kopfzeile steht fest ueber dem Inhalt. Ohne diesen Abstand landet
-       das Ziel jeder Sprungmarke darunter und der Anfang des Abschnitts ist
-       verdeckt -- betrifft die Fortschrittsleiste der Startseite ebenso wie
-       jeden Anker in Glossar und Blog. */
-    scroll-padding-top: 96px;
+    /* Sprungziele unterhalb der festen Navigation ausrichten. */
+    scroll-padding-top: calc(var(--site-header-height) + 14px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  @media (max-width: 760px) {
+    :root { --site-header-height: 68px; }
+  }
+
+  @media (max-height: 500px) and (orientation: landscape) {
+    :root { --site-header-height: 60px; }
+  }
+
+  main, footer {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    hyphenate-limit-chars: 10 4 4;
+  }
+
+  @media (max-width: 760px) {
+    main :is(h1, h2, h3, summary) { hyphens: auto; }
   }
 
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: var(--font-inter), system-ui, sans-serif;
+    font-family: var(--font-dm), system-ui, sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /*
-     * `clip` statt `hidden` — und das ist kein Geschmacksunterschied.
-     *
-     * `overflow-x: hidden` setzt den berechneten Wert von `overflow-y` auf
-     * `auto`. Damit wird der Seitenkörper selbst zum Scrollbehälter, und jedes
-     * `position: sticky` darin bezieht sich auf diesen Behälter statt auf das
-     * Fenster. Da der Körper nie selbst scrollt, klebt dann nichts mehr: Der
-     * Einstieg der Startseite scrollte einfach weg und hinterließ zwei
-     * Bildschirmhöhen Leere.
-     *
-     * `clip` schneidet genauso ab, erzeugt aber keinen Scrollbehälter.
-     */
+    /* Sticky-Elemente sollen am Fenster ausgerichtet bleiben. */
     overflow-x: clip;
     position: relative;
   }
@@ -147,7 +125,7 @@
   }
 
   .btn-primary {
-    background-color: #1a56db;
+    background-color: #1548d6;
     color: white;
     font-weight: 600;
     padding: 0.875rem 2rem;
@@ -197,24 +175,8 @@
   }
 }
 
-@utility animate-float-slow {
-  animation: float 6s ease-in-out infinite;
-}
-
-@utility animate-float-slower {
-  animation: float 8s ease-in-out infinite;
-}
-
-@utility animate-fade-in-up {
-  animation: fadeInUp 0.6s ease-out both;
-}
-
-@utility animate-marquee {
-  animation: marquee 35s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-ping, .animate-pulse {
     animation: none !important;
   }
 
@@ -225,19 +187,7 @@
   }
 }
 
-/*
- * Platz für die feste Buchungsleiste am unteren Rand.
- *
- * Die Klasse setzt die Startseite, solange ihre Leiste eingehängt ist. Ohne
- * den Abstand läge die Leiste über den letzten Zeilen der Fußzeile — und dort
- * stehen Impressum und Datenschutzerklärung, die nach § 5 DDG und Art. 12
- * DSGVO erreichbar bleiben müssen.
- */
-@media (max-width: 860px) {
-  body.has-mobile-cta {
-    padding-bottom: 72px;
-  }
-}
+body:has(dialog[open]) { overflow: hidden; }
 
 /* Scrollbar Styling */
 ::-webkit-scrollbar {
@@ -289,4 +239,28 @@
 
 @media (max-width: 768px) {
   .calendly-popup { border-radius: 0 !important; }
+}
+
+:where(button, summary, select) { cursor: pointer; }
+:where(button, a, summary, input, textarea, select):focus-visible {
+  outline: 3px solid #1548d6;
+  outline-offset: 4px;
+}
+.skip-content { position: fixed; top: 8px; left: 8px; background: white; padding: 12px; z-index: 80; transform: translateY(-160%); }
+.skip-content:focus { transform: none; }
+
+/* Nur die Schritte in der Zusammenarbeit und die vier Leistungen. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-scroll-step] {
+      animation: step-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@keyframes step-in {
+  from { opacity: .76; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }

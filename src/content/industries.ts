@@ -1,24 +1,4 @@
-/**
- * Branchenseiten unter `/branchen/[branche]`.
- *
- * Hintergrund (AP-8 des Auftrags "Sichtbarkeit", 10.09.2026): Gegen triveo
- * (seit 2002), DIMARCON (seit 1992) und PATT (seit 1994, ISO 9001) ist der
- * allgemeine Kaufbegriff "kaltakquise agentur" nicht zu gewinnen -- dreißig
- * Jahre Historie und dreistellige Referenzzahlen lassen sich nicht durch
- * bessere Texte aufholen. Googles KI-Übersicht zur Frage nach Anbietern für
- * IT- und Personaldienstleister zitiert dagegen Nischenanbieter. Genau dort
- * ist Platz.
- *
- * Deshalb zwei eigenständige Landingpages statt zweier Blogbeiträge: Eine
- * Landingpage darf verkaufen, ein Fachbeitrag muss erklären. Beide verweisen
- * aufeinander.
- *
- * Regel für neue Einträge: Kein Textbaustein darf wörtlich aus einer anderen
- * Branchen-, Stadt- oder Leistungsseite übernommen werden. Genau die
- * Dopplung hat den Blog in die Nichtindexierung geführt;
- * `scripts/check-content-duplication.mjs` prüft das bei jedem `pnpm verify`.
- */
-
+/** Inhalte der Fachseiten unter /branchen/[branche] und ihrer Verweise. */
 export interface IndustryPainPoint {
   title: string
   text: string
@@ -36,209 +16,201 @@ export interface IndustryFAQ {
 
 export interface IndustryPage {
   slug: string
-  /** Kurzform für Navigation, Listen und llms.txt. */
   shortTitle: string
-  /** H1 der Seite. */
   headline: string
-  /** Ein Satz, der die Seite beschreibt. Wird auch in llms.txt verwendet. */
   summary: string
   metaTitle: string
   metaDescription: string
-  /** Kleiner Text über der H1. */
   kicker: string
-  /** Einleitung unter der H1, zwei bis drei Sätze. */
   intro: string
-  /** Warum diese Branche ein besonderes Akquiseproblem hat. */
+  contextTitle: string
   painPoints: IndustryPainPoint[]
-  /** Wie die Zusammenarbeit konkret abläuft. */
+  approachTitle: string
   approach: IndustryStep[]
-  /** Was die Zielgruppe von einem Anrufer erwartet. */
+  qualificationTitle: string
   qualification: string[]
+  handover: string
   faqs: IndustryFAQ[]
-  /** Fachbeiträge, die diese Seite vertiefen. */
   relatedPosts: string[]
-  /** Stadt-Slugs für die regionale Verlinkung. */
   relatedCities: string[]
 }
 
 export const industryPages: IndustryPage[] = [
   {
     slug: 'personaldienstleister',
-    shortTitle: 'Vertrieb für Personaldienstleister',
-    headline: 'Vertriebsagentur für Personaldienstleister',
+    shortTitle: 'Arbeitgeberakquise für Personalvermittler',
+    headline: 'Arbeitgeberakquise für Personalvermittler',
     summary:
-      'B2B-Kaltakquise für Personaldienstleister, Personalvermittler und Zeitarbeitsunternehmen: Termine mit Entscheidern, die tatsächlich Personal suchen.',
-    metaTitle: 'Kundenakquise für Personaldienstleister',
+      'So kommen Sie mit Arbeitgebern ins Gespräch, die fest einstellen und für den gesamten Recruiting-Prozess mit Ihnen offen sind.',
+    metaTitle: 'Arbeitgeberakquise für Personalvermittler',
     metaDescription:
-      'Kaltakquise für Personaldienstleister und Zeitarbeit: Wir rufen Unternehmen mit echtem Personalbedarf an und vereinbaren Termine mit Entscheidern.',
-    kicker: 'Branchenlösung Personaldienstleistung',
+      'Nico klärt, welche Arbeitgeber fest einstellen und mit Ihnen über Kandidatenvorschläge und die Übernahme des gesamten Recruiting-Prozesses sprechen möchten.',
+    kicker: 'Vermittlung in Festanstellung',
     intro:
-      'Personaldienstleister verkaufen an dieselben Entscheider, die auch alle anderen anrufen. Wer hier Termine bekommen will, braucht keinen weiteren Anruf mit einem Bewerberprofil, sondern einen Anlass, der zeigt, dass im Zielunternehmen gerade etwas nicht besetzt wird.',
+      'Sie vermitteln Kandidaten in Festanstellung. Wir rufen in Ihrem Namen Arbeitgeber an, die in Ihrer Region passende Stellen zu besetzen haben. Nico klärt, ob die Entscheider offen für Ihre Kandidatenvorschläge sind und sich vorstellen können, Ihnen den gesamten Recruiting-Prozess zu übertragen.',
+    contextTitle: 'Wann sich ein Gespräch mit einem Arbeitgeber lohnt',
     painPoints: [
       {
-        title: 'Der Markt ruft dieselben Nummern an',
-        text: 'Ein Personalleiter im produzierenden Mittelstand bekommt Anrufe von Zeitarbeitsfirmen, Personalberatungen und Vermittlern in einer Frequenz, die kaum eine andere Rolle kennt. Ein Anruf, der mit dem eigenen Leistungsspektrum beginnt, ist innerhalb von zehn Sekunden einsortiert. Was durchkommt, ist ein Anruf, der mit einer konkreten Beobachtung über das angerufene Unternehmen beginnt.',
+        title: 'Die Stelle ist noch offen',
+        text: 'Eine Stellenanzeige kann noch online sein, obwohl der Arbeitgeber bereits einem Bewerber zugesagt hat. Am Telefon fragen wir nach, ob er für die Position noch Kandidaten sucht.',
       },
       {
-        title: 'Der Bedarf ist öffentlich sichtbar – und wird selten genutzt',
-        text: 'Kaum eine Branche hat ihre Kaufsignale so offen liegen: Eine Stellenanzeige, die seit zwölf Wochen läuft, ist ein unbesetzter Bedarf mit Datum. Trotzdem arbeiten viele Vertriebe mit gekauften Adresslisten statt mit dem, was das Zielunternehmen selbst veröffentlicht hat.',
+        title: 'Die Aufgaben passen zu Ihren Kandidaten',
+        text: 'Ein Arbeitgeber sucht einen Buchhalter für die laufende Rechnungsprüfung, ein anderer braucht jemanden für den Jahresabschluss. Wir richten die Suche danach aus, welche Aufgaben Ihre Kandidaten übernehmen können.',
       },
       {
-        title: 'Disponenten sollen verkaufen und besetzen zugleich',
-        text: 'In den meisten Häusern liegt die Neukundengewinnung bei denselben Personen, die Kandidaten betreuen und Einsätze koordinieren. Wenn die Besetzung drückt, fällt die Akquise aus – und zwar genau dann, wenn das Geschäft gut läuft. Drei Monate später fehlen die Neukunden.',
+        title: 'Der Arbeitsort liegt in Ihrer Region',
+        text: 'Ein Unternehmen mit Sitz in Köln kann für ein Werk in einer anderen Stadt suchen. Für die Auswahl zählt, an welchem Standort die neue Fachkraft arbeiten soll.',
       },
       {
-        title: 'Der Preis ist erklärungsbedürftig, das Gespräch kurz',
-        text: 'Überlassungssätze und Vermittlungsprovisionen lassen sich am Telefon nicht seriös verhandeln. Das Ziel des Erstkontakts ist deshalb nie der Abschluss, sondern ein Termin mit jemandem, der über Personalbudget entscheidet.',
+        title: 'Der Arbeitgeber möchte Unterstützung',
+        text: 'Wir fragen den Entscheider, ob er passende Kandidaten kennenlernen möchte und welche Aufgaben Sie von der Suche bis zur Einstellung übernehmen können.',
       },
     ],
+    approachTitle: 'So übernehmen wir die telefonische Akquise für Sie',
     approach: [
       {
-        title: 'Zielunternehmen nach echtem Bedarf auswählen',
-        text: 'Wir bauen die Liste aus veröffentlichten Stellenanzeigen, Wachstumssignalen und Standortereignissen auf – nicht aus einem gekauften Adressbestand. Der Bezug zum Angebot des Auftraggebers ist zugleich die Grundlage der mutmaßlichen Einwilligung nach § 7 UWG.',
+        title: 'Berufe und Einzugsgebiet festlegen',
+        text: 'Sie nennen uns die Positionen, die Sie besetzen können, und die Orte, an denen Sie Arbeitgeber gewinnen möchten. Gemeinsam legen wir fest, welche Bestandskunden wir aus der Ansprache ausnehmen.',
       },
       {
-        title: 'Die richtige Rolle ansprechen',
-        text: 'Je nach Unternehmensgröße ist das die Personalleitung, die Geschäftsführung oder der Fachbereich, in dem die Stelle offen ist. In Unternehmen mit 20 bis 200 Mitarbeitern entscheidet häufig die Geschäftsführung selbst – dort anzusetzen verkürzt den Weg erheblich.',
+        title: 'Arbeitgeber recherchieren',
+        text: 'Auf den Karriereseiten der Unternehmen prüfen wir, an welchen Standorten es offene Stellen für Ihre Berufsgruppen gibt. Dabei achten wir auf die Aufgaben und die geplante Festanstellung.',
       },
       {
-        title: 'Auf Besetzbarkeit qualifizieren, nicht auf Freundlichkeit',
-        text: 'Vor dem Termin klären wir, welche Positionen offen sind, seit wann, ob bereits mit Dienstleistern gearbeitet wird und wer über die Beauftragung entscheidet. Ein Termin ohne diese vier Antworten kostet Sie eine Stunde und bringt keinen Auftrag.',
+        title: 'Zuständigkeit und Bedarf klären',
+        text: 'Wir finden heraus, wer über die Zusammenarbeit mit einer Personalvermittlung entscheidet. Mit dieser Person besprechen wir die offene Stelle und die Möglichkeit, Kandidaten vorzuschlagen.',
       },
       {
-        title: 'Termin übergeben, Wiedervorlage pflegen',
-        text: 'Sie bekommen den Termin mit vollständiger Gesprächsnotiz in den Kalender. Unternehmen, die aktuell gebunden sind, landen mit Datum und Anlass auf Wiedervorlage – im Personalgeschäft entsteht ein erheblicher Teil der Abschlüsse aus genau diesen Kontakten.',
+        title: 'Gespräch vereinbaren',
+        text: 'Ist der Entscheider an Ihren Vorschlägen interessiert, vereinbaren wir einen Termin mit Ihnen. Sie erfahren vorab, mit wem Sie über welche Position an welchem Standort sprechen.',
       },
     ],
+    qualificationTitle: 'Diese Fragen stellen wir vor der Terminvereinbarung',
     qualification: [
-      'Welche Positionen sind offen, und seit wann?',
-      'Wird bereits mit Personaldienstleistern gearbeitet – und mit wie vielen?',
-      'Gibt es einen Rahmenvertrag, und wann läuft er aus?',
-      'Wer entscheidet über die Beauftragung: Personalabteilung, Fachbereich oder Geschäftsführung?',
-      'Steht die Besetzung unter Zeitdruck, oder ist sie ein Dauerthema?',
+      'Welche Stelle möchten Sie aktuell in Festanstellung besetzen?',
+      'Wo wird der neue Mitarbeiter arbeiten?',
+      'Welche Erfahrung muss der Kandidat für die Aufgabe mitbringen?',
+      'Wer entscheidet bei Ihnen über die Zusammenarbeit mit einer Personalvermittlung?',
+      'Würden Sie für die offene Stelle Vorschläge einer Personalvermittlung prüfen?',
     ],
+    handover:
+      'Im Termin besprechen Sie mit dem Arbeitgeber das Suchprofil, Ihre Konditionen und das weitere Vorgehen. Ob daraus ein Vermittlungsauftrag wird, entscheidet der Arbeitgeber.',
     faqs: [
       {
-        question: 'Für welche Personaldienstleister arbeiten Sie?',
+        question: 'Passt die Zusammenarbeit, wenn wir nur teilweise in Festanstellung vermitteln?',
         answer:
-          'Für Personalvermittler, Zeitarbeitsunternehmen und spezialisierte Personalberatungen mit fünf bis fünfzig Mitarbeitern, die Kundenunternehmen im deutschen Mittelstand gewinnen wollen. Nicht geeignet ist die Zusammenarbeit, wenn keine Kapazität besteht, die gelieferten Termine innerhalb weniger Tage wahrzunehmen.',
+          'Ja. Auch wenn Sie als Personaldienstleister mehrere Geschäftsbereiche haben, können Sie uns gezielt für Ihre Festvermittlung einsetzen. Wir sprechen Arbeitgeber ausschließlich auf Stellen an, für die sie selbst Mitarbeiter einstellen möchten.',
       },
       {
-        question: 'Sprechen Sie Kandidaten oder Kundenunternehmen an?',
+        question: 'Übernehmen Sie auch Akquise für Zeitarbeit oder freie Projekte?',
         answer:
-          'Ausschließlich Kundenunternehmen. Die Ansprache von Kandidaten ist Ihr Geschäft und unterliegt anderen Regeln – wir übernehmen die Seite, auf der Ihre Umsätze entstehen: Unternehmen mit unbesetztem Personalbedarf.',
+          'Nein. Arbeitnehmerüberlassung und die Vermittlung von Freelancern sind von unserer Arbeitgeberakquise ausgeschlossen.',
       },
       {
-        question: 'Woher kommen die Zielunternehmen?',
+        question: 'Für welche Berufe können wir neue Kunden gewinnen?',
         answer:
-          'Aus öffentlich zugänglichen Quellen mit erkennbarem Anlass: laufende Stellenausschreibungen, Wachstums- und Standortmeldungen, Handelsregisterbekanntmachungen. Der Bezug zum Angebot ist zugleich die Grundlage dafür, dass der Anruf nach § 7 Abs. 2 Nr. 1 UWG zulässig ist.',
+          'Sie bestimmen den Schwerpunkt. Das können zum Beispiel Pflegefachkräfte, Softwareentwickler, Controller oder Industriemechaniker sein. Gemeinsam legen wir fest, welche Qualifikationen und Standorte für Ihre Vermittlung infrage kommen.',
       },
       {
-        question: 'Rufen Sie in unserem Namen an oder im eigenen?',
+        question: 'Wer sucht und betreut die Kandidaten?',
         answer:
-          'Wir rufen in Ihrem Namen an. Im Personalgeschäft ist das sinnvoll, weil der Angerufene bei einer Recherche Ihr Unternehmen finden soll. Der Auftragsverarbeitungsvertrag nach Art. 28 DSGVO liegt vor dem ersten Anruf vor.',
+          'Ihre Personalvermittlung übernimmt die Kandidatensuche, Auswahl und Vorstellung beim Arbeitgeber. Unsere Aufgabe ist es, für Sie das erste Gespräch mit dem Entscheider auf Arbeitgeberseite zu vereinbaren.',
       },
       {
-        question: 'Was kostet das?',
+        question: 'Was passiert, wenn der Arbeitgeber nur allgemeine Informationen anfordert?',
         answer:
-          'Wir arbeiten mit einem abgegrenzten Pilotprojekt zum Einstieg – einem festen Kontingent qualifizierter Termine über einen Monat – und danach mit einem monatlich vereinbarten Umfang. Die Modellübersicht steht auf der Leistungsseite; welches passt, entscheidet sich an der Größe Ihrer Zielgruppe und daran, wie viele Termine Sie pro Woche wahrnehmen können.',
+          'Eine Bitte um Unterlagen reicht für einen Termin nicht aus. Wir klären, ob der Arbeitgeber gerade eine passende Stelle besetzen möchte und bereit ist, dazu mit Ihnen über konkrete Vorschläge zu sprechen.',
       },
     ],
-    relatedPosts: [
-      'vertriebsteam-aufbauen-recruiting',
-      'b2b-kaltakquise-leitfaden',
-      'vertrieb-auslagern-kosten-vorteile',
-    ],
+    relatedPosts: ['arbeitgeber-gewinnen-personalvermittlung'],
     relatedCities: ['koeln', 'duesseldorf', 'frankfurt'],
   },
   {
     slug: 'it-systemhaeuser',
-    shortTitle: 'Leadgenerierung für IT-Systemhäuser',
-    headline: 'Leadgenerierung für IT-Systemhäuser und Managed Service Provider',
+    shortTitle: 'IT-Festvermittlung bei Systemhäusern',
+    headline: 'IT-Systemhäuser als Arbeitgeber für Ihre Kandidaten',
     summary:
-      'B2B-Akquise für Systemhäuser, MSP und IT-Dienstleister: Entscheidertermine bei Unternehmen, deren Betreuungsvertrag ausläuft oder deren IT dem Wachstum nicht mehr folgt.',
-    metaTitle: 'Leadgenerierung für IT-Systemhäuser',
+      'Welche Systemhäuser passen zu Ihren Kandidaten? Das hängt unter anderem davon ab, ob sie Anwender unterstützen, Netzwerke betreuen oder Kunden vor Ort besuchen.',
+    metaTitle: 'IT-Festvermittlung bei Systemhäusern',
     metaDescription:
-      'Kaltakquise für IT-Systemhäuser und MSP: Wir sprechen Geschäftsführer an, deren Betreuungsvertrag ausläuft – und vereinbaren qualifizierte Termine.',
-    kicker: 'Branchenlösung IT und Managed Services',
+      'Sie vermitteln IT-Fachkräfte in Festanstellung? So finden wir Systemhäuser, die aktuell einstellen und Vorschläge Ihrer Personalvermittlung prüfen würden.',
+    kicker: 'Fachbereich IT',
     intro:
-      'IT-Betreuung wird selten aus Unzufriedenheit gewechselt und fast immer aus einem Anlass. Wer diesen Anlass kennt, bevor er anruft, führt ein Fachgespräch. Wer ihn nicht kennt, führt das Standardgespräch, das jeder Geschäftsführer eines Systemhauskunden schon dreimal geführt hat.',
+      'Sie vermitteln IT-Fachkräfte in Festanstellung und möchten Systemhäuser als Kunden gewinnen? Wir klären, welche Stellen der Arbeitgeber aktuell besetzen will. Ist der Entscheider offen für Ihre Kandidatenvorschläge und den gesamten Recruiting-Prozess mit Ihnen, vereinbaren wir einen Termin.',
+    contextTitle: 'Was hinter einer Stelle in der Systemadministration stecken kann',
     painPoints: [
       {
-        title: 'Der beste Verkäufer ist der Geschäftsführer – und der ist im Projekt',
-        text: 'In Systemhäusern mit fünf bis fünfzig Mitarbeitern kommt die Geschäftsführung fast immer aus der Technik und verkauft am glaubwürdigsten. Genau diese Person ist aber im Tagesgeschäft gebunden. Eine eigene Vertriebsleitung entsteht erfahrungsgemäß erst ab etwa dreißig Mitarbeitern.',
+        title: 'Support für mehrere Kunden',
+        text: 'Gehen Anfragen zu Benutzerkonten und Endgeräten ein, ist der direkte Kontakt mit den Anwendern ein wichtiger Teil der Arbeit. Hier kann Erfahrung im telefonischen Support für die Auswahl ausschlaggebend sein.',
       },
       {
-        title: 'Techniker akquirieren nicht, Vertriebler verstehen das Produkt nicht',
-        text: 'Das strukturelle Dilemma der Branche: Wer die Lösung erklären kann, telefoniert ungern kalt. Wer gern kalt telefoniert, scheitert an der ersten technischen Rückfrage. Die praktikable Auflösung ist die Trennung nach Prozessschritt – Erstkontakt und Qualifizierung außerhalb, Fachgespräch bei Ihnen.',
+        title: 'Betrieb der Infrastruktur',
+        text: 'Wer Server betreut und Zugriffsrechte verwaltet, braucht andere Kenntnisse als ein Mitarbeiter im Anwendersupport. Für Ihre Vorauswahl ist wichtig, welche Systeme der neue Mitarbeiter selbst betreuen soll.',
       },
       {
-        title: 'Das Zeitfenster ist schmal und terminiert',
-        text: 'Rahmen- und Wartungsverträge laufen typischerweise 24 bis 36 Monate. Das Gesprächsfenster liegt drei bis sechs Monate vor Ablauf. Davor ist es zu früh, danach ist verlängert. Ohne systematische Wiedervorlage geht dieses Fenster jedes Mal verloren.',
+        title: 'Einsätze beim Kunden vor Ort',
+        text: 'Ein Systemhaus kann in Hamburg sitzen und Kunden im gesamten Umland betreuen. Für Kandidaten mit einem begrenzten Fahrgebiet kommt es darauf an, wo und wie oft sie vor Ort sein müssen.',
       },
       {
-        title: 'Empfehlungen tragen – bis sie es nicht mehr tun',
-        text: 'Fast jedes Systemhaus ist über Empfehlung gewachsen, und das funktioniert zuverlässig, solange das Netzwerk trägt. Es ist nur endlich. Wer erst mit aktiver Akquise beginnt, wenn die Empfehlungen ausbleiben, verliert die Monate, die der Aufbau braucht.',
+        title: 'Verantwortung für den Bereitschaftsdienst',
+        text: 'Bei einer Stelle im IT-Betrieb kann Rufbereitschaft dazugehören. Wenn Ihre Kandidaten nur zu festen Zeiten arbeiten können, ist das eine wichtige Frage für den ersten Kontakt.',
       },
     ],
+    approachTitle: 'Ein Beispiel für die Suche nach passenden Systemhäusern',
     approach: [
       {
-        title: 'Segment schärfen statt Branche nennen',
-        text: 'Nicht "IT-Unternehmen", sondern beispielsweise Betriebe mit 20 bis 100 Arbeitsplätzen im Umkreis von 150 Kilometern, in denen ein Systemwechsel oder Wachstum erkennbar ist. Je enger das Segment, desto konkreter der erste Satz.',
+        title: 'Das Profil eingrenzen',
+        text: 'Angenommen, Sie vermitteln Netzwerkadministratoren im Raum Hamburg. Ihre Kandidaten betreuen Firewalls und Standortverbindungen und können Kunden in der Umgebung besuchen.',
       },
       {
-        title: 'Anlass recherchieren, bevor gewählt wird',
-        text: 'Wir arbeiten mit drei belastbaren Auslösern: auslaufende Betreuungsverträge, Wachstums- und Standortereignisse sowie regulatorische Anforderungen an Nachweispflichten. Stellenanzeigen für Systemadministration sind dabei die aussagekräftigste öffentliche Quelle.',
+        title: 'Die Aufgaben vergleichen',
+        text: 'Wir suchen nach Systemhäusern mit offenen Feststellen im Netzwerkbetrieb. Beschreibt die Anzeige vor allem die Einrichtung von Arbeitsplätzen, prüfen wir, welchen Anteil Netzwerktechnik tatsächlich hat.',
       },
       {
-        title: 'Geschäftsführung ansprechen, nicht die IT-Abteilung',
-        text: 'Bei Ihren Zielkunden entscheidet über einen Betreuungswechsel fast immer die Geschäftsführung – die interne IT ist häufig sogar strukturell dagegen. Ein freundliches Gespräch im Fachbereich ist deshalb kein Vorgang.',
+        title: 'Das Einsatzgebiet erfragen',
+        text: 'Wir fragen das Systemhaus, welche Kundenstandorte der neue Mitarbeiter regelmäßig anfährt und welche Aufgaben er aus dem Büro oder von zu Hause erledigen kann.',
       },
       {
-        title: 'Auf das Vertragsende qualifizieren',
-        text: 'Interesse ohne bekanntes Vertragsende ist im MSP-Geschäft wertlos. Wir klären, wer betreut, seit wann, bis wann und was heute fehlt – und legen alles, was gebunden ist, mit Datum auf Wiedervorlage.',
+        title: 'Die Zusammenarbeit ansprechen',
+        text: 'Mit dem zuständigen Entscheider klären wir, ob das Systemhaus für diese Netzwerkstelle Vorschläge Ihrer Personalvermittlung in Betracht zieht. Bei Interesse vereinbaren wir das Gespräch mit Ihnen.',
       },
     ],
+    qualificationTitle: 'Fragen für das erste Telefonat mit einem Systemhaus',
     qualification: [
-      'Wer betreut die IT heute – intern, extern oder gemischt?',
-      'Wann läuft der bestehende Betreuungs- oder Rahmenvertrag aus?',
-      'Was funktioniert heute nicht: Reaktionszeit, Erreichbarkeit, Projektfähigkeit, Sicherheit?',
-      'Steht ein Wachstums-, Standort- oder Migrationsereignis an?',
-      'Wer entscheidet über einen Wechsel, und wer redet mit?',
+      'Suchen Sie aktuell einen festen Mitarbeiter für Ihr Netzwerkteam?',
+      'Welche Aufgaben übernimmt er im laufenden Betrieb?',
+      'Mit welchen Systemen sollte er schon gearbeitet haben?',
+      'Wo liegen die Kundenstandorte, die er regelmäßig besucht?',
+      'Wer entscheidet bei Ihnen über den Einsatz einer IT-Personalvermittlung?',
+      'Würden Sie für die Netzwerkstelle auch Vorschläge eines Vermittlers prüfen?',
     ],
+    handover:
+      'Im anschließenden Termin können Sie mit dem Entscheider die technischen Anforderungen vertiefen und klären, wie Sie Kandidaten vorstellen dürfen. Der Termin allein ist noch kein Auftrag.',
     faqs: [
       {
-        question: 'Verstehen Ihre Mitarbeiter das technische Thema?',
+        question: 'Kommen auch interne IT-Abteilungen als Arbeitgeber infrage?',
         answer:
-          'So weit, wie es der Erstkontakt verlangt: Wir müssen den Anlass erkennen, die richtigen Fragen stellen und ein Vertragsende sauber erfassen. Die Lösung erklären Sie im Fachgespräch. Wir geben ausdrücklich keine technische Beratung am Telefon – ein falsch verwendeter Fachbegriff kostet in dieser Zielgruppe das gesamte Gespräch.',
+          'Ja. Wenn Ihre Kandidaten zum Beispiel die IT eines einzelnen Unternehmens betreuen möchten, beziehen wir nach Absprache Arbeitgeber mit eigener IT-Abteilung in die Suche ein.',
       },
       {
-        question: 'Wie finden Sie heraus, wann ein Vertrag ausläuft?',
+        question: 'Wie gehen Sie mit Stellen um, bei denen der Arbeitsort offen ist?',
         answer:
-          'Durch Fragen. Diese Information steht in keiner Datenbank, sie entsteht im Gespräch – und sie ist der eigentliche Ertrag der ersten Kampagnenmonate. Auch ein Kontakt, der aktuell gebunden ist, wird damit zu einem terminierten Vorgang statt zu einer Absage.',
+          'Wir fragen nach, ob der Arbeitgeber eine Tätigkeit von zu Hause aus ermöglicht und für welche Aufgaben Präsenz nötig ist. So lässt sich auch bei mehreren Niederlassungen das Einsatzgebiet einschätzen.',
       },
       {
-        question: 'Arbeiten Sie auch für SaaS-Anbieter und Softwarehäuser?',
+        question: 'Was gilt bei einer befristeten IT-Migration?',
         answer:
-          'Ja, mit anderer Kadenz. SaaS hat kürzere Entscheidungswege, niedrigere Einstiegspreise und braucht deutlich mehr Gespräche pro Abschluss. Die Recherche verschiebt sich dabei von der Einzelfirma auf das Segment, weil sich der Aufwand pro Kontakt sonst nicht rechnet.',
+          'Entscheidend ist, ob das Systemhaus selbst einen Mitarbeiter einstellen möchte. Sucht es lediglich einen Freelancer für die Migration, fällt die Anfrage aus der Akquise für Ihre Festvermittlung heraus.',
       },
       {
-        question: 'Sprechen Sie unsere Wettbewerber an?',
+        question: 'Wer prüft die technischen Kenntnisse der Kandidaten?',
         answer:
-          'Das vereinbaren wir im Einzelfall. Eine pauschale Sperre für die Dauer der Zusammenarbeit sagen wir nicht zu; welche Zielgruppen und Wettbewerber Sie ausschließen möchten, besprechen wir im Erstgespräch.',
-      },
-      {
-        question: 'Wie lange dauert es bis zu den ersten Terminen?',
-        answer:
-          'Die ersten Anrufe beginnen üblicherweise innerhalb von 10–14 Tagen nach Erstgespräch und Kick-off; erste Terminvereinbarungen innerhalb von 14 Tagen sind realistisch, aber nicht garantiert. Die ersten Wochen dienen der Kalibrierung von Liste, Einstieg und Einwandbehandlung, wer nach vier Wochen abbricht, hat ausschließlich die Lernphase bezahlt.',
+          'Sie beurteilen, wer die geforderte Erfahrung mitbringt. Im Termin können Sie mit der IT-Leitung oder dem zuständigen Personalentscheider abstimmen, welche Nachweise das Systemhaus erwartet.',
       },
     ],
-    relatedPosts: [
-      'leadgenerierung-it-dienstleister',
-      'bant-methode-erklaert',
-      'vertriebsagentur-finden-checkliste',
-    ],
-    relatedCities: ['koeln', 'muenchen', 'hamburg'],
+    relatedPosts: ['arbeitgeber-gewinnen-personalvermittlung'],
+    relatedCities: ['hamburg', 'muenchen', 'koeln'],
   },
 ]
 

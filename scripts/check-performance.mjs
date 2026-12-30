@@ -6,7 +6,7 @@
  * genau die Fehler ab, die man selbst verursacht: ein zu grosses Bild, ein
  * blockierendes Skript, ein Layout, das nachspringt.
  *
- * Gemessen wird je Adresse im gedrosselten Mobilprofil:
+ * Gemessen wird je Adresse im lokalen Mobilprofil:
  *
  * - **TTFB** -- Antwortzeit des Servers.
  * - **LCP** (Largest Contentful Paint) -- wann der groesste sichtbare Inhalt
@@ -32,6 +32,8 @@ const basis = (process.argv[2] || 'http://localhost:3000').replace(/\/$/, '')
 /** Ein Vertreter je Seitentyp -- mehr misst nur laenger, nicht besser. */
 const ADRESSEN = [
   { pfad: '/', name: 'Startseite' },
+  { pfad: '/terminvereinbarung', name: 'Terminvereinbarung' },
+  { pfad: '/terminrechner', name: 'Terminrechner' },
   { pfad: '/leistungen', name: 'Leistungen' },
   { pfad: '/kaltakquise', name: 'Kaltakquise' },
   { pfad: '/kaltakquise/koeln', name: 'Stadtseite (Kaltakquise)' },

@@ -1,7 +1,4 @@
-'use client'
-
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
-import { useReveal } from '@/components/seite/useReveal'
 import styles from './wissen.module.css'
 
 /**
@@ -26,46 +23,30 @@ export default function WissenIntro({
   beitraege: number
   begriffe: number
 }) {
-  const { ref, isIn } = useReveal<HTMLElement>()
-
   return (
-    <section id="einstieg" ref={ref} className={styles.intro} aria-labelledby="intro-title">
+    <section id="einstieg" className={styles.intro} aria-labelledby="intro-title">
       <Breadcrumbs items={[{ label: 'Wissen' }]} />
 
       <div className={styles.sectionHead}>
         <div className={styles.sectionHeadCopy}>
-          <div
-            className={`${styles.eyebrow} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-          >
+          <div className={styles.eyebrow}>
             Beiträge, Videos, Begriffe
           </div>
 
           <h1
             id="intro-title"
-            className={`${styles.introTitle} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-            data-fade-in=""
-            style={{ '--rd': '0.08s' } as React.CSSProperties}
+            className={styles.introTitle}
           >
-            Was wir über Kaltakquise wissen, steht hier – nicht hinter einem Formular.
+            Wie Sie als Personalvermittler Arbeitgeber gewinnen.
           </h1>
         </div>
 
-        <p
-          className={`${styles.lead} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-          data-fade-in=""
-          style={{ '--rd': '0.16s' } as React.CSSProperties}
-        >
-          Alles zu B2B-Vertrieb, Telefonakquise und Leadgenerierung an einer Stelle. Ohne
-          Registrierung, ohne Newsletter-Zwang, ohne Download.
+        <p className={styles.lead}>
+          Wie erreichen Sie den richtigen Entscheider? Was fragen Sie bei einer offenen Stelle? Und wann lohnt sich ein Termin? Hier finden Sie Gesprächsbeispiele und Antworten aus der Telefonakquise.
         </p>
       </div>
 
-      <div
-        className={`${styles.introMeta} ${styles.reveal} ${isIn ? styles.revealIn : ''}`}
-        data-fade-in=""
-        style={{ '--rd': '0.24s' } as React.CSSProperties}
-      >
+      <div className={styles.introMeta}>
         <span>{beitraege} Beiträge</span>
         <span className={styles.dot} aria-hidden="true" />
         <span>{begriffe} Begriffe</span>
