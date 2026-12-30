@@ -33,7 +33,7 @@ export const cityAcquisition: Record<string, CityAcquisition> = {
     marktText:
       'Köln ist der Sitz von Carpantier Consulting. Medien, Versicherungswirtschaft und ein breiter inhabergeführter Mittelstand liegen hier nah beieinander.',
     zielgruppenText:
-      'Für das Angebot kommen im Kölner Raum vor allem Dienstleister mit fünf bis fünfzig Mitarbeitern in Frage – Agenturen, IT-Häuser, Personalvermittler und Beratungen. Bei der Telefonakquise in Köln macht es etwa für einen IT-Anbieter einen Unterschied, ob eine Medienagentur ihre Schnittplätze selbst betreut oder die Technik beim Produktionspartner liegt. Eine erste Frage dazu wäre „Wer sorgt bei Ihnen dafür, dass der Schnitt nach einem Serverausfall weiterläuft?“',
+      'Für das Angebot kommen im Kölner Raum vor allem Dienstleister mit fünf bis fünfzig Mitarbeitern in Frage – Agenturen, IT-Häuser, Personalvermittler und Beratungen. In dieser Größenordnung ist die Geschäftsführung häufig zugleich Entscheider und Fachbereich.',
     leitbranchen: ['Medien und Agenturen', 'Versicherungswirtschaft', 'IT-Dienstleistung', 'Handel und Logistik'],
   },
   duesseldorf: {

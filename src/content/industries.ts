@@ -81,7 +81,7 @@ export const industryPages: IndustryPage[] = [
       },
       {
         title: 'Der Bedarf ist öffentlich sichtbar – und wird selten genutzt',
-        text: 'Kaum eine Branche hat ihre Kaufsignale so offen liegen: Eine seit zwölf Wochen sichtbare Stellenanzeige kann auf eine schwer besetzbare Stelle hindeuten. Sie kann auch eine Daueranzeige sein. Trotzdem arbeiten viele Vertriebe mit gekauften Adresslisten statt mit dem, was das Zielunternehmen selbst veröffentlicht hat.',
+        text: 'Kaum eine Branche hat ihre Kaufsignale so offen liegen: Eine Stellenanzeige, die seit zwölf Wochen läuft, ist ein unbesetzter Bedarf mit Datum. Trotzdem arbeiten viele Vertriebe mit gekauften Adresslisten statt mit dem, was das Zielunternehmen selbst veröffentlicht hat.',
       },
       {
         title: 'Disponenten sollen verkaufen und besetzen zugleich',
@@ -118,10 +118,6 @@ export const industryPages: IndustryPage[] = [
       'Steht die Besetzung unter Zeitdruck, oder ist sie ein Dauerthema?',
     ],
     faqs: [
-      {
-        question: 'Wann lohnt sich ein Termin mit einem Einsatzbetrieb?',
-        answer: 'Ein Lager sucht Staplerfahrer für die Nachtschicht. Klären Sie zuerst, ab wann wie viele Personen an welchem Standort fehlen und ob der Betrieb externe Kräfte einsetzen will. Fragt der Einkauf nur bei bestehenden Rahmenvertragspartnern an, ist die nächste Lieferantenrunde wichtiger als ein sofortiger Termin mit der Schichtleitung.',
-      },
       {
         question: 'Für welche Personaldienstleister arbeiten Sie?',
         answer:
