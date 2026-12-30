@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import AiGeneratedBadge from '@/components/ui/AiGeneratedBadge'
 import { AI_GENERATED_MEDIA_ATTRS } from '@/components/ui/ai-media'
-import type { City } from '@/content/cities'
+import { STANDARD_SUCHBEGRIFF, type City } from '@/content/cities'
 import { useCalendly } from '@/components/calendly/CalendlyProvider'
 import styles from './stadt.module.css'
 
@@ -13,6 +13,7 @@ import nicoSalesCall from '@/../public/images/nico-sales-call.jpg'
 
 export default function StadtIntro({ city, preview }: { city: City; preview: `data:image/${string}` }) {
   const { openCalendly, onHover } = useCalendly()
+  const suchbegriff = city.suchbegriff ?? STANDARD_SUCHBEGRIFF
 
   return (
     <section id="einstieg" className={styles.intro} aria-labelledby="intro-title">
@@ -30,7 +31,7 @@ export default function StadtIntro({ city, preview }: { city: City; preview: `da
             id="intro-title"
             className={styles.introTitle}
           >
-            Arbeitgeberakquise in {city.name} für Personalvermittler.
+            {suchbegriff.h1} in {city.name} für Personalvermittler.
           </h1>
 
           <p className={styles.introText}>

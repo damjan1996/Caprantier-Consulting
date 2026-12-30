@@ -1,6 +1,6 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getCityBySlug, getAllCitySlugs } from '@/content/cities'
+import { getCityBySlug, getAllCitySlugs, STANDARD_SUCHBEGRIFF } from '@/content/cities'
 import { businessInfo } from '@/content/local-seo'
 import { OG_GRUNDWERTE } from '@/lib/open-graph'
 
@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     notFound()
   }
 
-  // Der kurze Markenname hält auch den längsten Städtetitel unter 65 Zeichen.
-  const title = `Vertriebsagentur ${city.name} für Personalvermittler | Carpantier`
+  const suchbegriff = city.suchbegriff ?? STANDARD_SUCHBEGRIFF
+  const title = `${suchbegriff.titel} ${city.name} für Personalvermittler | Carpantier`
   const description = `Wir vereinbaren für Personalvermittler Termine mit Entscheidern in ${city.name}, die fest einstellen und offen für den gesamten Recruiting-Prozess mit Ihnen sind.`
   const url = `${businessInfo.website}/leistungen/${city.slug}`
 

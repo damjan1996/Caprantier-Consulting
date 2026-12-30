@@ -49,17 +49,13 @@ export interface City {
   businessContext: string
   // Nearby cities for internal linking
   nearbyAreas: string[]
-  /**
-   * Führender Begriff in Titel und H1 von `/leistungen/[stadt]`, wenn die
-   * Search Console für diese Stadt einen anderen Suchbegriff zeigt als
-   * „Vertrieb auslagern“. „Vertriebsagentur <Stadt>“ bleibt vorn im Titel.
-   */
+  /** Optionaler Einstieg in Titel und H1 der regionalen Leistungsseite. */
   suchbegriff?: { titel: string; h1: string }
   lokal?: CityLokal
 }
 
 /** Vorgabe für Titel und H1, wenn eine Stadt keinen eigenen `suchbegriff` hat. */
-export const STANDARD_SUCHBEGRIFF = { titel: 'Vertrieb auslagern', h1: 'Vertrieb auslagern' }
+export const STANDARD_SUCHBEGRIFF = { titel: 'Vertriebsagentur', h1: 'Arbeitgeberakquise' }
 
 export const cities: City[] = [
   {
@@ -170,8 +166,6 @@ export const cities: City[] = [
     regionalText: 'Für die Hamburger Logistik macht es einen Unterschied, ob ein Disponent Seefracht oder den Straßentransport betreut. Wir grenzen anhand Ihrer Kandidaten ein, welche Betriebe Sie kennenlernen möchten.',
     businessContext: 'in der Hansestadt und Norddeutschland',
     nearbyAreas: ['Bremen', 'Hannover', 'Kiel'],
-    // „Akquise“ stand bis zum 01.10.2026 weder im Titel noch in der H1.
-    suchbegriff: { titel: 'Akquise & B2B-Vertrieb', h1: 'Akquise auslagern' },
     // TODO(Nico): Ortswissen für `lokal` (siehe `CityLokal`) – Stadt mit Impressionen,
     // deshalb zuerst: „akquise agentur hamburg“ Ø Position 13,1 (35 Impressionen),
     // „vertriebsagentur hamburg“ 7,0 (Search Console 01.09.–28.09.2026).
@@ -237,9 +231,21 @@ export const cities: City[] = [
     regionalText: 'In Nürnberg unterscheiden wir bei einer Servicestelle zwischen Einsätzen im Werk und Reisetätigkeit zu Kunden in ganz Franken. Das Einsatzgebiet gehört bei uns zur Terminnotiz.',
     businessContext: 'in Franken und der Metropolregion Nürnberg',
     nearbyAreas: ['München', 'Würzburg', 'Erlangen'],
-    // TODO(Nico): Ortswissen für `lokal` (siehe `CityLokal`) – Stadt mit Impressionen,
-    // deshalb zuerst: „vertriebsoutsourcing nürnberg“ Ø Position 5,4 (27 Impressionen, Search Console
-    // 01.09.–28.09.2026).
+    // „vertriebsoutsourcing nürnberg“ Ø Position 5,4 bei 27 Impressionen (Search Console 01.–28.09.2026).
+    suchbegriff: { titel: 'Vertriebsoutsourcing', h1: 'Vertriebsoutsourcing' },
+    lokal: {
+      neukundengewinnung: {
+        titel: 'Nach der Messe in Nürnberg – wer übernimmt den Rückruf?',
+        absaetze: [
+          'Ein Beispiel aus dem Maschinenbau. Auf einer Nürnberger Messe bittet ein Betrieb aus Fürth Ihre Personalvermittlung um einen Rückruf. Er sucht einen Servicetechniker in Festanstellung. Hat sich der technische Leiter schon für einen Ihrer Kandidaten interessiert, führt Ihr Personalberater das Gespräch direkt weiter.',
+          'Ist bisher nur der Personalbedarf bekannt, kann Nico den vereinbarten Rückruf übernehmen. Er klärt, ob der Techniker im Werk oder bei Kunden in Franken arbeitet, wer die Stelle freigibt und welche Aufgaben Sie im Recruiting übernehmen sollen. So können Sie den Termin mit dem Entscheider vorbereiten.',
+        ],
+      },
+      fragen: [{
+        question: 'Wann hilft nach einer Nürnberger Messe Vertriebsberatung, wann Outsourcing?',
+        answer: 'Wenn unklar ist, welche Messekontakte Ihr Team weiterverfolgt oder wer den Rückruf übernimmt, hilft Vertriebsberatung bei der Aufteilung. Stehen die Zuständigkeiten fest und fehlt Ihnen die Zeit für vereinbarte Rückrufe, können Sie diese auslagern. Gespräche über konkrete Kandidaten und Ihr Honorar führen Sie selbst.',
+      }],
+    },
   },
   {
     slug: 'bremen',

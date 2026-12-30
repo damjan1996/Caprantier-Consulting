@@ -52,7 +52,7 @@ export const industryPages: IndustryPage[] = [
     painPoints: [
       {
         title: 'Die Stelle ist noch offen',
-        text: 'Eine Stellenanzeige kann noch online sein, obwohl der Arbeitgeber bereits einem Bewerber zugesagt hat. Am Telefon fragen wir nach, ob er für die Position noch Kandidaten sucht.',
+        text: 'Eine seit zwölf Wochen sichtbare Stellenanzeige kann auf eine schwer zu besetzende Stelle hindeuten. Sie kann auch eine Daueranzeige sein. Nico klärt, ob der Arbeitgeber gerade jemanden fest einstellen möchte und bis wann die Stelle besetzt sein soll.',
       },
       {
         title: 'Die Aufgaben passen zu Ihren Kandidaten',
@@ -83,7 +83,7 @@ export const industryPages: IndustryPage[] = [
       },
       {
         title: 'Gespräch vereinbaren',
-        text: 'Ist der Entscheider an Ihren Vorschlägen interessiert, vereinbaren wir einen Termin mit Ihnen. Sie erfahren vorab, mit wem Sie über welche Position an welchem Standort sprechen.',
+        text: 'Der Entscheider ist offen für Ihre Kandidatenvorschläge und den gesamten Recruiting-Prozess mit Ihnen. Wir vereinbaren den Termin und halten für Sie fest, mit wem Sie über welche Position an welchem Standort sprechen.',
       },
     ],
     qualificationTitle: 'Diese Fragen stellen wir vor der Terminvereinbarung',
@@ -93,10 +93,16 @@ export const industryPages: IndustryPage[] = [
       'Welche Erfahrung muss der Kandidat für die Aufgabe mitbringen?',
       'Wer entscheidet bei Ihnen über die Zusammenarbeit mit einer Personalvermittlung?',
       'Würden Sie für die offene Stelle Vorschläge einer Personalvermittlung prüfen?',
+      'Können Sie sich vorstellen, uns den gesamten Recruiting-Prozess bis zur Einstellung anzuvertrauen?',
     ],
     handover:
       'Im Termin besprechen Sie mit dem Arbeitgeber das Suchprofil, Ihre Konditionen und das weitere Vorgehen. Ob daraus ein Vermittlungsauftrag wird, entscheidet der Arbeitgeber.',
     faqs: [
+      {
+        question: 'Wann lohnt sich ein Termin mit einem Einsatzbetrieb für die Festvermittlung?',
+        answer:
+          'Ein Lager sucht Staplerfahrer für die Nachtschicht. Entscheidend ist, ob der Betrieb die Fahrer selbst fest einstellen möchte. Nico klärt, wie viele Stellen ab wann an welchem Standort offen sind und ob der Einkauf neue Personalvermittler zulässt. Wenn nur bestehende Vertragspartner Vorschläge einreichen dürfen, fragen wir nach dem nächsten Auswahltermin für Vermittler. Für Arbeitnehmerüberlassung vereinbaren wir keine Termine.',
+      },
       {
         question: 'Passt die Zusammenarbeit, wenn wir nur teilweise in Festanstellung vermitteln?',
         answer:

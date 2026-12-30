@@ -187,12 +187,14 @@
   hyphens: auto;
 }
 
+.marktHead a,
 .marktNote a {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
+.marktHead a:hover,
 .marktNote a:hover {
   color: var(--accent);
 }

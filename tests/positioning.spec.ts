@@ -14,6 +14,41 @@ test.beforeEach(async ({ page }) => {
   })
 })
 
+test('Telefonakquise in NRW verlinkt die beiden regionalen Beispiele', async ({ page }) => {
+  await page.goto('/kaltakquise')
+  const region = page.locator('#maerkte p').filter({ hasText: 'Telefonakquise in NRW' })
+  await expect(region.getByRole('link', { name: 'Kölner Medienagentur' })).toHaveAttribute('href', '/kaltakquise/koeln')
+  await expect(region.getByRole('link', { name: 'Düsseldorfer Niederlassung' })).toHaveAttribute('href', '/kaltakquise/duesseldorf')
+  await page.goto('/kaltakquise/koeln')
+  await expect(page.locator('main')).toContainText('Telefonakquise in Köln')
+  await expect(page.locator('main')).toContainText('Schnittplätze')
+})
+
+for (const [path, keyword, question] of [
+  ['/leistungen/nuernberg', 'Vertriebsoutsourcing Nürnberg', 'Wann hilft nach einer Nürnberger Messe'],
+  ['/branchen/personaldienstleister', 'Arbeitgeberakquise', 'Wann lohnt sich ein Termin mit einem Einsatzbetrieb'],
+  ['/blog/vertrieb-auslagern-kosten-vorteile', 'Kosten im Mittelstand', 'Wann lohnt sich Vertriebsoutsourcing für einen mittelständischen Verlag'],
+]) {
+  test(`Suchbegriff und sichtbare FAQ stimmen mit den strukturierten Daten überein auf ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.goto(path)
+    await expect(page).toHaveTitle(new RegExp(keyword))
+    const scripts = await page.locator('script[type="application/ld+json"]').allTextContents()
+    const schema = scripts.map(text => JSON.parse(text)).flat().find(item => item['@type'] === 'FAQPage')
+    const faq = schema.mainEntity.find((entry: { name: string }) => entry.name.startsWith(question))
+    expect(faq).toBeDefined()
+    await expect(page.locator('main')).toContainText(faq.name)
+    await expect(page.locator('main')).toContainText(faq.acceptedAnswer.text)
+    if (path === '/leistungen/nuernberg') {
+      const heading = page.locator('main h1')
+      await expect(heading).toContainText('Vertriebsoutsourcing in Nürnberg')
+      await expect(page.locator('#vor-ort')).toContainText('Fürth')
+      await page.evaluate(() => document.fonts.ready)
+      expect(await heading.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+    }
+  })
+}
+
 test('Festanstellung, persönlicher Anruf und freigegebene Referenzen', async ({ page }) => {
   await page.goto('/')
   const hero = page.locator('#einstieg')

@@ -46,14 +46,12 @@ import type { BlogPost } from '@/lib/blog-types'
 export const vertriebAuslagernKostenVorteile: BlogPost = {
   slug: 'vertrieb-auslagern-kosten-vorteile',
   title: 'Was es kostet, den Vertrieb auszulagern',
-  // Nicht „Vertrieb auslagern: …“ — damit beginnt der Titel von /leistungen. Der
-  // Beitrag beantwortet die Kostenfrage, die Leistungsseite das Angebot.
-  seoTitle: 'Was kostet es, den Vertrieb auszulagern?',
+  seoTitle: 'Vertriebsoutsourcing – Kosten im Mittelstand',
   description:
-    'Was kostet Vertriebsoutsourcing im Vergleich zu einem eigenen Mitarbeiter? Mit vier Abrechnungsmodellen und einer Beispielrechnung für das erste Quartal.',
+    'Eigenes Team oder Agentur? Vergleichen Sie die Kosten je qualifiziertem Termin im ersten Quartal. Mit Einarbeitung und Beispielen für Vermittler und Verlage.',
   author: 'Nico-Luca Carpantier',
   publishedAt: '2026-01-18',
-  updatedAt: '2026-12-30',
+  updatedAt: '2026-12-31',
   category: 'Vertriebsoutsourcing',
   tags: [
     'Vertrieb auslagern',
@@ -68,6 +66,11 @@ export const vertriebAuslagernKostenVorteile: BlogPost = {
   featured: true,
   image: '/images/blog/vertrieb-auslagern.webp',
   faqs: [
+    {
+      question: 'Wann lohnt sich Vertriebsoutsourcing für einen mittelständischen Verlag?',
+      answer:
+        'Ein Fachverlag kann die Erstansprache neuer Anzeigenkunden auslagern und die Mediaplanung intern behalten. Teilen Sie die gesamten Akquisekosten einer Ausgabe durch die Zahl der gewonnenen Neukunden. Liegen die Kosten je Neukunde über dem Deckungsbeitrag der ersten Buchung, rechnen Sie aus, wie viele Folgebuchungen Sie brauchen. Vergleichen Sie das Ergebnis mit den tatsächlichen Wiederbuchungen früherer Jahrgänge.',
+    },
     {
       question: 'Was kostet es, den Vertrieb auszulagern?',
       answer:
@@ -166,9 +169,9 @@ Auf der anderen Seite steht, was die externe Lösung nicht leistet: Im eigenen T
 
 **Die Faustregel, die daraus folgt:** Ein eigener Mitarbeiter lohnt sich, sobald dauerhaft Vollauslastung besteht und das Vertriebswissen strategisch im Haus bleiben soll. Wann dieser Punkt erreicht ist und worauf es bei der Besetzung ankommt, steht im [Beitrag zum Aufbau eines Vertriebsteams](/blog/vertriebsteam-aufbauen-recruiting). Solange der Bedarf schwankt oder unter einer vollen Stelle liegt, ist die externe Lösung günstiger – nicht wegen des Stundensatzes, sondern weil keine Leerlaufzeit bezahlt wird.
 
-## Rechenbeispiel: das erste Quartal
+## So vergleichen Sie die Kosten im ersten Quartal
 
-Ein Rechenbeispiel mit einem angenommenen Gehalt wäre schnell gemacht – und genau so viel wert wie die Annahme. Dieses rechnet deshalb mit dem, was sich belegen lässt: mit Wochen und Minuten. Die Beträge setzen Sie am Ende selbst ein.
+Wie viel Zeit bleibt im ersten Quartal für Gespräche mit neuen Kunden? Planen Sie die Einarbeitung auf beiden Seiten ein. Die Beispielrechnung weiter unten können Sie anschließend mit Ihren eigenen Kosten und Terminzahlen wiederholen.
 
 **Eigener SDR.** Nach dem Einarbeitungsplan aus dem Beitrag zum Vertriebsteam hört eine neue Kraft in den Wochen 1 und 2 zu, telefoniert in den Wochen 3 und 4 begleitet, vereinbart ab Woche 5 erste eigene Termine und trägt ab Woche 9 Ergebnisverantwortung. Bezahlt werden alle 13 Wochen des Quartals, eigene Termine entstehen in höchstens neun davon. Dazu kommen die Kosten der Stellenbesetzung und die Zeit der Geschäftsführung für Begleitung und Auswertung.
 
@@ -188,10 +191,14 @@ Wenn Sie Personal in Festanstellung vermitteln, legen Sie vor dem Vergleich die 
 
 1. Monatliche Vollkosten der Stelle: Bruttomonatsgehalt × 1,2 für den Arbeitgeberanteil, plus Arbeitsplatz, Telefonie und CRM.
 2. Kosten des ersten Quartals: drei Monate Vollkosten plus die Kosten der Stellenbesetzung.
-3. Kosten je Termin intern: Quartalskosten geteilt durch die Termine, die die neue Stelle im Quartal selbst vereinbart hat.
-4. Kosten je Termin extern: Preis des externen Modells für dasselbe Quartal geteilt durch die gelieferten qualifizierten Termine.
+3. Teilen Sie die internen Quartalskosten durch die Zahl der qualifizierten Erstgespräche, die Ihr Mitarbeiter vereinbart hat und die im Quartal stattfanden.
+4. Addieren Sie für die externe Akquise das Agenturhonorar und Ihren internen Betreuungsaufwand in Euro. Teilen Sie die Summe durch die Zahl der im selben Zeitraum geführten qualifizierten Erstgespräche aus dieser Zusammenarbeit.
 
-Schritt 3 gegen Schritt 4 ist der ehrliche Vergleich. Er rechnet nicht Gehalt gegen Monatspreis, sondern auf beiden Seiten Kosten gegen Termine, die Lernphase jeweils eingeschlossen. Im ersten Quartal trägt die eigene Stelle ihre Einarbeitung allein, deshalb fällt Schritt 3 dort hoch aus. Je länger eine voll ausgelastete Stelle besetzt bleibt, desto kleiner wird dieser Anteil – das ist der Punkt, an dem Einstellen beginnt, sich zu rechnen.
+### Was kostet ein Arbeitgebertermin im Mittelstand?
+
+Nehmen wir für eine Personalvermittlung beispielhaft 12.000 Euro interne Quartalskosten einschließlich Einarbeitung und 30 geführte Arbeitgebergespräche an. Das ergibt 400 Euro je Termin. Kosten die externe Akquise und Ihre interne Betreuung zusammen 9.000 Euro für 25 Gespräche, sind es 360 Euro je Termin. Die Beträge sind frei gewählte Rechenwerte.
+
+Zählen Sie auf beiden Seiten nur Gespräche, die denselben Kriterien entsprechen. Der Entscheider sucht Personal in Festanstellung und ist offen für Kandidatenvorschläge sowie die Begleitung des gesamten Recruiting-Prozesses. Vergleichen Sie anschließend, wie viele Suchaufträge und Besetzungen aus den Gesprächen entstanden sind. Wiederholen Sie die Rechnung nach der Einarbeitung, wenn Ihr eigener Mitarbeiter mehr Zeit für die Akquise hat.
 
 ## Akquise auslagern, Abschluss behalten: das hybride Modell
 

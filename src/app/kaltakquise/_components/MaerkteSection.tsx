@@ -35,8 +35,11 @@ export default function MaerkteSection() {
         </h2>
 
         <p className={styles.lead}>
-          Wählen Sie eine Stadt aus. Wir zeigen Ihnen, welche Branchen die Region prägen,
-          wen wir dort ansprechen und welche Fragen wir für eine beispielhafte Stelle klären.
+          Bei der Telefonakquise in NRW klären wir für eine{' '}
+          <Link href="/kaltakquise/koeln">Kölner Medienagentur</Link>, wer die Technik
+          der Schnittplätze betreut. Bei einer{' '}
+          <Link href="/kaltakquise/duesseldorf">Düsseldorfer Niederlassung</Link>{' '}
+          fragen wir, wer das Budget für eine Personalvermittlung freigibt.
         </p>
       </div>
 

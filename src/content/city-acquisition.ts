@@ -38,7 +38,7 @@ export const cityAcquisition: Record<string, CityAcquisition> = {
     marktText:
       'Köln ist der Sitz von Carpantier Consulting. Medien, Versicherungswirtschaft und ein breiter inhabergeführter Mittelstand liegen hier nah beieinander.',
     zielgruppenText:
-      'In einer kleinen Kölner Agentur entscheidet häufig der Inhaber selbst über eine Einstellung. Bei einem Versicherer klären wir mit der Personalabteilung, wer für die jeweilige Stelle Vorschläge Ihrer Vermittlung prüfen würde.',
+      '„Wer betreut Ihre Schnittplätze, wenn der Server ausfällt?“ Mit dieser Frage klären wir bei der Telefonakquise in Köln, ob eine Medienagentur die Technik selbst betreut. Liegt die Aufgabe beim Produktionspartner, fragen wir nach, wer die IT-Fachkraft fest einstellen will und über die Zusammenarbeit mit einer Personalvermittlung entscheidet.',
     beispiel: {
       beruf: 'Kundenberater',
       text: 'Sucht ein Versicherer Verstärkung für die Betreuung bestehender Verträge oder für den Außendienst? Die Antwort hilft Ihnen einzuschätzen, welche Erfahrung Ihre Kandidaten mitbringen sollten.',
