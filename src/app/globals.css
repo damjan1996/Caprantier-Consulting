@@ -56,6 +56,9 @@
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
+    /* Beim Neuladen passt der erste HTML-Abschnitt oft noch ins Fenster.
+       Die Scrollleiste der folgenden Abschnitte darf die Seite nicht versetzen. */
+    scrollbar-gutter: stable;
     /* Sprungziele unterhalb der festen Navigation ausrichten. */
     scroll-padding-top: calc(var(--site-header-height) + 14px);
     -webkit-text-size-adjust: 100%;

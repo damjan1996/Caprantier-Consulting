@@ -25,9 +25,9 @@ export default function Home() {
   const schemas = [generateHowToSchema(), generateHomepageFAQSchema(), generateHomepageVideoSchema()]
   return (
     <div className={serif.variable + ' ' + styles.page}>
-      {schemas.map(schema => (
-        <script key={schema['@type']} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      ))}
+      {/* Bei gestückeltem HTML kann der Text schon vor dem eingebetteten Bild
+          ankommen. Der erste Paint soll nur bis zu diesem Tag warten. */}
+      <link rel="expect" href="#hero-portrait" blocking="render" />
       <HeroScene />
       <div className={styles.bookingRange}>
         <TrustedLogos />
@@ -39,6 +39,9 @@ export default function Home() {
         <MobileCtaBar />
       </div>
       <ClosingCta />
+      {schemas.map(schema => (
+        <script key={schema['@type']} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ))}
     </div>
   )
 }

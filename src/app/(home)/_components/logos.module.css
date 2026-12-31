@@ -17,6 +17,13 @@
   padding-block: clamp(24px, 3.2vw, 48px);
 }
 
+/* Erst mit dem letzten Eintrag steht die Verteilung der jeweiligen Zeile
+   fest. Die Logos sind eingebettet, es gibt keine weiteren Bildabrufe. */
+.featured:last-child:not(:has(.juke p)),
+.marks:last-child {
+  visibility: hidden;
+}
+
 .jungwild,
 .juke,
 .result,

@@ -1,8 +1,12 @@
 'use client'
 
-import Script from 'next/script'
+import dynamic from 'next/dynamic'
 import { useEffect, useRef } from 'react'
 import { useCookieConsentContext } from '@/components/consent/CookieConsentProvider'
+
+// Erst bei Einwilligung wird der Skriptlader gebraucht. Die Aktualisierung
+// der Einwilligung bleibt auch bei einem späteren Widerruf aktiv.
+const Script = dynamic(() => import('next/script'), { ssr: false })
 
 // Environment variables for tracking IDs
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID

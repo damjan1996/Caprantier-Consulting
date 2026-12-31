@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from '@/components/ui/IntentLink'
-import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { ArrowUpRight, ChevronDown, Phone } from 'lucide-react'
 import { useCalendly } from '@/components/calendly/CalendlyProvider'
@@ -86,7 +85,8 @@ export default function Header({ logo }: { logo: string }) {
     >
       <nav className={s.bar} aria-label="Hauptnavigation">
         <Link href="/" prefetch={false} className={s.brand} aria-label={businessInfo.name + ' – Startseite'} onClick={close}>
-          <Image src={logo} alt="" width={36} height={36} decoding="sync" unoptimized />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logo} alt="" width={36} height={36} decoding="sync" />
           <span>Carpantier<span>.</span></span>
         </Link>
         <a className={s.tel} href={'tel:' + businessInfo.phoneInternational} aria-label={'Anrufen ' + businessInfo.phone} onClick={close}>

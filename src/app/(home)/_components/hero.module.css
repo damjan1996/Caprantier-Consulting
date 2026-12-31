@@ -6,6 +6,13 @@
     linear-gradient(112deg, #fcfdff 10%, #f4f9ff 48%, #edf5ff);
 }
 
+/* Für Browser ohne rel="expect" nur das unvollständige HTML zusammenhalten.
+   Schon das img-Tag reicht aus, weder JavaScript noch ein Download ist nötig.
+   Ab dem nächsten Abschnitt bleibt der Einstieg auch ohne Bild sichtbar. */
+.hero:last-child:not(:has(figure img)) {
+  visibility: hidden;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

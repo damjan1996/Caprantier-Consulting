@@ -22,7 +22,7 @@ test('Die Buchung bleibt auf kurzen Displays über der Cookie-Auswahl sichtbar',
   }
   const portrait = page.locator('#einstieg').getByRole('img', { name: /Nico-Luca Carpantier/ })
   await expect(portrait).toBeVisible()
-  await expect(portrait).toHaveAttribute('src', /nico-portrait-new/)
+  await expect(portrait).toHaveAttribute('src', /^data:image\/webp;base64,/)
   await expect(portrait).toHaveAttribute('data-ai-generated', 'true')
   await page.evaluate(() => document.fonts.ready)
   for (const control of await page.locator('#einstieg button, #einstieg a[href="#umsatzrechner"]').all()) {

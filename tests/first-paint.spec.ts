@@ -2,7 +2,12 @@ import { expect, test } from '@playwright/test'
 import { COOKIE_CONSENT_KEY, COOKIE_CONSENT_VERSION } from '../src/components/consent/storage'
 
 const baseURL = process.env.BASE_URL ?? 'http://localhost:3000'
-test.use({ baseURL, serviceWorkers: 'block', contextOptions: { reducedMotion: 'no-preference' } })
+test.use({
+  baseURL,
+  serviceWorkers: 'block',
+  contextOptions: { reducedMotion: 'no-preference' },
+  launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] },
+})
 
 // Erstes HTML prüfen, bevor die Komponenten übernehmen. Inline-Skripte im
 // Kopf bleiben aktiv wie bei einem echten Erstaufruf mit langsamer Verbindung.
@@ -50,6 +55,56 @@ for (const path of ['/', '/leistungen', '/kontakt', '/blog', '/leistungen/koeln'
   })
 }
 
+test('Bei einer Pause im HTML erscheint der Hero nie mit leerer Bildfläche', async ({ page }) => {
+  // Ein parserblockierendes Skript simuliert eine Übertragungspause zwischen
+  // Text und Bild. Eine bloße Prüfung nach DOMContentLoaded käme zu spät.
+  await page.route('/', async route => {
+    const response = await route.fetch()
+    const html = await response.text()
+    const body = html.replace(/(<figure\b[^>]*>)/, '$1<script src="/pause.js"></script>')
+    await route.fulfill({ response, body })
+  })
+  await page.route('**/pause.js', async route => {
+    await new Promise(resolve => setTimeout(resolve, 300))
+    await route.fulfill({ contentType: 'application/javascript', body: 'performance.mark("weiter")' })
+  })
+  await page.addInitScript(() => {
+    function checkFrame() {
+      const title = document.getElementById('hero-title')
+      if (title && title.checkVisibility() && getComputedStyle(title).visibility === 'visible') {
+        const portrait = document.querySelector<HTMLImageElement>('#einstieg figure img')
+        performance.mark(portrait ? 'hero-vollstaendig' : 'leere-bildflaeche')
+        return
+      }
+      requestAnimationFrame(checkFrame)
+    }
+    requestAnimationFrame(checkFrame)
+  })
+  await page.goto('/')
+  await page.reload()
+  await expect(page.locator('#hero-title')).toBeVisible()
+  await expect(page.locator('#einstieg figure img')).toBeVisible()
+  expect(await page.evaluate(() => performance.getEntriesByName('weiter').length)).toBe(1)
+  expect(await page.evaluate(() => performance.getEntriesByName('leere-bildflaeche').length)).toBe(0)
+  await expect.poll(() => page.evaluate(() => performance.getEntriesByName('hero-vollstaendig').length)).toBe(1)
+})
+
+test('Das Porträt behält seine Position, wenn die Scrollleiste erscheint', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1200 })
+  await page.goto('/')
+  const positions = await page.locator('#einstieg figure img').evaluate(async image => {
+    await document.fonts.ready
+    const root = document.documentElement
+    const position = () => image.getBoundingClientRect().x
+    const withScrollbar = position()
+    root.style.overflowY = 'hidden'
+    const withoutScrollbar = position()
+    root.style.removeProperty('overflow-y')
+    return { withScrollbar, withoutScrollbar }
+  })
+  expect(positions.withScrollbar).toBe(positions.withoutScrollbar)
+})
+
 test('Alle Bildebenen stehen auch beim Neuladen vor dem Bilddownload bereit', async ({ page }) => {
   await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.fallback())
   await page.goto('/')
@@ -59,7 +114,7 @@ test('Alle Bildebenen stehen auch beim Neuladen vor dem Bilddownload bereit', as
   expect(await portrait.evaluate(async (image: HTMLImageElement) => {
     await image.decode()
     return [image.currentSrc.startsWith('data:image/webp'), image.naturalWidth, image.naturalHeight]
-  })).toEqual([true, 800, 1071])
+  })).toEqual([true, 640, 744])
   const previews = page.locator('#gruender img, #termin img')
   await expect(previews).toHaveCount(2)
   for (const image of await previews.all()) {
@@ -103,6 +158,7 @@ test('Alle Kundenlogos und das fertige Porträt stehen ohne zweiten Bildabruf im
   await page.goto('/')
   const logos = page.locator('section[aria-label="Kunden"] img')
   await expect(logos).toHaveCount(6)
+  await expect(page.locator('section[aria-label="Kunden"] img:visible')).toHaveCount(6)
   expect(await logos.evaluateAll(images => images.every(image =>
     image instanceof HTMLImageElement && image.src.startsWith('data:image/') && image.naturalWidth > 0
   ))).toBe(true)

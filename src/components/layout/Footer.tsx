@@ -1,7 +1,6 @@
 import { GESPRAECHSDAUER } from '@/content/erstgespraech'
 import { businessInfo } from '@/content/local-seo'
 import Link from 'next/link'
-import Image from 'next/image'
 import { YOUTUBE_CHANNEL_URL } from '@/lib/youtube'
 import CookieSettingsButton from '@/components/consent/CookieSettingsButton'
 import FooterRegions from './FooterRegions'
@@ -60,12 +59,12 @@ export default function Footer() {
       <div className={styles.top}>
         <div className={styles.brand}>
           <Link href="/" prefetch={false} className={styles.brandMark}>
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={inlineImage('src/assets/previews/brand.png')}
               alt=""
               width={40}
               height={40}
-              unoptimized
               aria-hidden="true"
             />
             <span>

@@ -1,6 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import TrackingScripts from '@/components/analytics/TrackingScripts'
 import { useCookieConsentContext } from '@/components/consent/CookieConsentProvider'
 
 /**
@@ -12,12 +13,6 @@ import { useCookieConsentContext } from '@/components/consent/CookieConsentProvi
  * Auftragsverarbeiter in den USA und die Speicherung von Gesprächsverläufen
  * samt Löschfristen.
  */
-
-// Dynamic imports müssen in Client Components sein für ssr: false
-const TrackingScripts = dynamic(
-  () => import('@/components/analytics/TrackingScripts'),
-  { ssr: false }
-)
 
 const AnalyticsProvider = dynamic(
   () => import('@/components/analytics/AnalyticsProvider').then(module => module.AnalyticsProvider),

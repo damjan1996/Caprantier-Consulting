@@ -6,16 +6,15 @@
   aspect-ratio: 1;
   container-type: inline-size;
 }
-.mask { position: absolute; }
+/* Sichtbarer Ausschnitt des bisherigen 800 × 1071 großen Bildes ab (100, 128).
+   Die Position bezieht sich weiter auf das quadratische bzw. mobile Raster. */
 .portrait {
   position: absolute;
   z-index: 1;
-  max-width: none;
-  width: 106%;
+  width: 84.8%;
   height: auto;
-  left: -1%;
-  top: -15%;
-  clip-path: url(#nico-outline);
+  left: 12.25%;
+  top: 1.96%;
   pointer-events: none;
   user-select: none;
 }
@@ -63,7 +62,7 @@
 .ai::after { content: ''; position: absolute; inset: -10px 0; }
 @media (max-width: 760px) and (min-height: 501px), (max-width: 659px) {
   .art { aspect-ratio: 1.18; }
-  .portrait { width: 97%; left: 1.5%; top: -13%; }
+  .portrait { width: 77.6%; left: 13.625%; top: 5.3136%; }
   .signature { bottom: 6%; }
   .signature a { padding: .76em .9em .76em 1em; }
   .art .ai { bottom: 6%; }
