@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import type { BlogPostPreview } from '@/lib/blog'
 import styles from './wissen.module.css'
 

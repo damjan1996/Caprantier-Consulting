@@ -32,7 +32,7 @@ for (const path of ['/', '/leistungen', '/kontakt', '/blog', '/leistungen/koeln'
     const logo = page.locator('header img')
     await expect(logo).toHaveAttribute('src', /^data:image\/png/)
     await expect.poll(() => logo.evaluate(element => (element as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
-    if (['/', '/leistungen', '/leistungen/koeln', '/ueber-uns'].includes(path)) {
+    if (['/leistungen', '/leistungen/koeln', '/ueber-uns'].includes(path)) {
       const picture = page.locator('main img').first()
       const preview = await picture.evaluate(async image => {
         const style = getComputedStyle(image)
@@ -54,15 +54,36 @@ test('Alle Bildebenen stehen auch beim Neuladen vor dem Bilddownload bereit', as
   await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.fallback())
   await page.goto('/')
   await page.reload()
-  const previews = page.locator('#einstieg figure img, #gruender img, #termin img')
-  await expect(previews).toHaveCount(3)
+  const portrait = page.locator('#einstieg figure img')
+  await expect(portrait).toBeVisible()
+  expect(await portrait.evaluate(async (image: HTMLImageElement) => {
+    await image.decode()
+    return [image.currentSrc.startsWith('data:image/webp'), image.naturalWidth, image.naturalHeight]
+  })).toEqual([true, 800, 1071])
+  const previews = page.locator('#gruender img, #termin img')
+  await expect(previews).toHaveCount(2)
   for (const image of await previews.all()) {
     await expect(image).toHaveCSS('background-image', /^url\("data:image\/webp/)
+    expect(await image.evaluate(element => {
+      const style = getComputedStyle(element)
+      return style.objectPosition === style.backgroundPosition
+    })).toBe(true)
     await expect(image).toBeVisible()
   }
   const model = page.locator('#prozess-modell img')
   await expect(model).toHaveAttribute('src', /^data:image\/webp/)
   await expect.poll(() => model.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
+})
+
+test('Auch ohne Stylesheets überlagert kein Bild die vorherigen Abschnitte', async ({ page }) => {
+  await page.route('**/*.css*', route => route.abort())
+  await page.goto('/')
+  const portrait = page.locator('#gruender img')
+  expect(await portrait.evaluate(img => {
+    const section = img.closest('section')!.getBoundingClientRect()
+    const rect = img.getBoundingClientRect()
+    return rect.top >= section.top && rect.bottom <= section.bottom
+  })).toBe(true)
 })
 
 test('Im Hero erscheint nur das Porträt und der Glasring wird nicht geladen', async ({ page }) => {
@@ -74,7 +95,11 @@ test('Im Hero erscheint nur das Porträt und der Glasring wird nicht geladen', a
   expect(requests).not.toContain('/objects/orbit.webp')
 })
 
-test('Alle Kundenlogos sind gemeinsam im HTML und das Porträt wird vorab geladen', async ({ page }) => {
+test('Alle Kundenlogos und das fertige Porträt stehen ohne zweiten Bildabruf im HTML', async ({ page }) => {
+  const portraits: string[] = []
+  page.on('request', request => {
+    if (request.url().includes('nico-portrait-new')) portraits.push(request.url())
+  })
   await page.goto('/')
   const logos = page.locator('section[aria-label="Kunden"] img')
   await expect(logos).toHaveCount(6)
@@ -82,8 +107,42 @@ test('Alle Kundenlogos sind gemeinsam im HTML und das Porträt wird vorab gelade
     image instanceof HTMLImageElement && image.src.startsWith('data:image/') && image.naturalWidth > 0
   ))).toBe(true)
   await expect(page.locator('#einstieg img[data-ai-generated]')).toHaveAttribute('fetchpriority', 'high')
-  await expect(page.locator('link[rel="preload"][as="image"][imagesrcset*="nico-portrait-new"]')).toHaveCount(1)
+  expect(portraits).toEqual([])
 })
+
+for (const width of [390, 1440]) {
+  test(`Das Porträt bleibt bei später Hydrierung unverändert (${width}px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    let start!: () => void
+    const scripts = new Promise<void>(resolve => { start = resolve })
+    const requests: string[] = []
+    await page.route('**/*', async route => {
+      const request = route.request()
+      const url = new URL(request.url())
+      if (url.origin !== new URL(baseURL).origin) return route.abort()
+      if (url.searchParams.has('_rsc') || url.href.includes('nico-portrait-new')) requests.push(url.href)
+      if (request.resourceType() === 'script') await scripts
+      return route.continue()
+    })
+
+    await page.goto('/', { waitUntil: 'commit' })
+    const portrait = page.locator('#einstieg figure img')
+    const measure = () => portrait.evaluate(async (img: HTMLImageElement) => {
+      await Promise.all([img.decode(), document.fonts.ready])
+      const { x, y, width, height } = img.getBoundingClientRect()
+      return { x, y, width, height, src: img.currentSrc, opacity: getComputedStyle(img).opacity }
+    })
+    const first = await measure()
+    expect(first.opacity).toBe('1')
+    expect(first.width).toBeGreaterThan(0)
+    await expect(page.locator('[data-consent-pending]')).toBeVisible()
+    start()
+    await expect(page.locator('[data-consent-pending]')).toHaveCount(0)
+    await page.waitForLoadState('networkidle')
+    expect(await measure()).toEqual(first)
+    expect(requests).toEqual([])
+  })
+}
 
 test('Beim Neuladen bleibt die Schnellbuchung ohne Hydrierung an der Leseposition sichtbar', async ({ page }) => {
   test.skip(!await page.evaluate(() => CSS.supports('animation-timeline: view()')), 'Browser nutzt den Observer')

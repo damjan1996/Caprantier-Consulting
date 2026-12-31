@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import Image from 'next/image'
 import { Calendar, Clock, ArrowRight, Tag } from 'lucide-react'
 import { BlogPostPreview } from '@/lib/blog'
@@ -104,13 +104,12 @@ export default function BlogGrid({ posts, categories }: BlogGridProps) {
                           <Image
                             src={getBlogImage(post.slug)!}
                             alt={post.title}
-                            fill
-                            className="object-cover md:transition-transform md:duration-300 md:group-hover:scale-105"
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            className="absolute inset-0 size-full object-cover md:transition-transform md:duration-300 md:group-hover:scale-105"
+                            sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 36px), (max-width: 1279px) calc(33vw - 36px), 390px"
                             placeholder="blur"
                             {...AI_GENERATED_MEDIA_ATTRS}
-                            loading={index < 6 ? 'eager' : 'lazy'}
-                            priority={index < 3}
+                            loading={index === 0 ? 'eager' : 'lazy'}
+                            fetchPriority={index === 0 ? 'high' : 'auto'}
                           />
                           {/* Transparenzhinweis nach Art. 50 Abs. 4 KI-VO.
                               `linked={false}`: die Karte ist bereits ein Link. */}

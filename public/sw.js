@@ -1,9 +1,10 @@
-const CACHE_NAME = 'carpantier-v2';
+const CACHE_NAME = 'carpantier-v3';
 const OFFLINE_URL = '/offline';
 
 // Assets to cache on install
 const PRECACHE_ASSETS = [
-  '/',
+  // Für die Offline-Kopie möglichst die gerade geladene Startseite nutzen.
+  new Request('/', { cache: 'force-cache' }),
   '/offline',
 ];
 
@@ -34,7 +35,7 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch event - network first, fallback to cache
+// Nur versionierte Dateien direkt aus dem Cache, HTML immer zuerst vom Server.
 self.addEventListener('fetch', (event) => {
   // Skip non-GET requests
   if (event.request.method !== 'GET') return;
@@ -56,36 +57,35 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  event.respondWith(
-    Promise.resolve(event.preloadResponse)
-      .then((response) => response || fetch(event.request))
-      .then((response) => {
-        if (response.status === 200 && !response.headers.get('cache-control')?.includes('no-store')) {
-          const copy = response.clone();
-          // Nicht auf den Schreibzugriff warten, aber den Worker bis zum Abschluss aktiv halten.
-          const save = caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          event.waitUntil(save.catch(() => undefined));
-        }
-
-        return response;
-      })
-      .catch(() => {
-        // Return cached version or offline page
-        return caches.match(event.request).then((cachedResponse) => {
-          if (cachedResponse) {
-            return cachedResponse;
-          }
-
-          // Return offline page for navigation requests
-          if (event.request.mode === 'navigate') {
-            return caches.match(OFFLINE_URL);
-          }
-
-          return new Response('Offline', {
-            status: 503,
-            statusText: 'Service Unavailable',
-          });
-        });
-      })
-  );
+  event.respondWith(serve(event, url));
 });
+
+function cached(request) {
+  return caches.match(request, { cacheName: CACHE_NAME }).catch(() => undefined);
+}
+
+async function serve(event, url) {
+  const { request } = event;
+  if (url.pathname.startsWith('/_next/static/') && request.cache === 'default') {
+    const asset = await cached(request);
+    if (asset) return asset;
+  }
+
+  try {
+    const response = (await event.preloadResponse) || (await fetch(request));
+    if (response.status === 200 && !response.headers.get('cache-control')?.includes('no-store')) {
+      const copy = response.clone();
+      const save = caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+      event.waitUntil(save.catch(() => undefined));
+    }
+    return response;
+  } catch {
+    const previous = await cached(request);
+    if (previous) return previous;
+    if (request.mode === 'navigate') {
+      const offline = await cached(OFFLINE_URL);
+      if (offline) return offline;
+    }
+    return new Response('Offline', { status: 503, statusText: 'Service Unavailable' });
+  }
+}

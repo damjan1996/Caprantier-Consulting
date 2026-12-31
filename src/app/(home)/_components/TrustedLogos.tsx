@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import { referenzen } from '@/content/case-studies'
 import { inlineImage } from '@/lib/inline-image'
 import styles from './logos.module.css'

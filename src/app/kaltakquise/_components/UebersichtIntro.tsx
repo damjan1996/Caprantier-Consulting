@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import TerminButton from './TerminButton'
 import styles from './uebersicht.module.css'

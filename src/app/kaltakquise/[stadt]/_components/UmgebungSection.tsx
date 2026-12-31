@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import type { City } from '@/content/cities'
 import { getNearbyCities } from '@/content/cities'
 import { industryPages } from '@/content/industries'

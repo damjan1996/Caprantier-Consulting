@@ -68,8 +68,7 @@ export default function UeberUnsIntro({ preview }: { preview: `data:image/${stri
             <Image
               src={nicoOffice}
               alt={`${businessInfo.owner.name}, Inhaber von ${businessInfo.name} (KI-generiertes Bild)`}
-              fill
-              sizes="(max-width: 1100px) 100vw, 480px"
+              sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1100px) calc(100vw - 48px), (max-width: 1280px) 37vw, 475px"
               placeholder={preview}
               decoding="sync"
               style={{ objectPosition: 'center 14%' }}

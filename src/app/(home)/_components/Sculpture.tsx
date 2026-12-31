@@ -48,7 +48,8 @@ export default function Sculpture({ preview }: Props) {
   return (
     <div ref={ref} aria-hidden="true" className={s.monogram}>
       <Image alt="" src="/objects/monogramm.webp" width={1440} height={1440}
-        unoptimized placeholder={preview} draggable={false} />
+        sizes="(max-width: 760px) 38vw, (max-width: 1344px) 50vw, 682px"
+        placeholder={preview} draggable={false} />
     </div>
   )
 }

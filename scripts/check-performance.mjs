@@ -15,7 +15,7 @@
  *   Schwelle 0,1. Der haeufigste Verursacher ist ein Bild ohne feste Groesse.
  * - **Long Tasks** -- Hauptthread-Blockaden ueber 50 ms, der Laborersatz fuer
  *   INP. Ein Wert nahe null heisst: Die Seite reagiert sofort.
- * - **Uebertragungsgewicht** und **DOM-Knoten**.
+ * - **Uebertragungsgewicht** (komprimierte Inhalte ohne Header) und **DOM-Knoten**.
  *
  * Die Laborwerte sind kein Ersatz fuer Felddaten (CrUX), aber ein Regressions-
  * netz: Wer ein 2-MB-Bild einbaut, sieht es hier sofort.
@@ -52,25 +52,12 @@ for (const adresse of ADRESSEN) {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
     userAgent:
       'Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Mobile Safari/537.36',
   })
   const page = await context.newPage()
-
-  // Uebertragungsgewicht mitzaehlen.
-  let bytes = 0
-  page.on('response', async (antwort) => {
-    try {
-      const laenge = antwort.headers()['content-length']
-      if (laenge) bytes += Number(laenge)
-      else {
-        const koerper = await antwort.body().catch(() => null)
-        if (koerper) bytes += koerper.length
-      }
-    } catch {
-      /* Antworten ohne Koerper ignorieren */
-    }
-  })
 
   // Messung vor dem Laden registrieren, sonst entgehen frueh gemeldete Eintraege.
   await page.addInitScript(() => {
@@ -96,9 +83,15 @@ for (const adresse of ADRESSEN) {
 
   const messung = await page.evaluate(() => {
     const nav = performance.getEntriesByType('navigation')[0]
+    // response.body() liefert bereits entpackte Daten. Resource Timing zählt
+    // bei gzip und Brotli auch ohne Content-Length die komprimierte Größe.
+    const ressourcen = [nav, ...performance.getEntriesByType('resource')]
+    const bytes = ressourcen.reduce((summe, eintrag) => summe + (eintrag?.encodedBodySize ?? 0), 0)
     return {
       ...window.__vitals,
       ttfb: nav ? nav.responseStart : 0,
+      kb: Math.round(bytes / 1024),
+      abrufe: ressourcen.length,
       domKnoten: document.querySelectorAll('*').length,
       bilderOhneMasse: [...document.querySelectorAll('img')].filter(
         (b) => !b.getAttribute('width') && !b.style.aspectRatio && !b.height
@@ -106,7 +99,7 @@ for (const adresse of ADRESSEN) {
     }
   })
 
-  ergebnisse.push({ ...adresse, ...messung, kb: Math.round(bytes / 1024) })
+  ergebnisse.push({ ...adresse, ...messung })
   await context.close()
 }
 
@@ -119,16 +112,16 @@ const zahl = (t, n) => String(t).padStart(n)
 console.log(`Performance gegen ${basis} (Mobilprofil 390x844)\n`)
 console.log(
   `  ${spalte('Seite', 26)} ${zahl('TTFB', 6)} ${zahl('LCP', 7)} ${zahl('CLS', 6)} ` +
-    `${zahl('LongT', 6)} ${zahl('KB', 7)} ${zahl('DOM', 6)}`
+    `${zahl('LongT', 6)} ${zahl('KiB', 7)} ${zahl('Abrufe', 7)} ${zahl('DOM', 6)}`
 )
-console.log('  ' + '-'.repeat(72))
+console.log('  ' + '-'.repeat(80))
 
 const beanstandungen = []
 
 for (const e of ergebnisse) {
   console.log(
     `  ${spalte(e.name, 26)} ${zahl(Math.round(e.ttfb) + 'ms', 6)} ${zahl(Math.round(e.lcp) + 'ms', 7)} ` +
-      `${zahl(e.cls.toFixed(3), 6)} ${zahl(e.longTasks, 6)} ${zahl(e.kb, 7)} ${zahl(e.domKnoten, 6)}`
+      `${zahl(e.cls.toFixed(3), 6)} ${zahl(e.longTasks, 6)} ${zahl(e.kb, 7)} ${zahl(e.abrufe, 7)} ${zahl(e.domKnoten, 6)}`
   )
 
   if (e.lcp > SCHWELLEN.lcp) beanstandungen.push(`${e.pfad}: LCP ${Math.round(e.lcp)} ms (Schwelle ${SCHWELLEN.lcp} ms).`)
@@ -147,7 +140,7 @@ for (const e of ergebnisse) {
 const schnitt = (feld) => ergebnisse.reduce((s, e) => s + e[feld], 0) / ergebnisse.length
 console.log(
   `\n  Mittelwert: LCP ${Math.round(schnitt('lcp'))} ms · CLS ${schnitt('cls').toFixed(3)} · ` +
-    `TTFB ${Math.round(schnitt('ttfb'))} ms · ${Math.round(schnitt('kb'))} KB`
+    `TTFB ${Math.round(schnitt('ttfb'))} ms · ${Math.round(schnitt('kb'))} KiB`
 )
 
 if (beanstandungen.length === 0) {

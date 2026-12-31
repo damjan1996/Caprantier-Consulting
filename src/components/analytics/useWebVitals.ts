@@ -4,6 +4,10 @@ import { useEffect } from 'react'
 import { onCLS, onFCP, onINP, onLCP, onTTFB, type Metric } from 'web-vitals'
 import { trackWebVitals } from '@/lib/analytics'
 
+// Die Beobachter gelten für das Dokument und lassen sich nicht abmelden.
+// Bei erneuter Zustimmung genügt die bestehende Registrierung.
+let registered = false
+
 /**
  * Hook for tracking Core Web Vitals metrics
  * Sends metrics to Google Analytics 4 for real user monitoring (RUM)
@@ -17,6 +21,8 @@ import { trackWebVitals } from '@/lib/analytics'
  */
 export function useWebVitals() {
   useEffect(() => {
+    if (registered) return
+    registered = true
     const handleMetric = (metric: Metric) => {
       // Log to console in development
       if (process.env.NODE_ENV === 'development') {

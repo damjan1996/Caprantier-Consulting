@@ -2,9 +2,8 @@ import { readFileSync } from 'node:fs'
 import { extname, join } from 'node:path'
 
 /**
- * Nur lokale Assets beim statischen Seitenbau. Die 256px-Vorschauen stammen
- * aus der Next-Bildoptimierung der Originale (WebP, Qualität 75). Sie zeigen
- * bis zur Dekodierung des großen Bildes bereits denselben Bildausschnitt.
+ * Lokale Bilddaten für das statische HTML. Neben Marken und kleinen Vorschauen
+ * ist das Porträt im Einstieg bereits in voller Auflösung enthalten.
  */
 export function inlineImage(file: `public/logo/${string}` | `src/assets/previews/${string}.${'webp' | 'png'}`): `data:image/${string}` {
   const format = extname(file).slice(1)

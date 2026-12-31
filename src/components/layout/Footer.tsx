@@ -59,7 +59,7 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.top}>
         <div className={styles.brand}>
-          <Link href="/" className={styles.brandMark}>
+          <Link href="/" prefetch={false} className={styles.brandMark}>
             <Image
               src={inlineImage('src/assets/previews/brand.png')}
               alt=""
@@ -113,7 +113,7 @@ export default function Footer() {
           <a href="https://ki-vertriebler.de/" className={styles.link}>
             Vertrieb für SaaS, KI und Prozessautomatisierung bei KI-Vertriebler ↗
           </a>
-          <Link href="/kontakt" className={styles.linkAccent}>
+          <Link href="/kontakt" prefetch={false} className={styles.linkAccent}>
             Erstgespräch · {GESPRAECHSDAUER} Min.
           </Link>
         </nav>

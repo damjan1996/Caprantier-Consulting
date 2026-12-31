@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import { ArrowRight } from 'lucide-react'
 import { businessInfo } from '@/content/local-seo'
 import { GESPRAECHSDAUER } from '@/content/erstgespraech'

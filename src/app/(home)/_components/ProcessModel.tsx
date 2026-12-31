@@ -149,8 +149,10 @@ export default function ProcessModel({ step, preview }: { step: number; preview:
       {/* Ohne WebGL oder bei unterbrochenem Download ist jeder Schritt als Bild verfügbar. */}
       {/* Das eingebettete erste Bild überbrückt den Studio-Start. Die großen
           Standbilder werden nur im Fallback oder bei früher Auswahl benötigt. */}
-      <Image alt="" width={1080} height={810} unoptimized draggable={false}
-        src={step === 0 && mode !== 'static' ? preview : '/objects/phase-' + step + '.webp'} />
+      {!ready && (
+        <Image alt="" width={1080} height={810} unoptimized draggable={false}
+          src={step === 0 && mode === 'preview' ? preview : '/objects/phase-' + step + '.webp'} />
+      )}
       <canvas ref={view} tabIndex={ready ? 0 : -1} role="img"
         aria-label={homeProcessSteps[step].title + (ready ? '. 3D-Modell mit den Pfeiltasten drehen, mit Pos1 zurücksetzen.' : '')}
         onKeyDown={event => {

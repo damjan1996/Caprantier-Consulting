@@ -1,6 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import { useCookieConsentContext } from '@/components/consent/CookieConsentProvider'
 
 /**
  * Was erst im Browser laufen darf.
@@ -18,6 +19,17 @@ const TrackingScripts = dynamic(
   { ssr: false }
 )
 
+const AnalyticsProvider = dynamic(
+  () => import('@/components/analytics/AnalyticsProvider').then(module => module.AnalyticsProvider),
+  { ssr: false }
+)
+
 export function ClientSideComponents() {
-  return <TrackingScripts />
+  const { consent } = useCookieConsentContext()
+  return (
+    <>
+      <TrackingScripts />
+      {consent?.analytics && <AnalyticsProvider />}
+    </>
+  )
 }

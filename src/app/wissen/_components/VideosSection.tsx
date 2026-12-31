@@ -29,7 +29,8 @@ export default function VideosSection({ videos }: { videos: YouTubeVideo[] }) {
               <Image
                 src={thumbnailPath(video.id)}
                 alt=""
-                fill
+                width={480}
+                height={360}
                 sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 400px"
               />
             </span>

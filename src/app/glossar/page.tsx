@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import { BookOpen, ArrowRight, Scale } from 'lucide-react'
 import PageWrapper from '@/components/ui/PageWrapper'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'

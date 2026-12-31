@@ -13,8 +13,8 @@ const nextConfig = {
   images: {
     unoptimized: false,
     formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    deviceSizes: [640, 750, 828, 960, 1080, 1200, 1440, 1920],
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 480],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 Tage Cache
     // Bewusst keine remotePatterns: alle Bilder liegen unter /public und werden
     // vom eigenen Server ausgeliefert. Ein freigegebener Fremdhost würde die

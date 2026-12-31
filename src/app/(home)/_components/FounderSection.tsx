@@ -21,10 +21,10 @@ export default function FounderSection() {
       <FounderFilm>
         <Image
           src={portrait}
-          fill
-          placeholder={inlineImage('src/assets/previews/nico-office.webp')}
+          placeholder={inlineImage('src/assets/previews/nico-office-small.webp')}
+          style={{ objectPosition: '50% 20%' }}
           alt={businessInfo.owner.name + ' am Schreibtisch (KI-generiertes Bild)'}
-          sizes="(max-width: 760px) 100vw, (max-width: 1344px) 48vw, 624px"
+          sizes="(max-width: 760px) 92vw, (max-width: 1344px) 45vw, 612px"
           {...AI_GENERATED_MEDIA_ATTRS}
         />
         <AiGeneratedBadge corner="top-left" className={s.badge} />

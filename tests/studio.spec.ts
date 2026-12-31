@@ -20,6 +20,10 @@ test('Das Modell reagiert auf Tastatur, Maus und die Auswahl der Phase', async (
   const hasWebGL = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))
   test.skip(!hasWebGL, 'Kein WebGL 2 auf diesem Gerät')
   await expect(canvas).toHaveAttribute('tabindex', '0', { timeout: 12000 })
+  const posters: string[] = []
+  page.on('request', request => {
+    if (request.url().includes('/objects/phase-')) posters.push(request.url())
+  })
   const select = page.getByRole('group', { name: 'Schritt im Modell anzeigen' }).getByRole('button')
   await select.last().click()
   await expect(select.last()).toHaveAttribute('aria-pressed', 'true')
@@ -42,6 +46,7 @@ test('Das Modell reagiert auf Tastatur, Maus und die Auswahl der Phase', async (
   await expect.poll(async () => (await snapshot()).equals(original)).toBe(false)
   await page.mouse.up()
   await expect.poll(async () => (await snapshot()).equals(original)).toBe(true)
+  expect(posters).toEqual([])
 })
 
 test('Ohne WebGL bleiben auf dem Handy alle vier Phasen bebildert und wählbar', async ({ page }) => {

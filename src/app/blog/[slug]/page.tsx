@@ -1,5 +1,5 @@
 import { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { Calendar, Clock, Tag, User } from 'lucide-react'
@@ -173,9 +173,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <Image
                   src={getBlogImage(post.slug)!}
                   alt={post.title}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 900px"
+                  className="absolute inset-0 size-full object-cover"
+                  sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 943px) calc(100vw - 48px), 896px"
                   placeholder="blur"
                   {...AI_GENERATED_MEDIA_ATTRS}
                   priority

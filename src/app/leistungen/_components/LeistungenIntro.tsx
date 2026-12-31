@@ -2,7 +2,7 @@
 
 import { GESPRAECHSDAUER } from '@/content/erstgespraech'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import Breadcrumbs from '@/components/ui/Breadcrumbs'
 import AiGeneratedBadge from '@/components/ui/AiGeneratedBadge'
 import { AI_GENERATED_MEDIA_ATTRS } from '@/components/ui/ai-media'
@@ -63,8 +63,7 @@ export default function LeistungenIntro({ preview }: { preview: `data:image/${st
           <Image
             src={nicoSalesCall}
             alt="Nico-Luca Carpantier im Akquisegespräch am Telefon (KI-generiertes Bild)"
-            fill
-            sizes="(max-width: 1100px) 420px, 34vw"
+            sizes="(max-width: 452px) calc(100vw - 32px), (max-width: 1100px) 420px, (max-width: 1280px) 37vw, 475px"
             placeholder={preview}
             decoding="sync"
             style={{ objectPosition: 'top center' }}

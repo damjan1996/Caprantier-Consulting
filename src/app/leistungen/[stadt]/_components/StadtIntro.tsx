@@ -66,8 +66,7 @@ export default function StadtIntro({ city, preview }: { city: City; preview: `da
           <Image
             src={nicoSalesCall}
             alt="Nico-Luca Carpantier im Akquisegespräch am Telefon (KI-generiertes Bild)"
-            fill
-            sizes="(max-width: 1100px) 420px, 34vw"
+            sizes="(max-width: 452px) calc(100vw - 32px), (max-width: 1100px) 420px, (max-width: 1280px) 37vw, 475px"
             placeholder={preview}
             decoding="sync"
             style={{ objectPosition: 'top center' }}

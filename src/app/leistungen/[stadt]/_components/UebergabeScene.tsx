@@ -1,7 +1,7 @@
 'use client'
 
 import { GESPRAECHSDAUER } from '@/content/erstgespraech'
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import { ClipboardCheck, FileSignature, PhoneOutgoing } from 'lucide-react'
 import { useCalendly } from '@/components/calendly/CalendlyProvider'
 import styles from './stadt.module.css'

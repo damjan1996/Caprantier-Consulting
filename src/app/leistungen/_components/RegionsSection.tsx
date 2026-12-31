@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import { MapPin } from 'lucide-react'
 import { cities } from '@/content/cities'
 import styles from './leistungen.module.css'

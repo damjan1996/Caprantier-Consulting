@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import { cities } from '@/content/cities'
 import { getCityAcquisition } from '@/content/city-acquisition'
 import styles from './uebersicht.module.css'

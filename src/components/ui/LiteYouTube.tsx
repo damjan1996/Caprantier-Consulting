@@ -5,7 +5,7 @@ import ConsentDialog from './ConsentDialog'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ExternalLink, Play } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { clsx } from 'clsx'
 import { Button } from './Button'
 
 /**
@@ -51,7 +51,7 @@ export default function LiteYouTube({ id, title, priority = false, thumbnail = t
 
   if (isPlaying) {
     return (
-      <div className={cn('relative aspect-video overflow-hidden rounded-xl bg-black', className)}>
+      <div className={clsx('relative aspect-video overflow-hidden rounded-xl bg-black', className)}>
         <iframe
           // youtube-nocookie.com setzt erst beim tatsächlichen Abspielen Cookies
           // und verzichtet auf die Werbe-Kennungen der Hauptdomain.
@@ -71,7 +71,7 @@ export default function LiteYouTube({ id, title, priority = false, thumbnail = t
         type="button"
         onClick={handleClick}
         aria-label={`Video abspielen: ${title}`}
-        className={cn(
+        className={clsx(
           'group relative block aspect-video w-full overflow-hidden rounded-xl bg-muted',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
           className
@@ -82,10 +82,11 @@ export default function LiteYouTube({ id, title, priority = false, thumbnail = t
             <Image
               src={`/api/youtube/thumbnail/${id}`}
               alt=""
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px"
+              width={480}
+              height={360}
+              sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 40px), (max-width: 1279px) calc(33vw - 40px), 384px"
               priority={priority}
-              className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             />
             <span className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/10" />
           </>

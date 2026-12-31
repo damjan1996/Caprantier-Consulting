@@ -1,6 +1,6 @@
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import { ChevronRight, Home } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { clsx } from 'clsx'
 
 interface BreadcrumbItem {
   label: string
@@ -16,7 +16,7 @@ export default function Breadcrumbs({ items, className }: BreadcrumbsProps) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className={cn('flex flex-wrap items-center gap-x-1 gap-y-2 text-sm', className)}
+      className={clsx('flex flex-wrap items-center gap-x-1 gap-y-2 text-sm', className)}
     >
       <Link
         href="/"

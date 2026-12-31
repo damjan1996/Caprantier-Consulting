@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import localFont from 'next/font/local'
 import CallScene from './_components/CallScene'
 import { ArrowRight, CalendarCheck } from 'lucide-react'

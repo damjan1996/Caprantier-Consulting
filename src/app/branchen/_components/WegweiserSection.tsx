@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import { industryPages } from '@/content/industries'
 import styles from './branchen.module.css'
 

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/IntentLink'
 import { notFound } from 'next/navigation'
 import { ArrowRight, ArrowUpRight, CheckCircle, MapPin, Target } from 'lucide-react'
 import PageWrapper from '@/components/ui/PageWrapper'

@@ -25,13 +25,13 @@ function usePageTracking() {
 
   // Track time on page when leaving
   useEffect(() => {
-    const handleBeforeUnload = () => {
+    const handlePageHide = () => {
       const timeSpent = Math.round((Date.now() - startTime.current) / 1000)
       trackTimeOnPage(timeSpent)
     }
 
-    window.addEventListener('beforeunload', handleBeforeUnload)
-    return () => window.removeEventListener('beforeunload', handleBeforeUnload)
+    window.addEventListener('pagehide', handlePageHide)
+    return () => window.removeEventListener('pagehide', handlePageHide)
   }, [])
 }
 
@@ -56,6 +56,7 @@ function useScrollTracking() {
           trackScrollDepth(threshold)
         }
       })
+      if (tracked.size === thresholds.length) window.removeEventListener('scroll', handleScroll)
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })

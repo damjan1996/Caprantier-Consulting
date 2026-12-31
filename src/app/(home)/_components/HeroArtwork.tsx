@@ -31,11 +31,16 @@ export default function HeroArtwork() {
           </clipPath>
         </defs>
       </svg>
-      <Image src={portrait} alt={businessInfo.owner.name + ', Gründer von ' + businessInfo.name + ' (KI-generiertes Bild)'}
-        className={s.portrait}
-        sizes="(max-width: 560px) 100vw, (max-width: 760px) 560px, (max-width: 1344px) 50vw, 680px"
-        placeholder={inlineImage('src/assets/previews/nico-portrait-new.webp')} preload fetchPriority="high" decoding="sync"
-        {...AI_GENERATED_MEDIA_ATTRS} />
+      {/* Das fertige Porträt steckt im ersten HTML. Ein Preload des Fallbacks
+          würde auch in WebP-Browsern einen zweiten Download auslösen. */}
+      <picture>
+        <source type="image/webp" srcSet={inlineImage('src/assets/previews/nico-portrait-new.webp')} />
+        <Image src={portrait} alt={businessInfo.owner.name + ', Gründer von ' + businessInfo.name + ' (KI-generiertes Bild)'}
+          className={s.portrait}
+          sizes="(max-width: 560px) 90vw, (max-width: 760px) 500px, (max-width: 1344px) 49vw, 662px"
+          loading="eager" fetchPriority="high" decoding="sync"
+          {...AI_GENERATED_MEDIA_ATTRS} />
+      </picture>
       <figcaption className={s.signature}>
         <a href="#gruender" aria-label={'Mehr über ' + businessInfo.owner.name}>
           <span>{businessInfo.owner.name}<small>Gründer</small></span>
