@@ -38,7 +38,7 @@
 }
 .choices .settings { background: transparent; font-weight: 500; }
 .choices button:hover { background: #dae6fc; }
-.dialog { margin: auto; width: min(94vw, 480px); border-radius: 24px; padding: 32px; color: #101c35; }
+.dialog { margin: auto; width: min(94vw, 480px); border-radius: 24px; padding: 32px; color: #101c35; overscroll-behavior: contain; }
 .dialog::backdrop { background: #101c3566; }
 .dialog h2 { font-size: 1.35rem; font-weight: 700; margin-right: 36px; line-height: 1.2; }
 .close { position: absolute; top: 16px; right: 12px; padding: 12px; }
@@ -63,7 +63,8 @@
 @media (max-width: 360px) {
   .choices button { white-space: normal; padding-inline: 3px; line-height: 1.15; }
 }
-:global(body):has(.banner) { padding-bottom: 96px; }
+:global(html):has(.banner) { scroll-padding-bottom: calc(var(--cookie-height, 96px) + 8px); }
+:global(body):has(.banner) { padding-bottom: var(--cookie-height, 96px); }
 @media (max-width: 950px) {
-  :global(body):has(.banner) { padding-bottom: 156px; }
+  :global(body):has(.banner) { padding-bottom: var(--cookie-height, 156px); }
 }

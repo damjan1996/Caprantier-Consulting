@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { X } from 'lucide-react'
 import { useCookieConsentContext } from './CookieConsentProvider'
@@ -9,8 +9,25 @@ import s from './cookie.module.css'
 export default function CookieBanner() {
   const { showBanner, consent, acceptAll, acceptNecessary, updateConsent } = useCookieConsentContext()
   const modal = useRef<HTMLDialogElement>(null)
+  const banner = useRef<HTMLElement>(null)
   const [analytics, setAnalytics] = useState(false)
   const [marketing, setMarketing] = useState(false)
+  useEffect(() => {
+    const element = banner.current
+    if (!element) return
+
+    // Beim Tabben auch nach Textumbruch oder Drehung Platz für das Banner lassen.
+    const root = document.documentElement
+    const observer = new ResizeObserver(() => {
+      root.style.setProperty('--cookie-height', element.offsetHeight + 'px')
+    })
+    observer.observe(element, { box: 'border-box' })
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty('--cookie-height')
+    }
+  }, [showBanner])
+
   if (showBanner === false) return null
 
   function settings() {
@@ -20,7 +37,7 @@ export default function CookieBanner() {
   }
 
   return (
-    <aside aria-label="Cookie-Einstellungen" className={s.banner} data-consent-pending={showBanner === null ? '' : undefined}>
+    <aside ref={banner} aria-label="Cookie-Einstellungen" className={s.banner} data-consent-pending={showBanner === null ? '' : undefined}>
       <div className={s.row}>
         <p>
           Cookies für Analyse und Marketing nur mit Ihrer Zustimmung.{' '}

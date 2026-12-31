@@ -31,6 +31,23 @@ test('Die Buchung bleibt auf kurzen Displays über der Cookie-Auswahl sichtbar',
   }
 })
 
+test('Cookie-Auswahl verdeckt den Tastaturfokus auf der Kontaktseite nicht', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto('/kontakt')
+  const banner = page.getByRole('complementary', { name: 'Cookie-Einstellungen' })
+  await expect(banner).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  await page.locator('header button[aria-controls="navigation"]').focus()
+  for (let i = 0; i < 4; i++) {
+    await page.keyboard.press('Tab')
+    await expect.poll(() => page.evaluate(() => {
+      const target = document.activeElement!.getBoundingClientRect()
+      const top = document.querySelector('aside[aria-label="Cookie-Einstellungen"]')!.getBoundingClientRect().top
+      return target.bottom <= top && target.top >= 0
+    })).toBe(true)
+  }
+})
+
 test('Kontaktwege und Buchung ohne vorzeitige Fremdabrufe', async ({ page }) => {
   const external: string[] = []
   page.on('request', request => {

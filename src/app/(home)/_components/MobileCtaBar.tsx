@@ -13,7 +13,7 @@ export default function MobileCtaBar() {
     const hero = document.getElementById('einstieg')
     const closing = document.getElementById('termin')
     if (!hero || !closing) return
-    const update = () => setVisible(hero.getBoundingClientRect().bottom <= 0 && closing.getBoundingClientRect().top > window.innerHeight)
+    const update = () => setVisible(hero.getBoundingClientRect().bottom < 0 && closing.getBoundingClientRect().top > window.innerHeight)
     const observer = new IntersectionObserver(update)
     observer.observe(hero)
     observer.observe(closing)

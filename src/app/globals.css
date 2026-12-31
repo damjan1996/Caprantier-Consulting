@@ -176,8 +176,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-ping, .animate-pulse {
+  *, *::before, *::after {
     animation: none !important;
+    transition: none !important;
   }
 
   /* Weiches Scrollen ist genau die Bewegung, die hier abbestellt wurde:
@@ -187,7 +188,7 @@
   }
 }
 
-body:has(dialog[open]) { overflow: hidden; }
+html:has(dialog[open]), body:has(dialog[open]) { overflow: hidden; }
 
 /* Scrollbar Styling */
 ::-webkit-scrollbar {
