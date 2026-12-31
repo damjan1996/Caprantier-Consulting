@@ -51,9 +51,6 @@ export default function GrenzeSection() {
         </div>
 
         <div className={styles.grenzeFoot}>
-          <Link href="/#passt-das" className={`${styles.textLink} ${styles.grenzeLink}`}>
-            Zum Selbsttest
-          </Link>
           <Link href="/leistungen" className={`${styles.textLink} ${styles.grenzeLink}`}>
             So läuft die Zusammenarbeit
           </Link>

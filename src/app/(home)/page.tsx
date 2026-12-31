@@ -3,7 +3,6 @@ import HeroScene from './_components/HeroScene'
 import TrustedLogos from './_components/TrustedLogos'
 import UmsatzSection from './_components/UmsatzSection'
 import ProcessSection from './_components/ProcessSection'
-import FitSection from './_components/FitSection'
 import FounderSection from './_components/FounderSection'
 import FaqSection from './_components/FaqSection'
 import ClosingCta from './_components/ClosingCta'
@@ -33,7 +32,6 @@ export default function Home() {
         <TrustedLogos />
         <UmsatzSection />
         <ProcessSection preview={inlineImage('src/assets/previews/phase-0.webp')} />
-        <FitSection />
         <FounderSection />
         <FaqSection />
         <MobileCtaBar />
