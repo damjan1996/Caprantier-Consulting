@@ -36,7 +36,7 @@ export default function HeroArtwork() {
       <Image src={portrait} alt={businessInfo.owner.name + ', Gründer von ' + businessInfo.name + ' (KI-generiertes Bild)'}
         className={s.portrait}
         sizes="(max-width: 560px) 100vw, (max-width: 760px) 560px, (max-width: 1344px) 50vw, 680px"
-        placeholder={inlineImage('src/assets/previews/nico-portrait-new.webp')} preload fetchPriority="high"
+        placeholder={inlineImage('src/assets/previews/nico-portrait-new.webp')} preload fetchPriority="high" decoding="sync"
         {...AI_GENERATED_MEDIA_ATTRS} />
       <Sculpture variant="hero" preview={inlineImage('src/assets/previews/orbit.webp')} />
       <figcaption className={s.signature}>

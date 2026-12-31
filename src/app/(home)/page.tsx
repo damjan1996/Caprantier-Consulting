@@ -8,6 +8,7 @@ import FounderSection from './_components/FounderSection'
 import FaqSection from './_components/FaqSection'
 import ClosingCta from './_components/ClosingCta'
 import MobileCtaBar from './_components/MobileCtaBar'
+import { inlineImage } from '@/lib/inline-image'
 import { generateHowToSchema, generateHomepageFAQSchema, generateHomepageVideoSchema } from '@/lib/schemas'
 import styles from './_components/home.module.css'
 
@@ -30,7 +31,7 @@ export default function Home() {
       <HeroScene />
       <TrustedLogos />
       <UmsatzSection />
-      <ProcessSection />
+      <ProcessSection preview={inlineImage('src/assets/previews/phase-0.webp')} />
       <FitSection />
       <FounderSection />
       <FaqSection />

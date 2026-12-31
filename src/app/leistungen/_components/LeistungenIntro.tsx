@@ -66,6 +66,7 @@ export default function LeistungenIntro({ preview }: { preview: `data:image/${st
             fill
             sizes="(max-width: 1100px) 420px, 34vw"
             placeholder={preview}
+            decoding="sync"
             style={{ objectPosition: 'top center' }}
             priority
             fetchPriority="high"

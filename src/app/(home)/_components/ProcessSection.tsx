@@ -9,7 +9,7 @@ import s from './process.module.css'
 
 const stepNumber = (index: number) => String(index + 1).padStart(2, '0')
 
-export default function ProcessSection() {
+export default function ProcessSection({ preview }: { preview: `data:image/${string}` }) {
   const [active, setActive] = useState(0)
   const list = useRef<HTMLOListElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -73,7 +73,7 @@ export default function ProcessSection() {
         <div className={s.story}>
           <div className={s.stage} ref={stage}>
             <div className={s.model} id="prozess-modell">
-              <ProcessModel step={active} />
+              <ProcessModel step={active} preview={preview} />
             </div>
             <div className={s.controls} role="group" aria-label="Schritt im Modell anzeigen">
               <div className={s.numbers}>

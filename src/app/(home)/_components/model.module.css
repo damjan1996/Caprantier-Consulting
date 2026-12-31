@@ -20,6 +20,7 @@
 .viewer[data-ready=true] canvas { cursor: grab; opacity: 1; touch-action: pan-y pinch-zoom; }
 .viewer[data-ready=true] img { visibility: hidden; }
 .viewer span {
+  opacity: 0;
   position: absolute;
   right: 10px;
   bottom: 0;
@@ -34,7 +35,7 @@
 }
 .viewer canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 .viewer canvas:active { cursor: grabbing; }
-.viewer canvas:active + span { opacity: 0; }
+.viewer[data-ready=true] canvas:not(:active) + span { opacity: 1; }
 @media (max-width: 760px) {
   .viewer span { font-size: .75rem; bottom: -.35rem; }
 }

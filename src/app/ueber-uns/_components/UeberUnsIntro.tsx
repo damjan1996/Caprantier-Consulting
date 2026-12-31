@@ -71,6 +71,7 @@ export default function UeberUnsIntro({ preview }: { preview: `data:image/${stri
               fill
               sizes="(max-width: 1100px) 100vw, 480px"
               placeholder={preview}
+              decoding="sync"
               style={{ objectPosition: 'center 14%' }}
               priority
               fetchPriority="high"

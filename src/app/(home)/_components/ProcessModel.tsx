@@ -1,13 +1,14 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import { MoveHorizontal } from 'lucide-react'
 import { homeProcessSteps } from '@/content/home'
 import s from './model.module.css'
 
 type Studio = ReturnType<typeof import('./process-renderer').createStudio>
 
-export default function ProcessModel({ step }: { step: number }) {
+export default function ProcessModel({ step, preview }: { step: number; preview: `data:image/${string}` }) {
   const view = useRef<HTMLCanvasElement>(null)
   const controls = useRef<{ select: (next: number) => void; turn: (amount: number) => void } | null>(null)
   const [ready, setReady] = useState(false)
@@ -68,8 +69,10 @@ export default function ProcessModel({ step }: { step: number }) {
       schedule()
     }
     const resize = new ResizeObserver(() => {
-      studio?.resize(size())
-      schedule()
+      // Eine Größenänderung löscht den Canvas. Noch vor dem nächsten Paint neu zeichnen.
+      if (!studio || canvas.width === size()) return
+      studio.resize(size())
+      studio.draw(target, x, y, offsets)
     })
     const lost = () => {
       setReady(false)
@@ -142,8 +145,8 @@ export default function ProcessModel({ step }: { step: number }) {
   return (
     <div className={s.viewer} data-ready={ready}>
       {/* Ohne WebGL oder bei unterbrochenem Download ist jeder Schritt als Bild verfügbar. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img alt="" width="1080" height="810" loading="lazy" src={'/objects/phase-' + step + '.webp'} draggable="false" />
+      <Image alt="" width={1080} height={810} unoptimized src={'/objects/phase-' + step + '.webp'}
+        placeholder={step === 0 ? preview : 'empty'} draggable={false} />
       <canvas ref={view} tabIndex={ready ? 0 : -1} role="img"
         aria-label={homeProcessSteps[step].title + (ready ? '. 3D-Modell mit den Pfeiltasten drehen, mit Pos1 zurücksetzen.' : '')}
         onKeyDown={event => {
@@ -152,7 +155,7 @@ export default function ProcessModel({ step }: { step: number }) {
           controls.current?.turn(event.key === 'Home' ? 0 : event.key === 'ArrowRight' ? .26 : -.26)
         }} onBlur={() => controls.current?.turn(0)}
       />
-      {ready && <span aria-hidden="true"><MoveHorizontal size={17} /> Zum Drehen ziehen</span>}
+      <span aria-hidden="true"><MoveHorizontal size={17} /> Zum Drehen ziehen</span>
     </div>
   )
 }

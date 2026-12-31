@@ -50,13 +50,37 @@ for (const path of ['/', '/leistungen', '/kontakt', '/blog', '/leistungen/koeln'
   })
 }
 
-test('Alle Kundenlogos sind gemeinsam im HTML und das Porträt wird vorab geladen', async ({ page }) => {
+test('Alle Bildebenen stehen auch beim Neuladen vor dem Bilddownload bereit', async ({ page }) => {
+  await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.fallback())
+  await page.goto('/')
+  await page.reload()
+  const previews = page.locator('#einstieg figure img, #prozess-modell img, #gruender img, #termin img')
+  await expect(previews).toHaveCount(6)
+  for (const image of await previews.all()) {
+    await expect(image).toHaveCSS('background-image', /^url\("data:image\/webp/)
+    await expect(image).toBeVisible()
+  }
+})
+
+test('Der Glasring umschließt das Porträt bereits im ersten HTML', async ({ page }) => {
   await page.goto('/')
   // Vercel versioniert statische Bild-URLs mit einem dpl-Parameter.
-  const orbit = page.locator('#einstieg img[src^="/objects/orbit.webp"]')
+  const layers = page.locator('#einstieg img[src^="/objects/orbit.webp"]')
+  await expect(layers).toHaveCount(2)
+  const orbit = layers.first()
   await expect(orbit).toHaveAttribute('src', /^\/objects\/orbit\.webp(?:\?.*)?$/)
   await expect(orbit).toHaveCSS('opacity', '1')
   await orbit.evaluate((image: HTMLImageElement) => image.decode())
+  const portrait = page.locator('#einstieg img[data-ai-generated]')
+  await expect(portrait).toHaveCSS('z-index', '1')
+  await expect(orbit.locator('..')).toHaveCSS('z-index', '0')
+  await expect(layers.last().locator('..')).toHaveCSS('z-index', '2')
+  await expect(layers.last().locator('..')).toHaveCSS('clip-path', /^polygon/)
+  expect(await layers.last().boundingBox()).toEqual(await orbit.boundingBox())
+})
+
+test('Alle Kundenlogos sind gemeinsam im HTML und das Porträt wird vorab geladen', async ({ page }) => {
+  await page.goto('/')
   const logos = page.locator('section[aria-label="Kunden"] img')
   await expect(logos).toHaveCount(6)
   expect(await logos.evaluateAll(images => images.every(image =>

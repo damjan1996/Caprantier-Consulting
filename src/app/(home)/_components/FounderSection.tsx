@@ -5,6 +5,7 @@ import AiGeneratedBadge from '@/components/ui/AiGeneratedBadge'
 import { AI_GENERATED_MEDIA_ATTRS } from '@/components/ui/ai-media'
 import { businessInfo } from '@/content/local-seo'
 import portrait from '@/../public/images/nico-office.jpg'
+import { inlineImage } from '@/lib/inline-image'
 import FounderFilm from './FounderFilm'
 import s from './founder.module.css'
 
@@ -21,7 +22,7 @@ export default function FounderSection() {
         <Image
           src={portrait}
           fill
-          placeholder="blur"
+          placeholder={inlineImage('src/assets/previews/nico-office.webp')}
           alt={businessInfo.owner.name + ' am Schreibtisch (KI-generiertes Bild)'}
           sizes="(max-width: 760px) 100vw, (max-width: 1344px) 48vw, 624px"
           {...AI_GENERATED_MEDIA_ATTRS}
