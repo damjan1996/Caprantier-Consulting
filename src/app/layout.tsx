@@ -225,7 +225,7 @@ export default function RootLayout({
             der Hydrierung wird hier festgelegt. Die Dienste bleiben gesperrt. */}
         <style id="initial-consent">{`
           [data-consent-pending] { display: none }
-          body:has([data-consent-pending]) { padding-bottom: 0 !important }
+          body:has([data-consent-pending]) { padding-bottom: 0 !important; --booking-display: flex !important }
         `}</style>
         <script dangerouslySetInnerHTML={{ __html: `
           (function () {

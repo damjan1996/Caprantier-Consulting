@@ -54,12 +54,15 @@ test('Alle Bildebenen stehen auch beim Neuladen vor dem Bilddownload bereit', as
   await page.route('**/*', route => route.request().resourceType() === 'image' ? route.abort() : route.fallback())
   await page.goto('/')
   await page.reload()
-  const previews = page.locator('#einstieg figure img, #prozess-modell img, #gruender img, #termin img')
-  await expect(previews).toHaveCount(4)
+  const previews = page.locator('#einstieg figure img, #gruender img, #termin img')
+  await expect(previews).toHaveCount(3)
   for (const image of await previews.all()) {
     await expect(image).toHaveCSS('background-image', /^url\("data:image\/webp/)
     await expect(image).toBeVisible()
   }
+  const model = page.locator('#prozess-modell img')
+  await expect(model).toHaveAttribute('src', /^data:image\/webp/)
+  await expect.poll(() => model.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0)
 })
 
 test('Im Hero erscheint nur das Porträt und der Glasring wird nicht geladen', async ({ page }) => {
@@ -80,6 +83,26 @@ test('Alle Kundenlogos sind gemeinsam im HTML und das Porträt wird vorab gelade
   ))).toBe(true)
   await expect(page.locator('#einstieg img[data-ai-generated]')).toHaveAttribute('fetchpriority', 'high')
   await expect(page.locator('link[rel="preload"][as="image"][imagesrcset*="nico-portrait-new"]')).toHaveCount(1)
+})
+
+test('Beim Neuladen bleibt die Schnellbuchung ohne Hydrierung an der Leseposition sichtbar', async ({ page }) => {
+  test.skip(!await page.evaluate(() => CSS.supports('animation-timeline: view()')), 'Browser nutzt den Observer')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const bar = page.locator('[aria-label="Schnellbuchung"]')
+  await expect(bar).toBeHidden()
+  await page.locator('#umsatzrechner').evaluate(element => element.scrollIntoView({ behavior: 'instant' }))
+  await expect(bar).toBeHidden()
+  await page.evaluate(({ key, version }) => {
+    localStorage.setItem(key, JSON.stringify({
+      version, consent: { necessary: true, analytics: false, marketing: false },
+    }))
+  }, { key: COOKIE_CONSENT_KEY, version: COOKIE_CONSENT_VERSION })
+  await page.reload()
+  await expect(bar).toBeVisible()
+  await expect(bar).toBeInViewport()
+  await page.locator('#termin').evaluate(element => element.scrollIntoView({ behavior: 'instant' }))
+  await expect(bar).toBeHidden()
 })
 
 test('Bei gespeicherter Entscheidung bleibt das Banner schon vor der Hydrierung verborgen', async ({ page }) => {

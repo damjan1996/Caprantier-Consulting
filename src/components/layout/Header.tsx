@@ -38,7 +38,6 @@ const navigation: Item[] = [
 export default function Header({ logo }: { logo: string }) {
   const pathname = usePathname()
   const { openCalendly } = useCalendly()
-  const [solid, setSolid] = useState(false)
   const [mobile, setMobile] = useState(false)
   const [menu, setMenu] = useState('')
   const header = useRef<HTMLElement>(null)
@@ -50,19 +49,15 @@ export default function Header({ logo }: { logo: string }) {
   }
 
   useEffect(() => {
-    const scroll = () => setSolid(window.scrollY > 10)
     const outside = (e: Event) => {
       if (!header.current?.contains(e.target as Node)) close()
     }
     const desktop = window.matchMedia('(min-width: 1200px)')
     desktop.addEventListener('change', close)
-    scroll()
-    window.addEventListener('scroll', scroll, { passive: true })
     document.addEventListener('pointerdown', outside)
     document.addEventListener('focusin', outside)
     return () => {
       desktop.removeEventListener('change', close)
-      window.removeEventListener('scroll', scroll)
       document.removeEventListener('pointerdown', outside)
       document.removeEventListener('focusin', outside)
     }
@@ -78,7 +73,6 @@ export default function Header({ logo }: { logo: string }) {
     <header
       ref={header}
       className={s.header}
-      data-solid={solid || mobile || pathname !== '/'}
       onKeyDown={(e) => {
         if (e.key !== 'Escape') return
         if (menu) {
@@ -91,7 +85,7 @@ export default function Header({ logo }: { logo: string }) {
       }}
     >
       <nav className={s.bar} aria-label="Hauptnavigation">
-        <Link href="/" className={s.brand} aria-label={businessInfo.name + ' – Startseite'} onClick={close}>
+        <Link href="/" prefetch={false} className={s.brand} aria-label={businessInfo.name + ' – Startseite'} onClick={close}>
           <Image src={logo} alt="" width={36} height={36} decoding="sync" unoptimized />
           <span>Carpantier<span>.</span></span>
         </Link>

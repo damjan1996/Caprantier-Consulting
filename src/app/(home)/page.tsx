@@ -29,14 +29,16 @@ export default function Home() {
         <script key={schema['@type']} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
       <HeroScene />
-      <TrustedLogos />
-      <UmsatzSection />
-      <ProcessSection preview={inlineImage('src/assets/previews/phase-0.webp')} />
-      <FitSection />
-      <FounderSection />
-      <FaqSection />
+      <div className={styles.bookingRange}>
+        <TrustedLogos />
+        <UmsatzSection />
+        <ProcessSection preview={inlineImage('src/assets/previews/phase-0.webp')} />
+        <FitSection />
+        <FounderSection />
+        <FaqSection />
+        <MobileCtaBar />
+      </div>
       <ClosingCta />
-      <MobileCtaBar />
     </div>
   )
 }

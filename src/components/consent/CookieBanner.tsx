@@ -41,7 +41,7 @@ export default function CookieBanner() {
       <div className={s.row}>
         <p>
           Cookies für Analyse und Marketing nur mit Ihrer Zustimmung.{' '}
-          <span className={s.legal}><Link href="/datenschutz">Datenschutz</Link> · <Link href="/impressum">Impressum</Link></span>
+          <span className={s.legal}><Link prefetch={false} href="/datenschutz">Datenschutz</Link> · <Link prefetch={false} href="/impressum">Impressum</Link></span>
         </p>
         <div className={s.choices}>
           <button type="button" className={s.settings} onClick={settings}>Einstellungen</button>

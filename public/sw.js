@@ -1,12 +1,10 @@
-const CACHE_NAME = 'carpantier-v1';
+const CACHE_NAME = 'carpantier-v2';
 const OFFLINE_URL = '/offline';
 
 // Assets to cache on install
 const PRECACHE_ASSETS = [
   '/',
   '/offline',
-  '/logo/Logo - Weiß.png',
-  '/logo/Logo - Schwarz.png',
 ];
 
 // Install event - cache critical assets
@@ -22,15 +20,18 @@ self.addEventListener('install', (event) => {
 // Activate event - clean up old caches
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames
-          .filter((name) => name !== CACHE_NAME)
-          .map((name) => caches.delete(name))
-      );
-    })
+    Promise.all([
+      self.registration.navigationPreload?.enable().catch(() => false),
+      self.clients.claim(),
+      caches.keys().then((cacheNames) => {
+        return Promise.all(
+          cacheNames
+            .filter((name) => name.startsWith('carpantier-') && name !== CACHE_NAME)
+            .map((name) => caches.delete(name))
+        );
+      }),
+    ])
   );
-  self.clients.claim();
 });
 
 // Fetch event - network first, fallback to cache
@@ -39,7 +40,11 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   // Skip external requests
-  if (!event.request.url.startsWith(self.location.origin)) return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Next verwaltet die einzelnen Router-Segmente selbst. Sie sind kein Offline-HTML.
+  if (url.searchParams.has('_rsc') || event.request.headers.has('RSC')) return;
 
   // Skip API routes and tracking
   if (
@@ -52,16 +57,14 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    fetch(event.request)
+    Promise.resolve(event.preloadResponse)
+      .then((response) => response || fetch(event.request))
       .then((response) => {
-        // Clone the response before caching
-        const responseClone = response.clone();
-
-        // Cache successful responses
-        if (response.status === 200) {
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
+        if (response.status === 200 && !response.headers.get('cache-control')?.includes('no-store')) {
+          const copy = response.clone();
+          // Nicht auf den Schreibzugriff warten, aber den Worker bis zum Abschluss aktiv halten.
+          const save = caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          event.waitUntil(save.catch(() => undefined));
         }
 
         return response;

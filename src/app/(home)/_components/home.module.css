@@ -15,7 +15,8 @@
   :global(body):has(:global(header [aria-controls="navigation"][aria-expanded="true"])) .mobileBar { display: none; }
   .page:has(input:focus:not([type="range"])) .mobileBar { display: none; }
   .mobileBar {
-    display: flex;
+    display: var(--booking-display, flex);
+    visibility: hidden;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
@@ -33,6 +34,22 @@
   }
   .mobileBar button { min-height: 48px; gap: 8px; padding: 0 7px 0 15px; font-size: .925rem; }
   .mobileBar button span { width: 32px; }
+  .mobileBar[data-visible=true] { visibility: visible; }
+  /* Der mittlere Seitenabschnitt muss das Fenster vollständig überdecken.
+     So stimmt die Leiste auch bei wiederhergestellter Scrollposition schon im HTML. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .bookingRange { view-timeline-name: --booking-range; }
+      .mobileBar {
+        animation: show-booking auto linear;
+        animation-timeline: --booking-range;
+        animation-range: contain;
+      }
+    }
+  }
+}
+@keyframes show-booking {
+  from, to { visibility: visible; }
 }
 @media (max-width: 390px) {
   .mobileBar { padding-left: 14px; font-size: .8rem; }

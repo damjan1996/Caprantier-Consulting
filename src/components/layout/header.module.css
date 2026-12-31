@@ -18,14 +18,9 @@
   margin: auto;
   gap: clamp(18px, 1.65vw, 27px);
   pointer-events: auto;
-  background: rgb(255 255 255 / 68%);
+  background: rgb(255 255 255 / 90%);
   border-radius: 42px;
   backdrop-filter: blur(20px) saturate(1.35);
-  box-shadow: inset 0 0 0 1px #ffffffed, 0 6px 38px #1234680c, 0 1px 5px #083a860a;
-  transition: background .3s, box-shadow .4s;
-}
-.header[data-solid=true] .bar {
-  background: rgb(255 255 255 / 90%);
   box-shadow: inset 0 0 0 1px #ffffffed, 0 6px 32px #071d4317, 0 1px 4px #083a8612;
 }
 .bar a, .bar button {
@@ -161,7 +156,7 @@
   .bar .book { height: 44px; }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  .header .bar, .header[data-solid=true] .bar { background: #fff; backdrop-filter: none; }
+  .header .bar { background: #fff; backdrop-filter: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .header, .bar, .bar *, .bar a, .bar button, .menuIcon::before, .menuIcon::after { transition: none; }

@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
 import { ArrowDownRight } from 'lucide-react'
 import AiGeneratedBadge from '@/components/ui/AiGeneratedBadge'
 import { AI_GENERATED_MEDIA_ATTRS } from '@/components/ui/ai-media'
@@ -38,10 +37,10 @@ export default function HeroArtwork() {
         placeholder={inlineImage('src/assets/previews/nico-portrait-new.webp')} preload fetchPriority="high" decoding="sync"
         {...AI_GENERATED_MEDIA_ATTRS} />
       <figcaption className={s.signature}>
-        <Link href="#gruender" aria-label={'Mehr über ' + businessInfo.owner.name}>
+        <a href="#gruender" aria-label={'Mehr über ' + businessInfo.owner.name}>
           <span>{businessInfo.owner.name}<small>Gründer</small></span>
           <ArrowDownRight size={19} aria-hidden />
-        </Link>
+        </a>
       </figcaption>
       <AiGeneratedBadge className={s.ai} size="sm" />
     </figure>

@@ -17,11 +17,11 @@ type Logo = {
 const { jungwild, jukeTalents } = referenzen
 const weitereKunden: Logo[] = [
   { name: 'Lixt AG', src: 'lixt.svg', href: 'https://www.lixt.ch', width: 86, height: 33, className: styles.lixt },
-  { name: 'Syntriq', src: 'syntriq.webp', href: 'https://syntriq.de', width: 126, height: 37 },
+  { name: 'Syntriq', src: 'syntriq-inline.webp', href: 'https://syntriq.de', width: 126, height: 37 },
   { name: 'SMYCO', src: 'smyco.svg', href: 'https://www.smyco.de', width: 113, height: 27, className: styles.smyco },
   {
     name: 'Roth & Gutenkunst',
-    src: 'roth-gutenkunst.png',
+    src: 'roth-gutenkunst-inline.webp',
     href: 'https://roth-gutenkunst.de',
     width: 145,
     height: 41,

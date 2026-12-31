@@ -84,6 +84,7 @@ export default function AiGeneratedBadge({
   return (
     <Link
       href="/ki-transparenz"
+      prefetch={false}
       title={TOOLTIP}
       aria-label={ARIA_LABEL}
       className={`${classes} transition-colors hover:bg-black/80`}

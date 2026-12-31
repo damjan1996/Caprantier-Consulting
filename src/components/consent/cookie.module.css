@@ -64,7 +64,7 @@
   .choices button { white-space: normal; padding-inline: 3px; line-height: 1.15; }
 }
 :global(html):has(.banner) { scroll-padding-bottom: calc(var(--cookie-height, 96px) + 8px); }
-:global(body):has(.banner) { padding-bottom: var(--cookie-height, 96px); }
+:global(body):has(.banner) { --booking-display: none; padding-bottom: var(--cookie-height, 96px); }
 @media (max-width: 950px) {
   :global(body):has(.banner) { padding-bottom: var(--cookie-height, 156px); }
 }

@@ -11,7 +11,8 @@ type Studio = ReturnType<typeof import('./process-renderer').createStudio>
 export default function ProcessModel({ step, preview }: { step: number; preview: `data:image/${string}` }) {
   const view = useRef<HTMLCanvasElement>(null)
   const controls = useRef<{ select: (next: number) => void; turn: (amount: number) => void } | null>(null)
-  const [ready, setReady] = useState(false)
+  const [mode, setMode] = useState<'preview' | 'interactive' | 'static'>('preview')
+  const ready = mode === 'interactive'
   const current = useRef(step)
   useEffect(() => {
     current.current = step
@@ -75,7 +76,7 @@ export default function ProcessModel({ step, preview }: { step: number; preview:
       studio.draw(target, x, y, offsets)
     })
     const lost = () => {
-      setReady(false)
+      setMode('static')
       controls.current = null
       resize.disconnect()
       cancelAnimationFrame(frame)
@@ -85,9 +86,10 @@ export default function ProcessModel({ step, preview }: { step: number; preview:
     const start3D = async () => {
       try {
         const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' })
-        if (!context) return
+        if (!context) return lost()
         const { createStudio } = await import('./process-renderer')
-        if (disposed || context.isContextLost()) return
+        if (disposed) return
+        if (context.isContextLost()) return lost()
         studio = createStudio(canvas, size())
         target = current.current
         goals.forEach((_, i) => { offsets[i] = goals[i] = Math.sign(i - target) })
@@ -112,7 +114,7 @@ export default function ProcessModel({ step, preview }: { step: number; preview:
             schedule()
           },
         }
-        setReady(true)
+        setMode('interactive')
       } catch {
         // Das aus derselben Szene gerenderte Standbild bleibt vollständig bedienbar.
         lost()
@@ -145,8 +147,10 @@ export default function ProcessModel({ step, preview }: { step: number; preview:
   return (
     <div className={s.viewer} data-ready={ready}>
       {/* Ohne WebGL oder bei unterbrochenem Download ist jeder Schritt als Bild verfügbar. */}
-      <Image alt="" width={1080} height={810} unoptimized src={'/objects/phase-' + step + '.webp'}
-        placeholder={step === 0 ? preview : 'empty'} draggable={false} />
+      {/* Das eingebettete erste Bild überbrückt den Studio-Start. Die großen
+          Standbilder werden nur im Fallback oder bei früher Auswahl benötigt. */}
+      <Image alt="" width={1080} height={810} unoptimized draggable={false}
+        src={step === 0 && mode !== 'static' ? preview : '/objects/phase-' + step + '.webp'} />
       <canvas ref={view} tabIndex={ready ? 0 : -1} role="img"
         aria-label={homeProcessSteps[step].title + (ready ? '. 3D-Modell mit den Pfeiltasten drehen, mit Pos1 zurücksetzen.' : '')}
         onKeyDown={event => {

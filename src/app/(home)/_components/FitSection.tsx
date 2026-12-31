@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, LockKeyhole, RotateCcw } from 'lucide-react'
 import BookingButton from '@/components/calendly/BookingButton'
@@ -207,7 +206,7 @@ export default function FitSection() {
         </div>
         <div className={s.resources}>
           <p>Was könnten zusätzliche Vermittlungen einbringen?</p>
-          <Link href="#umsatzrechner">Umsatzpotenzial berechnen <ArrowRight size={17} aria-hidden /></Link>
+          <a href="#umsatzrechner">Umsatzpotenzial berechnen <ArrowRight size={17} aria-hidden /></a>
         </div>
       </div>
     </section>
