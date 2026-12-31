@@ -6,7 +6,6 @@ import { AI_GENERATED_MEDIA_ATTRS } from '@/components/ui/ai-media'
 import { businessInfo } from '@/content/local-seo'
 import { inlineImage } from '@/lib/inline-image'
 import portrait from '@/../public/images/nico-portrait-new.jpg'
-import Sculpture from './Sculpture'
 import s from './artwork.module.css'
 
 export default function HeroArtwork() {
@@ -38,7 +37,6 @@ export default function HeroArtwork() {
         sizes="(max-width: 560px) 100vw, (max-width: 760px) 560px, (max-width: 1344px) 50vw, 680px"
         placeholder={inlineImage('src/assets/previews/nico-portrait-new.webp')} preload fetchPriority="high" decoding="sync"
         {...AI_GENERATED_MEDIA_ATTRS} />
-      <Sculpture variant="hero" preview={inlineImage('src/assets/previews/orbit.webp')} />
       <figcaption className={s.signature}>
         <Link href="#gruender" aria-label={'Mehr über ' + businessInfo.owner.name}>
           <span>{businessInfo.owner.name}<small>Gründer</small></span>

@@ -4,13 +4,12 @@ import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import s from './artwork.module.css'
 
-type Props = { variant: 'hero' | 'end'; preview: `data:image/${string}` }
+type Props = { preview: `data:image/${string}` }
 
-/** Nur das gerenderte Glas folgt der Maus, das Porträt bleibt fest. */
-export default function Sculpture({ variant, preview }: Props) {
+export default function Sculpture({ preview }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const layer = variant === 'hero' ? ref.current!.parentElement! : ref.current!
+    const layer = ref.current!
     const section = layer.closest('section')!
     const motion = window.matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)')
     let frame = 0
@@ -45,18 +44,11 @@ export default function Sculpture({ variant, preview }: Props) {
       motion.removeEventListener('change', reset)
       cancelAnimationFrame(frame)
     }
-  }, [variant])
-
-  const hero = variant === 'hero'
-  const glass = (
-    <Image alt="" src={hero ? '/objects/orbit.webp' : '/objects/monogramm.webp'}
-      width={1440} height={1440} unoptimized preload={hero} fetchPriority={hero ? 'high' : 'auto'}
-      decoding={hero ? 'sync' : 'async'} placeholder={preview} draggable={false} />
-  )
+  }, [])
   return (
-    <>
-      <div ref={ref} aria-hidden="true" className={hero ? s.orbit : s.monogram}>{glass}</div>
-      {hero && <div aria-hidden="true" className={`${s.orbit} ${s.front}`}>{glass}</div>}
-    </>
+    <div ref={ref} aria-hidden="true" className={s.monogram}>
+      <Image alt="" src="/objects/monogramm.webp" width={1440} height={1440}
+        unoptimized placeholder={preview} draggable={false} />
+    </div>
   )
 }

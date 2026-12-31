@@ -55,28 +55,20 @@ test('Alle Bildebenen stehen auch beim Neuladen vor dem Bilddownload bereit', as
   await page.goto('/')
   await page.reload()
   const previews = page.locator('#einstieg figure img, #prozess-modell img, #gruender img, #termin img')
-  await expect(previews).toHaveCount(6)
+  await expect(previews).toHaveCount(4)
   for (const image of await previews.all()) {
     await expect(image).toHaveCSS('background-image', /^url\("data:image\/webp/)
     await expect(image).toBeVisible()
   }
 })
 
-test('Der Glasring umschließt das Porträt bereits im ersten HTML', async ({ page }) => {
+test('Im Hero erscheint nur das Porträt und der Glasring wird nicht geladen', async ({ page }) => {
+  const requests: string[] = []
+  page.on('request', request => requests.push(new URL(request.url()).pathname))
   await page.goto('/')
-  // Vercel versioniert statische Bild-URLs mit einem dpl-Parameter.
-  const layers = page.locator('#einstieg img[src^="/objects/orbit.webp"]')
-  await expect(layers).toHaveCount(2)
-  const orbit = layers.first()
-  await expect(orbit).toHaveAttribute('src', /^\/objects\/orbit\.webp(?:\?.*)?$/)
-  await expect(orbit).toHaveCSS('opacity', '1')
-  await orbit.evaluate((image: HTMLImageElement) => image.decode())
-  const portrait = page.locator('#einstieg img[data-ai-generated]')
-  await expect(portrait).toHaveCSS('z-index', '1')
-  await expect(orbit.locator('..')).toHaveCSS('z-index', '0')
-  await expect(layers.last().locator('..')).toHaveCSS('z-index', '2')
-  await expect(layers.last().locator('..')).toHaveCSS('clip-path', /^polygon/)
-  expect(await layers.last().boundingBox()).toEqual(await orbit.boundingBox())
+  await expect(page.locator('#einstieg figure img')).toHaveCount(1)
+  await expect(page.locator('#einstieg img[data-ai-generated]')).toBeVisible()
+  expect(requests).not.toContain('/objects/orbit.webp')
 })
 
 test('Alle Kundenlogos sind gemeinsam im HTML und das Porträt wird vorab geladen', async ({ page }) => {
